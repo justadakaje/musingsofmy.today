@@ -14,6 +14,7 @@ import { getImage } from 'astro:assets';
 import avatar from '../assets/avatar.png';
 import CommandPalette from '../components/CommandPalette.astro';
 import LivePulse from '../components/LivePulse.astro';
+import { getShortLinkForPath } from '../lib/shortlinks';
 import { SITE, SOCIAL, SUPPORT } from '../site';
 
 interface Props {
@@ -47,6 +48,7 @@ const defaultLd: Record<string, unknown>[] = [
 const ld = jsonLd ?? defaultLd;
 const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.description}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const shortLink = noindex ? null : getShortLinkForPath(Astro.url.pathname);
 const ogImage = new URL(image, Astro.site);
 const icon32 = await getImage({ src: avatar, width: 32, height: 32, format: 'png' });
 const icon180 = await getImage({ src: avatar, width: 180, height: 180, format: 'png' });
@@ -69,6 +71,7 @@ const links = [
     <title>{fullTitle}</title>
     <meta name="description" content={metaDesc} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {shortLink && <link rel="shortlink" href={shortLink.shortUrl} />}
     <link rel="icon" type="image/png" sizes="32x32" href={icon32.src} />
     <link rel="apple-touch-icon" href={icon180.src} />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
@@ -249,6 +252,93 @@ const links = [
             closeDrawer();
           }
         });
+      }
+
+      if (!document.documentElement.dataset.copyCommandBound) {
+        document.documentElement.dataset.copyCommandBound = '1';
+
+        const copyTimers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+        let lastCopyMessage = '';
+
+        function reportCopy(button: Element, ok: boolean) {
+          const tip = button.nextElementSibling;
+          const icon = button.querySelector('.icon');
+          if (button instanceof HTMLElement && icon && !button.dataset.origIcon) {
+            button.dataset.origIcon = icon.textContent ?? '⧉';
+          }
+          const origIcon = button instanceof HTMLElement ? (button.dataset.origIcon ?? '⧉') : '⧉';
+
+          clearTimeout(copyTimers.get(button));
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+
+          let message = ok ? 'Copied' : 'Copy failed';
+          if (message === lastCopyMessage) message += '\u00A0';
+          lastCopyMessage = message;
+
+          if (tip) tip.textContent = '';
+          if (button instanceof HTMLElement) void button.offsetWidth;
+
+          button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+          if (icon) icon.textContent = ok ? '✓' : '✗';
+          requestAnimationFrame(() => {
+            if (tip) tip.textContent = message;
+          });
+
+          copyTimers.set(
+            button,
+            setTimeout(() => {
+              button.removeAttribute('data-copied');
+              button.removeAttribute('data-failed');
+              if (icon) icon.textContent = origIcon;
+              if (tip) tip.textContent = '';
+            }, 2000),
+          );
+        }
+
+        async function runCopy(button: Element, target: Element) {
+          const text =
+            target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+              ? target.value
+              : (target instanceof HTMLElement ? target.innerText : target.textContent ?? '').trim();
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            reportCopy(button, true);
+          } catch {
+            reportCopy(button, false);
+          }
+        }
+
+        document.addEventListener(
+          'command',
+          (event) => {
+            const ce = event as Event & { command?: string; source?: Element | null };
+            if (
+              typeof ce.command === 'string' &&
+              ce.command.startsWith('--copy') &&
+              ce.source instanceof Element &&
+              ce.target instanceof Element
+            ) {
+              void runCopy(ce.source, ce.target);
+            }
+          },
+          true,
+        );
+
+        if (!('CommandEvent' in window)) {
+          document.addEventListener('click', (event) => {
+            if (event.defaultPrevented) return;
+            const targetEl = event.target;
+            if (!(targetEl instanceof Element)) return;
+            const button = targetEl.closest('button[command^="--copy"]');
+            if (!button) return;
+            const targetId = button.getAttribute('commandfor');
+            if (!targetId) return;
+            const target = document.getElementById(targetId);
+            if (target) void runCopy(button, target);
+          });
+        }
       }
     </script>
     <CommandPalette />

@@ -95,6 +95,7 @@ const posts = defineCollection({
           .strict()
           .optional(),
         discord_thread: z.string().regex(/^\d{17,20}$/).optional(),
+        short: z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/).optional(),
         draft: z.boolean().default(false),
         legacy: legacy.optional(),
       })
@@ -112,6 +113,7 @@ const pages = defineCollection({
       title: z.string().min(1),
       description: z.string().default(''),
       updated: zonedDate.optional(),
+      short: z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/).optional(),
       legacy: legacy.optional(),
     })
     .strict(),

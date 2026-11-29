@@ -1,0 +1,21 @@
+---
+/**
+ * Compact header/page shortlink copy control using declarative Invoker Commands (`--copy`).
+ */
+interface Props {
+  url: string;
+  id: string;
+}
+
+const { url, id } = Astro.props;
+const displayUrl = url.replace(/^https?:\/\//, '');
+---
+<input type="text" readonly class="visually-hidden" id={id} value={url} aria-hidden="true" tabindex="-1" />
+<span class="copy shortlink-copy">
+  <button type="button" class="copy-button shortlink-chip" command="--copy" commandfor={id}>
+    <span class="sr-only">Copy short link </span>
+    <span>{displayUrl}</span>
+    <span class="icon" aria-hidden="true">⧉</span>
+  </button>
+  <span class="tip" role="status"></span>
+</span>

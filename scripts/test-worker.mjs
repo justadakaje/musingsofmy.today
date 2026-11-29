@@ -7,6 +7,12 @@ import { handleNewsletterDispatch } from '../src/worker/dispatch.ts';
 import { handleLiveStatus } from '../src/worker/live.ts';
 import { handleSubscribe } from '../src/worker/subscribe.ts';
 import worker from '../src/worker/index.ts';
+import {
+  buildShortLinkRegistry,
+  computeShortHash,
+  getShortLinkForPath,
+  getShortRedirectRules,
+} from '../src/lib/shortlinks.ts';
 
 const TEST_SECRET = 'test-hmac-secret-0123456789abcdef';
 const TEST_AUDIENCE_ID = 'aud_test_123';
@@ -612,4 +618,48 @@ test('worker index: routes unknown /api/* to 404 and falls back to ASSETS', asyn
   const assetRes = await worker.fetch(new Request('https://musingsofmy.today/about/'), env);
   assert.equal(assetRes.status, 200);
   assert.equal(await assetRes.text(), 'asset-ok');
+});
+
+test('shortlinks: deterministic 4-char codes, vanity aliases, and collision rejection', async () => {
+  const samplePath = '/2026/11/26/config-as-code-cloudflare-workers-migration/';
+  const firstHash = computeShortHash(samplePath);
+  assert.match(firstHash, /^[0-9a-z]{4}$/);
+  assert.equal(firstHash, computeShortHash(samplePath));
+
+  const reg = buildShortLinkRegistry(
+    [
+      { canonicalPath: samplePath, customShort: 'cf-edge' },
+      { canonicalPath: '/uses/' },
+    ],
+    'https://kenhen.win',
+  );
+  const customEntry = reg.byPath.get(samplePath);
+  assert.equal(customEntry?.code, 'cf-edge');
+  assert.equal(customEntry?.hashCode, firstHash);
+  assert.equal(customEntry?.shortUrl, 'https://kenhen.win/s/cf-edge');
+  assert.equal(customEntry?.displayUrl, 'kenhen.win/s/cf-edge');
+  // Both custom vanity alias and fallback 4-char hash point to canonical path
+  assert.equal(reg.codeToPath.get('cf-edge'), samplePath);
+  assert.equal(reg.codeToPath.get(firstHash), samplePath);
+
+  const rules = getShortRedirectRules(reg);
+  assert.ok(rules.includes(`/s/cf-edge ${samplePath} 301`));
+  assert.ok(rules.includes(`/s/${firstHash} ${samplePath} 301`));
+  assert.ok(rules.includes('/s/uses /uses/ 301'));
+
+  assert.throws(
+    () =>
+      buildShortLinkRegistry([
+        { canonicalPath: '/a/', customShort: 'dup' },
+        { canonicalPath: '/b/', customShort: 'dup' },
+      ]),
+    /Duplicate custom short alias/,
+  );
+
+  // Live repo registry maps posts and pages with valid 4-char Base36 codes
+  const livePost = getShortLinkForPath(samplePath);
+  assert.ok(livePost);
+  assert.match(livePost.hashCode, /^[0-9a-z]{4}$/);
+  assert.equal(livePost.shortUrl, `https://kenhen.win/s/${livePost.code}`);
+  assert.equal(getShortLinkForPath('/nonexistent-404/'), null);
 });

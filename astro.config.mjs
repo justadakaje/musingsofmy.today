@@ -5,6 +5,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { SECTIONS } from './src/site.ts';
+import { getShortRedirectRules } from './src/lib/shortlinks.ts';
 
 /**
  * Writes dist/_redirects and dist/_headers (Cloudflare Workers static assets, same format as
@@ -32,6 +33,7 @@ function cloudflareRedirects() {
           '/archify/config-as-code-cloudflare.html /archify/config-as-code-cloudflare/ 301',
           '/2026/11/30/get-used-to-it-part-1/ /2026/11/25/get-used-to-it-part-1/ 301',
           '/2026/11/28/the-patchpocalypse-and-the-great-tech-cascade/ /2026/11/25/the-patchpocalypse-and-the-great-tech-cascade/ 301',
+          ...getShortRedirectRules(),
         ];
         const dynamics = [
           '# Anything under an old category (child categories, feeds, page/2/) → its section.',

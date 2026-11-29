@@ -42,6 +42,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds, validates, then deploys `mai
 - 2026-11-25: Dynamic OG cards, 2x2 Projects grid, Archify trailing-slash redirect, Giscus fallback for zero-comment posts (PR #2).
 - 2026-11-26: Air-gapped newsletter dispatch (`/api/subscribe/dispatch`), Cloudflare Web Analytics & Turnstile on `/subscribe/`, live Discord thread previews (`/api/discord/thread/:postId`), and Cloudflare Workers migration post (PR #4, Wave 2).
 - 2026-11-28: Discovery & UX polish (mobile nav drawer, RSS discovery, series nav, code copy & heading anchors, 404 search), Section & Podcast RSS/Transcripts/JSON-LD, `/now/` & `/uses/` living pages, edge-cached Twitch Live Pulse (`/api/live`), IndexNow submission + strict CSP/`_headers`, and migration closeout (Waves 3–5).
+- 2026-11-29: ShortURLs via `kenhen.win/s/<code>` → `musingsofmy.today/s/<code>` (deterministic 4-char Base36 codes + optional frontmatter `short:` vanity aliases, `<link rel="shortlink">`, and header/CTA copy chips).
 
 ### In flight (as of 2026-11-28)
 

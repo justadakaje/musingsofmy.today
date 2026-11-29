@@ -16,7 +16,7 @@ const { title, url } = Astro.props;
     type="text"
     readonly
     class="visually-hidden"
-    id="post-canonical-url"
+    id="post-short-url"
     value={url}
     aria-hidden="true"
     tabindex="-1"
@@ -26,10 +26,10 @@ const { title, url } = Astro.props;
       type="button"
       class="btn ghost clip copy-button"
       command="--copy"
-      commandfor="post-canonical-url"
+      commandfor="post-short-url"
     >
       <span class="icon" aria-hidden="true">⧉</span>
-      <span>copy link</span>
+      <span>copy short link</span>
     </button>
     <span class="tip" role="status"></span>
   </span>
