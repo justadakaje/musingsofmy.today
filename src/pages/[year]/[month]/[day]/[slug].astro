@@ -15,9 +15,11 @@ import RelatedPosts from '../../../../components/RelatedPosts.astro';
 import TranscriptViewer from '../../../../components/TranscriptViewer.astro';
 import PostCta from '../../../../components/PostCta.astro';
 import PostEnhancements from '../../../../components/PostEnhancements.astro';
+import ShortLinkChip from '../../../../components/ShortLinkChip.astro';
 import { mdxComponents } from '../../../../components/mdx';
 import { getPosts, postParams, postPath, fmtDate, readMinutes, tagSlug, type Post } from '../../../../lib/posts';
 import { getRelatedPosts } from '../../../../lib/related';
+import { getShortLinkForPath } from '../../../../lib/shortlinks';
 import { sectionById, SITE } from '../../../../site';
 
 export async function getStaticPaths() {
@@ -58,6 +60,7 @@ const og = d.cover
   ? (await getImage({ src: d.cover.src, width: 1200, format: 'jpg' })).src
   : `/og/${post.id}.png`;
 const canonicalUrl = new URL(postPath(post), Astro.site ?? SITE.url).toString();
+const shortLink = getShortLinkForPath(postPath(post))!;
 const ogAbsolute = new URL(og, Astro.site ?? SITE.url).toString();
 
 const inSeries = seriesParts.length > 1;
@@ -103,6 +106,7 @@ const blogPostingLd: Record<string, unknown> = {
         <span>{minutes} min read</span>
         <span>{SITE.author}</span>
         {d.updated && fmtDate(d.updated) !== fmtDate(d.date) && <span>updated {fmtDate(d.updated)}</span>}
+        <ShortLinkChip url={shortLink.shortUrl} id="post-head-short-url" />
       </div>
     </div>
   </header>
@@ -135,7 +139,7 @@ const blogPostingLd: Record<string, unknown> = {
           <div class="tags">{d.tags.map((t) => <a class="tag" href={`/tag/${tagSlug(t)}/`}>{t}</a>)}</div>
         )}
       </div>
-      <PostCta title={d.title} url={canonicalUrl} />
+      <PostCta title={d.title} url={shortLink.shortUrl} />
       <RelatedPosts posts={relatedPosts} />
       <div id="comments" class="comments-zone">
         <ArchivedComments wpcomId={d.legacy?.wpcom_id} />

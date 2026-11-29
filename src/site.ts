@@ -8,6 +8,7 @@ export const SITE = {
   title: 'Musings of My Today',
   domain: 'musingsofmy.today',
   url: 'https://musingsofmy.today',
+  shortUrlBase: 'https://kenhen.win',
   description: 'The weblog of a curious mind.',
   author: 'Kenneth Henseler',
   /** WordPress permalinks use the site's local date, so URLs are computed in this zone. */

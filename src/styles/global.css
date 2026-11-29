@@ -185,7 +185,7 @@ footer ul a:hover { color: var(--text); }
 .art-head .wrap { position: relative; max-width: 940px; padding-top: 70px; padding-bottom: 96px; }
 .crumbs { font: 500 13px var(--mono); color: var(--subtle); }
 .art-head h1 { margin: 16px 0 20px; font: 900 50px/1.08 var(--display); color: var(--text); letter-spacing: -0.015em; overflow-wrap: anywhere; }
-.art-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 400 13.5px var(--mono); color: var(--subtle); }
+.art-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font: 400 13.5px var(--mono); color: var(--subtle); }
 .art-meta b { color: var(--muted); font-weight: 500; }
 .art-grid { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 64px; justify-content: center; padding-top: 48px; }
 .art-grid.no-toc { grid-template-columns: minmax(0, 720px); }
@@ -433,7 +433,7 @@ footer ul a:hover { color: var(--text); }
 }
 
 /* ---------- article QoL: copy buttons & heading anchors (BLOG-09) ---------- */
-:is(.copyable, .post-cta) .copy {
+.copy {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -456,7 +456,17 @@ footer ul a:hover { color: var(--text); }
 .copy-button[data-copied] { border-color: var(--success); color: var(--success); }
 .copy-button[data-failed] { border-color: var(--danger); color: var(--danger); }
 
-:is(.copyable, .post-cta) .copy .tip {
+.copy-button.shortlink-chip {
+  padding: 2px 8px;
+  font: 500 12.5px var(--mono);
+  color: var(--cyan);
+  background: rgba(10, 18, 24, 0.72);
+}
+.page-head-shortlink {
+  margin-top: 14px;
+}
+
+.copy .tip {
   position: absolute;
   inset-block-end: calc(100% + 6px);
   inset-inline-end: 0;
@@ -485,7 +495,7 @@ footer ul a:hover { color: var(--text); }
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.copyable, .post-cta) .copy .tip {
+  .copy .tip {
     transform: none;
     transition: opacity var(--khc-duration-fast) linear;
   }

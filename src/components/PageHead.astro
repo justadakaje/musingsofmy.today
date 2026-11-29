@@ -1,10 +1,16 @@
 ---
+import ShortLinkChip from './ShortLinkChip.astro';
+import { getShortLinkForPath } from '../lib/shortlinks';
+
 interface Props {
   eyebrow: string;
   title: string;
   lede?: string;
+  shortUrl?: string | false;
 }
-const { eyebrow, title, lede } = Astro.props;
+const { eyebrow, title, lede, shortUrl } = Astro.props;
+const resolvedShort =
+  shortUrl === false ? null : (shortUrl ?? getShortLinkForPath(Astro.url.pathname)?.shortUrl ?? null);
 ---
 <header class="page-head">
   <div class="floor" style="top:80%"></div><div class="horizon" style="top:80%"></div>
@@ -13,5 +19,12 @@ const { eyebrow, title, lede } = Astro.props;
     <h1>{title}</h1>
     {lede && <p>{lede}</p>}
     <slot />
+    {
+      resolvedShort && (
+        <div class="page-head-shortlink">
+          <ShortLinkChip url={resolvedShort} id="page-head-short-url" />
+        </div>
+      )
+    }
   </div>
 </header>
