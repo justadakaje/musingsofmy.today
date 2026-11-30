@@ -1,0 +1,268 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Giscus from '../../components/Giscus.astro';
+import PostCta from '../../components/PostCta.astro';
+import PostEnhancements from '../../components/PostEnhancements.astro';
+import ShortLinkChip from '../../components/ShortLinkChip.astro';
+import { mdxComponents } from '../../components/mdx';
+import { fmtCompactTokens, fmtDuration, getLogs, logPath, SURFACE_META, totalTokens, type LogEntry } from '../../lib/logs';
+import { fmtDate, readMinutes } from '../../lib/posts';
+import { getShortLinkForPath } from '../../lib/shortlinks';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const logs = await getLogs();
+  return logs.map((log, i) => {
+    logPath(log);
+    return {
+      params: { date: log.id },
+      props: { log, newer: logs[i - 1], older: logs[i + 1] },
+    };
+  });
+}
+
+interface Props {
+  log: LogEntry;
+  newer?: LogEntry;
+  older?: LogEntry;
+}
+const { log, newer, older } = Astro.props;
+const { Content, headings } = await render(log);
+const d = log.data;
+const m = d.metrics;
+const minutes = readMinutes(log.body);
+
+const top = Math.min(...headings.map((h) => h.depth).filter((x) => x >= 2), 6);
+const toc = headings.filter((h) => h.depth === top);
+const showToc = toc.length >= 2;
+
+const canonicalPath = logPath(log);
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? SITE.url).toString();
+const shortLink = getShortLinkForPath(canonicalPath)!;
+const ogPath = `/og/log-${log.id}.png`;
+const ogAbsolute = new URL(ogPath, Astro.site ?? SITE.url).toString();
+
+const learnsCount = Math.max(m.orchestration.learns, d.learnings.length);
+const agyTot = m.tokens.agy_input + m.tokens.agy_cached + m.tokens.agy_output;
+const claudeTot = m.tokens.claude_input + m.tokens.claude_cached + m.tokens.claude_output;
+const allTokens = totalTokens(m.tokens);
+
+const logLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString(),
+  ...(d.updated ? { dateModified: d.updated.toISOString() } : {}),
+  url: canonicalUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  image: ogAbsolute,
+  author: { '@type': 'Person', name: SITE.author, url: SITE.url },
+  publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
+  articleSection: 'work.log',
+  ...(d.tags.length > 0 ? { keywords: d.tags.join(', ') } : {}),
+};
+---
+<Base
+  title={`${log.id} · ${d.title}`}
+  description={d.summary}
+  type="article"
+  published={d.date}
+  image={ogPath}
+  nav="log"
+  jsonLd={logLd}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={`work.log · ${SITE.title}`}
+    href="/log/rss.xml"
+  />
+  <header class="art-head">
+    <div class="floor" style="top:84%"></div><div class="horizon" style="top:84%"></div>
+    <div class="wrap">
+      <div class="crumbs">
+        <a href="/log/">work.log</a> / <span>{log.id}</span>
+      </div>
+      <h1 data-pagefind-body>{d.title}</h1>
+      <div class="art-meta">
+        <span><b><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time></b></span>
+        <span>{minutes} min read</span>
+        {m.active_minutes > 0 && <span>{fmtDuration(m.active_minutes)} active</span>}
+        <span>{m.sessions.total} sessions</span>
+        <span>{m.tool_calls.total.toLocaleString('en-US')} tool calls</span>
+        {m.git.commits > 0 && <span>{m.git.commits} commits</span>}
+        <ShortLinkChip url={shortLink.shortUrl} id="post-head-short-url" />
+      </div>
+      <div class="tags log-head-agents" aria-label="Active surfaces on this day">
+        {d.surfaces.map((s) => (
+          <span class={`agent-chip ${SURFACE_META[s].cls}`}>{SURFACE_META[s].label}</span>
+        ))}
+        {learnsCount > 0 && (
+          <span class="tag gold">+{learnsCount} /learn</span>
+        )}
+      </div>
+    </div>
+  </header>
+
+  <main class={`wrap art-grid${showToc ? '' : ' no-toc'}`}>
+    {showToc && (
+      <aside class="toc" aria-label="On this page">
+        <h6>// on this page</h6>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </aside>
+    )}
+    <article>
+      <section class="metrics-panel clip" aria-label="Session telemetry">
+        <div class="metrics-head">
+          <span>// session.metrics</span>
+          <span class="path">{log.id} · America/Chicago</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-k">surfaces &amp; time</span>
+            <strong class="metric-v">{fmtDuration(m.active_minutes)}</strong>
+            <span class="metric-sub">
+              agy desktop {m.sessions.agy_desktop} · cli {m.sessions.agy_cli}<br />
+              claude desktop {m.sessions.claude_desktop} · cli {m.sessions.claude_cli}
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">execution loop</span>
+            <strong class="metric-v">{m.tool_calls.total.toLocaleString('en-US')} tools</strong>
+            <span class="metric-sub">
+              {m.prompts} prompts · {m.agent_steps.toLocaleString('en-US')} steps<br />
+              sh {m.tool_calls.shell} · edit {m.tool_calls.file_edits} · read {m.tool_calls.file_reads} · mcp {m.tool_calls.mcp} · web {m.tool_calls.web}
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">orchestration</span>
+            <strong class="metric-v">{m.orchestration.plan_handoffs} plans · {m.orchestration.subagents} subagents</strong>
+            <span class="metric-sub">
+              {m.orchestration.compactions} compactions · {learnsCount} /learn
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">token economy</span>
+            <strong class="metric-v">{fmtCompactTokens(allTokens)} ({m.tokens.cache_hit_pct}% cache)</strong>
+            <span class="metric-sub">
+              agy {fmtCompactTokens(agyTot)} (out {fmtCompactTokens(m.tokens.agy_output)})<br />
+              claude {fmtCompactTokens(claudeTot)} (out {fmtCompactTokens(m.tokens.claude_output)})
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">git diff</span>
+            <strong class="metric-v">{m.git.commits} commits (+{m.git.lines_added.toLocaleString('en-US')} / -{m.git.lines_deleted.toLocaleString('en-US')})</strong>
+            <span class="metric-sub">
+              {m.git.files_changed} files · {m.git.public_commits} public · {m.git.private_commits} private{m.git.bot_commits > 0 ? ` · ${m.git.bot_commits} bot` : ''}
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">github flow</span>
+            <strong class="metric-v">{m.github.prs_merged} PRs merged</strong>
+            <span class="metric-sub">
+              {m.github.prs_closed} PRs closed · {m.github.issues_opened} issues opened · {m.github.issues_closed} closed
+            </span>
+          </div>
+        </div>
+        {(d.skills_used.length > 0 || d.mcp_servers.length > 0) && (
+          <div class="metrics-chips">
+            {d.skills_used.length > 0 && (
+              <div>
+                <span class="metric-k">skills:</span>{' '}
+                {d.skills_used.map((sk) => <code class="metric-chip">{sk}</code>)}
+              </div>
+            )}
+            {d.mcp_servers.length > 0 && (
+              <div>
+                <span class="metric-k">mcp:</span>{' '}
+                {d.mcp_servers.map((srv) => <code class="metric-chip">{srv}</code>)}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {d.terminal?.length ? (
+        <div class="term log-term clip" aria-label="Session terminal summary">
+          {d.terminal.map((l) =>
+            l.kind === 'prompt' ? (
+              <div><span class="prompt">$</span> {l.text}</div>
+            ) : l.kind === 'ok' ? (
+              <div><span class="ok">✓</span> {l.text}{l.note && <> <span class="c">{l.note}</span></>}</div>
+            ) : (
+              <div><span class="x">✗</span> {l.text}{l.note && <> <span class="c">{l.note}</span></>}</div>
+            ),
+          )}
+        </div>
+      ) : null}
+
+      {d.learnings.length > 0 && (
+        <section class="learn-box clip" aria-label="Agy /learn outcomes">
+          <h2>// agy /learn</h2>
+          <ul>
+            {d.learnings.map((item) => (
+              <li>
+                <span class="tag gold">{item.kind}</span>
+                <span class="learn-scope">{item.scope}</span>
+                <span class="learn-summary">{item.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {d.watchers.length > 0 && (
+        <section class="watcher-box clip" aria-label="Repository watchers">
+          <h2>// repo watchers</h2>
+          <ul>
+            {d.watchers.map((w) => (
+              <li>
+                <span class="tag">{w.actor}</span>
+                <span>{w.note}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div class="prose" data-post-body data-pagefind-body>
+        <Content components={mdxComponents} />
+      </div>
+
+      <div class="post-foot">
+        <div>
+          logged in <a href="/log/">// work.log</a>
+          {d.repos.length > 0 && <> · repos: {d.repos.join(', ')}</>}
+        </div>
+        {d.tags.length > 0 && (
+          <div class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        )}
+      </div>
+
+      <PostCta title={`${log.id} · ${d.title}`} url={shortLink.shortUrl} />
+
+      <div id="comments" class="comments-zone">
+        <Giscus />
+      </div>
+
+      <nav class="pager" aria-label="More daily logs">
+        {newer && (
+          <a class="newer" href={logPath(newer)}>
+            <span>← newer day ({newer.id})</span>
+            {newer.data.title}
+          </a>
+        )}
+        {older && (
+          <a class="next" href={logPath(older)}>
+            <span>older day ({older.id}) →</span>
+            {older.data.title}
+          </a>
+        )}
+      </nav>
+    </article>
+  </main>
+  <PostEnhancements />
+</Base>

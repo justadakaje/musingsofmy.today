@@ -1,0 +1,79 @@
+---
+title: "Bootstrapping daw-agent-skills & FFmpeg DSP Forensics"
+date: "2026-11-23T20:00:00-06:00"
+summary: "Kicked off a shared audio DSP forensics skill repo after analyzing an unreleased WAV mix, while Dependabot cleared routine dependency bumps."
+surfaces: ["agy-desktop"]
+repos: ["daw-agent-skills", "SkyAlertsApp"]
+tags: ["agy-workflow", "audio-dsp", "ffmpeg", "open-source-patterns"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 13
+  sessions:
+    total: 1
+    agy_desktop: 1
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 3
+  agent_steps: 94
+  tool_calls:
+    total: 52
+    shell: 18
+    file_edits: 12
+    file_reads: 14
+    mcp: 0
+    web: 0
+  orchestration:
+    plan_handoffs: 2
+    subagents: 0
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 1913730
+    agy_cached: 6138242
+    agy_output: 88126
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 76.2
+  git:
+    commits: 1
+    bot_commits: 4
+    public_commits: 0
+    private_commits: 1
+    files_changed: 7
+    lines_added: 1972
+    lines_deleted: 0
+  github:
+    prs_merged: 0
+    prs_closed: 2
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-23"
+  - kind: "ok"
+    text: "1 agy-desktop · 13m · 18 shell / 12 edits · 1 commit (+1,972 LOC)"
+---
+
+## Shipped & Touched
+
+- **Audio DSP Forensics Skill Repo (`daw-agent-skills`, private):** Shipped the initial Node.js + FFmpeg audio DSP analyzer and A/B mix comparator (`1d47d33`, `7` files, `+1,972` lines) so mix-feedback sessions could rely on measured loudness, spectrum, and stereo metrics instead of vague adjectives.
+- **Sky Alerts (`SkyAlertsApp`, private):** Dependabot automated `4` dependency maintenance commits and closed `2` superseded PRs (`#53`, `#55`) across `npm`, `ruff`, and GitHub Actions.
+
+## How I Used Agy & Claude
+
+- Started in an exploratory Antigravity Desktop session (`bb55d96c`, `94` steps across `3` prompts, `76.2%` prompt-cache hit rate) by feeding a raw `.wav` bounce for classification and mix critique.
+- Used `2` plan-mode handoffs to extract the one-off inspection logic into a repeatable Node.js + FFmpeg CLI skill repo structured for both Antigravity and Claude Code.
+
+## Agy /learn & Engineering Takeaways
+
+- **Package repeatable prompts into deterministic CLI tools before they fossilize:** Extracting the audio-review prompt into a structured Node.js + FFmpeg JSON analyzer in `13` minutes immediately created an inspectable contract a collaborator on Claude Code could test, benchmark, and PR against the next morning.
+- **Pair subjective LLM listening with objective DSP telemetry:** Raw LLM critique on audio bounces drifts without anchors; extracting integrated LUFS, true-peak headroom, stereo correlation, and octave-band energy via FFmpeg turns subjective feedback into falsifiable mix checks.
+- **Keep repo label taxonomies aligned with Dependabot config:** Dependabot flagged missing `dependencies`, `lane:frontend`, `lane:database`, and `lane:devops` labels on `SkyAlertsApp` automated PRs — stale label configs fail silently unless audited periodically.
+
+## Repo Watchers & Next Up
+
+- Dependabot (`dependabot[bot]`) flagged missing lane labels on `SkyAlertsApp` while closing superseded dependency PRs `#53` and `#55`.
+- Queued next: reviewing incoming collaborator PRs on `daw-agent-skills` and wiring a shared cloud knowledge backend.

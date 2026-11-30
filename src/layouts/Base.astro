@@ -25,7 +25,7 @@ interface Props {
   type?: 'website' | 'article';
   published?: Date;
   noindex?: boolean;
-  nav?: 'writing' | 'podcasts' | 'about' | 'search' | null;
+  nav?: 'writing' | 'log' | 'podcasts' | 'about' | 'search' | null;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 const { title, description = SITE.description, image = '/social.png', type = 'website', published, noindex = false, nav = null, jsonLd } = Astro.props;
@@ -57,6 +57,7 @@ const sigImg = await getImage({ src: avatar, width: 104, height: 104, format: 'w
 const metaDesc = description.length > 200 ? description.slice(0, 197).replace(/\s+\S*$/, '') + '…' : description;
 const links = [
   { id: 'writing', label: 'writing', href: '/archive/' },
+  { id: 'log', label: 'log', href: '/log/' },
   { id: 'podcasts', label: 'podcasts', href: '/podcasts/' },
   { id: 'projects', label: 'projects', href: '/#projects' },
   { id: 'about', label: 'about', href: '/about/' },

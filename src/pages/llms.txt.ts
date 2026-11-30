@@ -4,6 +4,7 @@
  */
 import type { APIContext } from 'astro';
 import { PROJECTS } from '../data/home';
+import { getLogs, logPath } from '../lib/logs';
 import { fmtDate, getPosts, postPath } from '../lib/posts';
 import { SECTIONS, SHOWS, SHOW_IDS, SITE, sectionById } from '../site';
 
@@ -12,7 +13,9 @@ const LATEST_LIMIT = 15;
 export async function GET(context: APIContext) {
   const site = context.site ?? new URL(SITE.url);
   const abs = (p: string) => new URL(p, site).toString();
-  const posts = (await getPosts()).slice(0, LATEST_LIMIT);
+  const [allPosts, allLogs] = await Promise.all([getPosts(), getLogs()]);
+  const posts = allPosts.slice(0, LATEST_LIMIT);
+  const logs = allLogs.slice(0, 7);
 
   const lines: string[] = [
     `# ${SITE.title}`,
@@ -21,6 +24,7 @@ export async function GET(context: APIContext) {
     '',
     `- URL: ${site.toString()}`,
     `- RSS: ${abs('/rss.xml')}`,
+    `- Work Log: ${abs('/log/')} (RSS: ${abs('/log/rss.xml')})`,
     `- Subscribe: ${abs('/subscribe/')}`,
     `- Now: ${abs('/now/')}`,
     `- Uses: ${abs('/uses/')}`,
@@ -53,6 +57,14 @@ export async function GET(context: APIContext) {
       const desc = p.data.description ? ` — ${p.data.description}` : '';
       return `- [${p.data.title}](${abs(postPath(p))}) (${fmtDate(p.data.date)}, ${sec})${desc}`;
     }),
+    ...(logs.length > 0
+      ? [
+          '',
+          `## Latest ${logs.length} Work Logs`,
+          '',
+          ...logs.map((l) => `- [${l.id} · ${l.data.title}](${abs(logPath(l))}) (${l.data.surfaces.join(', ')}) — ${l.data.summary}`),
+        ]
+      : []),
   ];
 
   return new Response(`${lines.join('\n')}\n`, {

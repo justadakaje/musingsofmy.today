@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { NOW, PROJECTS } from '../data/home';
+import { getLogs, logPath } from '../lib/logs';
 import { getPosts, postPath } from '../lib/posts';
 import { SHOWS } from '../site';
 
-const posts = await getPosts();
+const [posts, logs] = await Promise.all([getPosts(), getLogs()]);
 const latestEp = posts.find((p) => p.data.podcast?.episode);
+const latestLog = logs[0];
 const rr = SHOWS['runtime-reality'];
 const ca = SHOWS['chronos-archive'];
 ---
@@ -43,8 +45,14 @@ const ca = SHOWS['chronos-archive'];
             <dd>{r.href ? <a href={r.href}>{r.v}</a> : r.v}</dd>
           </>
         ))}
+        {latestLog && (
+          <>
+            <dt>work.log</dt>
+            <dd><a href={logPath(latestLog)}>{latestLog.id}</a> — {latestLog.data.title}</dd>
+          </>
+        )}
       </dl>
-      <div class="now-foot"><span>last updated {NOW.updated}</span><a href="/subscribe/">subscribe →</a></div>
+      <div class="now-foot"><span>last updated {NOW.updated}</span><span><a href="/log/">/log/</a> · <a href="/subscribe/">subscribe →</a></span></div>
     </section>
 
     <div class="sec"><h2>// podcasts in production</h2><span class="rule"></span><a href="/podcasts/">all episodes →</a></div>

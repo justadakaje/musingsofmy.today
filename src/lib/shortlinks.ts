@@ -25,9 +25,11 @@ export interface ShortLinkRegistry {
 }
 
 const POST_FOLDER = /^(\d{4})-(\d{2})-(\d{2})-([a-z0-9][a-z0-9-]*)$/;
-const STATIC_CANONICAL_PATHS = ['/', '/now/', '/uses/', '/podcasts/', '/archive/', '/subscribe/', '/search/'] as const;
+const LOG_FILE = /^(\d{4}-\d{2}-\d{2})\.mdx?$/;
+const STATIC_CANONICAL_PATHS = ['/', '/log/', '/now/', '/uses/', '/podcasts/', '/archive/', '/subscribe/', '/search/'] as const;
 
 export const BUILTIN_SHORT_ALIASES: Record<string, string> = {
+  log: '/log/',
   now: '/now/',
   uses: '/uses/',
   about: '/about/',
@@ -187,7 +189,9 @@ function loadRepoInputs(): ShortLinkInput[] {
   const includeDrafts = process.env.NODE_ENV === 'development';
   const repoRoot = resolveRepoRoot();
   const inputs: ShortLinkInput[] = [
-    ...STATIC_CANONICAL_PATHS.map((canonicalPath) => ({ canonicalPath })),
+    ...STATIC_CANONICAL_PATHS.map((canonicalPath) =>
+      canonicalPath === '/log/' ? { canonicalPath, customShort: 'log' } : { canonicalPath },
+    ),
     ...SECTIONS.map((s) => ({ canonicalPath: `/section/${s.id}/` })),
   ];
 
@@ -214,6 +218,18 @@ function loadRepoInputs(): ShortLinkInput[] {
       if (skip) continue;
       const [, y, mo, d, slug] = match;
       inputs.push({ canonicalPath: `/${y}/${mo}/${d}/${slug}/`, customShort });
+    }
+  }
+
+  const logsDir = path.join(repoRoot, 'src/content/logs');
+  if (fs.existsSync(logsDir)) {
+    for (const ent of fs.readdirSync(logsDir, { withFileTypes: true })) {
+      if (!ent.isFile()) continue;
+      const match = LOG_FILE.exec(ent.name);
+      if (!match) continue;
+      const { skip, customShort } = parseFrontmatterMeta(path.join(logsDir, ent.name), includeDrafts);
+      if (skip) continue;
+      inputs.push({ canonicalPath: `/log/${match[1]}/`, customShort });
     }
   }
 

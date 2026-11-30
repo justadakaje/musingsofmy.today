@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import LogRow from '../../components/LogRow.astro';
+import { fmtCompactTokens, fmtDuration, getLogs, totalTokens } from '../../lib/logs';
+import { SITE } from '../../site';
+
+const logs = await getLogs();
+const months = [...new Set(logs.map((l) => l.id.slice(0, 7)))];
+
+const totals = logs.reduce(
+  (acc, l) => {
+    const m = l.data.metrics;
+    acc.minutes += m.active_minutes;
+    acc.agyDesktop += m.sessions.agy_desktop;
+    acc.agyCli += m.sessions.agy_cli;
+    acc.claude += m.sessions.claude_desktop + m.sessions.claude_cli;
+    acc.toolCalls += m.tool_calls.total;
+    acc.tokens += totalTokens(m.tokens);
+    acc.promptTokens += m.tokens.agy_input + m.tokens.agy_cached + m.tokens.claude_input + m.tokens.claude_cached;
+    acc.cachedTokens += m.tokens.agy_cached + m.tokens.claude_cached;
+    acc.commits += m.git.commits;
+    acc.added += m.git.lines_added;
+    acc.deleted += m.git.lines_deleted;
+    acc.learns += Math.max(m.orchestration.learns, l.data.learnings.length);
+    return acc;
+  },
+  {
+    minutes: 0,
+    agyDesktop: 0,
+    agyCli: 0,
+    claude: 0,
+    toolCalls: 0,
+    tokens: 0,
+    promptTokens: 0,
+    cachedTokens: 0,
+    commits: 0,
+    added: 0,
+    deleted: 0,
+    learns: 0,
+  },
+);
+
+const cacheHitPct = totals.promptTokens > 0 ? ((totals.cachedTokens / totals.promptTokens) * 100).toFixed(1) : '0.0';
+const agyDesktopDays = logs.filter((l) => l.data.surfaces.includes('agy-desktop')).length;
+const agyCliDays = logs.filter((l) => l.data.surfaces.includes('agy-cli')).length;
+const claudeDays = logs.filter(
+  (l) => l.data.surfaces.includes('claude-desktop') || l.data.surfaces.includes('claude-cli'),
+).length;
+const learnDays = logs.filter((l) => l.data.metrics.orchestration.learns > 0 || l.data.learnings.length > 0).length;
+const watcherDays = logs.filter((l) => l.data.surfaces.includes('grok-bot') || l.data.watchers.length > 0).length;
+---
+<Base
+  title="Work Log"
+  description="Daily open-source engineering, Antigravity (Desktop & CLI) /learn codifications, Claude Code sessions, and GitHub telemetry."
+  nav="log"
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={`work.log · ${SITE.title}`}
+    href="/log/rss.xml"
+  />
+  <PageHead
+    eyebrow="// work.log"
+    title="Daily Session Log"
+    lede="Open-source build ledger: what shipped, how I steered Agy (Desktop & CLI) and Claude Code, what /learn codified, and full session telemetry."
+  >
+    <div class="log-telemetry" aria-label="Work log totals">
+      <span><b>{logs.length}</b> days</span>
+      <span><b>{fmtDuration(totals.minutes)}</b> active</span>
+      <span><b>{totals.agyDesktop}</b> agy desktop{totals.agyCli > 0 ? ` · ${totals.agyCli} cli` : ''}</span>
+      <span><b>{totals.claude}</b> claude</span>
+      <span><b>{totals.toolCalls.toLocaleString('en-US')}</b> tool calls</span>
+      <span><b>{fmtCompactTokens(totals.tokens)}</b> tokens ({cacheHitPct}% cache)</span>
+      <span><b>{totals.commits}</b> commits (+{totals.added.toLocaleString('en-US')}/-{totals.deleted.toLocaleString('en-US')})</span>
+      <span><b>{totals.learns}</b> /learn</span>
+      <a href="/log/rss.xml">log rss ↗</a>
+    </div>
+    <search aria-label="Filter work logs">
+      <div class="lanes log-filter-bar" role="group" aria-label="Filter entries by surface or /learn">
+        <button type="button" class="lane clip log-filter-btn" data-filter="all" aria-pressed="true">
+          all <i>{logs.length}</i>
+        </button>
+        <button type="button" class="lane clip log-filter-btn" data-filter="agy-desktop" aria-pressed="false">
+          agy desktop <i>{agyDesktopDays}</i>
+        </button>
+        {agyCliDays > 0 && (
+          <button type="button" class="lane clip log-filter-btn" data-filter="agy-cli" aria-pressed="false">
+            agy cli <i>{agyCliDays}</i>
+          </button>
+        )}
+        <button type="button" class="lane clip log-filter-btn" data-filter="claude" aria-pressed="false">
+          claude <i>{claudeDays}</i>
+        </button>
+        <button type="button" class="lane clip log-filter-btn" data-filter="learn" aria-pressed="false">
+          /learn <i>{learnDays}</i>
+        </button>
+        {watcherDays > 0 && (
+          <button type="button" class="lane clip log-filter-btn" data-filter="watchers" aria-pressed="false">
+            watchers &amp; grok bot <i>{watcherDays}</i>
+          </button>
+        )}
+      </div>
+      <p id="log-filter-status" class="log-filter-status" role="status" aria-live="polite">
+        Showing all {logs.length} daily logs.
+      </p>
+    </search>
+  </PageHead>
+
+  <main class="wrap">
+    {months.map((m) => (
+      <section class="log-month-group" data-month={m}>
+        <h2 class="year">// {m}</h2>
+        <div class="log">
+          {logs.filter((l) => l.id.startsWith(m)).map((l) => <LogRow log={l} />)}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+
+<script>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.log-filter-btn'));
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.log-row'));
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('.log-month-group'));
+    const status = document.getElementById('log-filter-status');
+    if (buttons.length === 0 || rows.length === 0 || !status) return;
+
+    function matches(row: HTMLElement, filter: string): boolean {
+      if (filter === 'all') return true;
+      const surfaces = (row.dataset.surfaces || '').split(/\s+/);
+      if (filter === 'learn') return row.dataset.hasLearn === 'true';
+      if (filter === 'watchers') return surfaces.includes('grok-bot');
+      if (filter === 'claude') return surfaces.includes('claude-desktop') || surfaces.includes('claude-cli');
+      return surfaces.includes(filter);
+    }
+
+    function applyFilter(filter: string) {
+      let visible = 0;
+      for (const row of rows) {
+        const show = matches(row, filter);
+        row.hidden = !show;
+        if (show) visible += 1;
+      }
+      for (const g of groups) {
+        const hasVisible = Array.from(g.querySelectorAll<HTMLElement>('.log-row')).some((r) => !r.hidden);
+        g.hidden = !hasVisible;
+      }
+      for (const btn of buttons) {
+        const active = btn.dataset.filter === filter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      status!.textContent =
+        filter === 'all'
+          ? `Showing all ${visible} daily logs.`
+          : `Showing ${visible} log${visible === 1 ? '' : 's'} matching "${filter}".`;
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filter || 'all');
+      });
+    }
+  })();
+</script>

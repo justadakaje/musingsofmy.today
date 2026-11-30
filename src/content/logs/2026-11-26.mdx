@@ -1,0 +1,86 @@
+---
+title: "1Password-Only MCP Bridge (/learn), Wave 2 Blog & 4-Wave Studio Sprint"
+date: "2026-11-26T20:00:00-06:00"
+summary: "Replaced plaintext ADC auth with an in-memory 1Password stdio-to-HTTP MCP bridge via /learn, shipped Wave 2 blog features, and landed 4 feature waves on DAW skills."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "daw-agent-skills", "SkyAlertsApp", "livestream-production"]
+tags: ["1password", "mcp", "learn", "cloudflare-workers", "audio-dsp"]
+skills_used: []
+mcp_servers: ["cloudflare", "gemini-api-docs", "trello"]
+metrics:
+  active_minutes: 237
+  sessions:
+    total: 15
+    agy_desktop: 14
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 42
+  agent_steps: 1661
+  tool_calls:
+    total: 1071
+    shell: 238
+    file_edits: 244
+    file_reads: 293
+    mcp: 83
+    web: 9
+  orchestration:
+    plan_handoffs: 14
+    subagents: 4
+    compactions: 3
+    learns: 1
+  tokens:
+    agy_input: 12513760
+    agy_cached: 67292350
+    agy_output: 708194
+    claude_input: 242738
+    claude_cached: 5689833
+    claude_output: 32171
+    cache_hit_pct: 85.1
+  git:
+    commits: 14
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 12
+    files_changed: 210
+    lines_added: 46195
+    lines_deleted: 585
+  github:
+    prs_merged: 7
+    prs_closed: 0
+    issues_opened: 35
+    issues_closed: 15
+learnings:
+  - kind: "skill"
+    scope: "global GEMINI.md + onepassword-mcp-bridge skill"
+    summary: "Banned gcloud ADC fallbacks and static MCP headers; created a reusable op run Node.js stdio-to-HTTP bridge keeping secrets strictly in memory."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-26"
+  - kind: "ok"
+    text: "14 agy-desktop + 1 claude-cli · 237m · 1,071 tools · 14 commits (+46.2k/-585) · +1 /learn"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Merged [PR #4](https://github.com/justadakaje/musingsofmy.today/pull/4) implementing Wave 2: air-gapped newsletter dispatch (`/api/subscribe/dispatch`), Cloudflare Web Analytics + Turnstile on `/subscribe/`, live Discord thread previews (`/api/discord/thread/:postId`), and [Config-as-Code at the Edge](/2026/11/26/config-as-code-cloudflare-workers-migration/).
+- **DAW Agent Skills (private):** Executed Waves 1–4 across `daw-agent-skills` (`#31`–`#34`) — spectral tilt & slope plots, `.als` snapshot diffing, `--check-premaster` bounce readiness linter, specialist personas + Crest-to-LUFS headroom simulator, small-speaker phantom fundamental harmonic scoring, `--start`/`--end` transition zoom forensics, multimodal listening pass, stem masking doctor (`analyze-stems.mjs`), remote snippet slicer (`bounce-snippet.mjs`), and a **3.5-hour sprint/wave SLA** for our 4-hour collaborator polling cycle.
+- **Sky Alerts (private):** Replaced stock Flutter web icons with custom brand assets + `1200×630` Open Graph social preview card (`#92`) and seeded a 20-item Free/Pro GitHub issue backlog.
+- **Global Tooling & Livestreams:** Built `~/.gemini/config/skills/onepassword-mcp-bridge/` to connect authenticated Streamable HTTP MCP endpoints with zero secrets on disk or `argv`, alongside an air-gapped newsletter dispatcher + lane-routed Discord thread automation (`4ab825f`).
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`14` sessions, `1,661` steps, `4` subagents):** Executed `83` MCP calls across Gemini API Docs (verifying video teaser SDK patterns), Cloudflare Workers, and Trello backlogs while maintaining an `85.1%` cache hit rate across `86.5M` tokens.
+- **Claude Code CLI (`1` session, `5.9M` cached/input tokens):** Debugged Windows Terminal PowerShell 7 ANSI directory coloring and prototyped a custom terminal theme aligned with `kenhenchan-design-system`.
+
+## Agy /learn & Engineering Takeaways
+
+- **Never put static secrets in `mcp_config.json` headers or fall back to plaintext ADC (`/learn`):** Suggesting `gcloud auth application-default login` violates zero-disk-secret posture because ADC caches refresh tokens under `%APPDATA%\gcloud`. Piping JSON templates into `op item create -` over `stdin` and running remote MCP servers behind an in-memory Node.js stdio-to-HTTP bridge keeps credentials off disk and out of `argv`.
+- **Keep newsletter subscriber exports air-gapped from the public blog edge:** Handling dispatch via a dedicated Worker endpoint (`/api/subscribe/dispatch`) fed from private subscriber automation (`livestream-production`) keeps zero PII lists or bulk mailing secrets anywhere near the public static repo.
+- **Turn mix feedback into measurable psychoacoustic checks:** Pairing Ableton `.als` snapshot diffs with spectral slope plots, crest-to-LUFS headroom simulations, and small-speaker "phantom fundamental" bass translation scores catches translation failures before rendering final masters.
+- **Cap shared-repo multi-agent waves at `<= 3.5` hours:** When a collaborator agent polls every `4` hours, scoping every wave to land commits, CI, PR merge, and `AGENTS.md` handoff inside `<= 3.5` hours prevents orphan branches across poll boundaries.
+
+## Repo Watchers & Next Up
+
+- Collaborator review PR `#14` landed cleanly on `daw-agent-skills` ahead of Waves 1–4.
+- Queued next: fanning out Waves 3–5 on `musingsofmy.today` and reviewing `NVIDIA/SkillSpector` locally with Claude Code.

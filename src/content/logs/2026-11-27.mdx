@@ -1,0 +1,83 @@
+---
+title: "Waves 3–5 Blog Platform Release: Cmd+K, Transcripts, /now, /uses & CSP"
+date: "2026-11-27T20:00:00-06:00"
+summary: "Fanned out 3 parallel Wave builders to ship Cmd+K search, interactive transcripts, per-section RSS, /now, /uses, Twitch Live Pulse, and strict CSP."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today"]
+tags: ["astro", "cloudflare-workers", "accessibility", "security", "claude-code"]
+skills_used: []
+mcp_servers: ["gemini-api-docs", "trello"]
+metrics:
+  active_minutes: 140
+  sessions:
+    total: 7
+    agy_desktop: 6
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 19
+  agent_steps: 894
+  tool_calls:
+    total: 542
+    shell: 135
+    file_edits: 95
+    file_reads: 169
+    mcp: 42
+    web: 0
+  orchestration:
+    plan_handoffs: 10
+    subagents: 3
+    compactions: 2
+    learns: 0
+  tokens:
+    agy_input: 8153990
+    agy_cached: 52615094
+    agy_output: 345770
+    claude_input: 255966
+    claude_cached: 3062295
+    claude_output: 12043
+    cache_hit_pct: 86.9
+  git:
+    commits: 7
+    bot_commits: 0
+    public_commits: 7
+    private_commits: 0
+    files_changed: 68
+    lines_added: 4732
+    lines_deleted: 286
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-27"
+  - kind: "ok"
+    text: "6 agy-desktop + 1 claude-cli · 140m · 542 tools · 7 commits (+4.7k/-286)"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Merged [PR #5](https://github.com/justadakaje/musingsofmy.today/pull/5) (`7` commits, `68` files, `+4,732/-286` LOC) bundling Waves 3, 4, and 5:
+  - **Wave 3 (Discovery & UX):** Global `Cmd+K` / `/` Pagefind [command palette](/search/), mobile nav drawer, related posts, code-block copy buttons, heading anchors, and `404` search fallback (`b22eee5`).
+  - **Wave 4 (Podcasts & Feeds):** Interactive transcript viewer and per-section RSS feeds (`/section/<id>/rss.xml`) (`4ff5910`).
+  - **Wave 5 (Presence & Edge Hardening):** Living [`/now/`](/now/) and [`/uses/`](/uses/) pages, edge-cached Twitch Live Pulse (`/api/live`), IndexNow submission script, strict `_headers` Content-Security-Policy, and legacy migration closeout (`241bd39`).
+
+## How I Used Agy & Claude
+
+- **Parallel subagent wave execution (`b49032b9`):** Prioritized Trello cards via MCP (`42` MCP calls), then dispatched `3` concurrent Wave builders (*Discovery & UX*, *Podcasts & Section RSS*, and *Presence, Edge Security & Closeout*) in branch workspaces before merging all three into a single release PR (`86.9%` prompt-cache hit rate).
+- **Dedicated Strategy Partner (`e7baa1b2`):** Maintained a separate low-step non-coding strategy thread to map long-range positioning around the site's engineering + history + music identity.
+- **Claude Code CLI (`1` session):** Audited `NVIDIA/SkillSpector` locally and inspected third-party skill scripts in read-only mode before integrating security scanning into local workflows.
+
+## Agy /learn & Engineering Takeaways
+
+- **Isolate parallel Wave builders by surface and merge before CI:** Splitting Wave 3 (UI), Wave 4 (RSS/Transcripts), and Wave 5 (Presence/Headers) into independent feature branches let `3` subagents work concurrently in `140` total active minutes with clean integration into `PR #5`.
+- **Keep long-horizon strategy threads out of coding contexts:** Putting positioning brainstorms in a dedicated session keeps coding agents from diluting system instructions or triggering unnecessary context compactions.
+- **Verify third-party skills independently across agents before adoption:** Using Claude Code to security-audit third-party skill packages found by Antigravity acts as a lightweight two-person review for local automation scripts.
+- **Edge-cache third-party presence checks and validate CSP alongside static assets:** Wrapping Twitch Live status behind `/api/live` avoids exposing client credentials or rate-limiting visitors, while shipping strict `_headers` CSP alongside `Cmd+K` UI scripts forces inline/eval hygiene up front.
+
+## Repo Watchers & Next Up
+
+- Waves 3–5 cleared CI, Pagefind indexing, RSS checks, and internal link validation cleanly upon merge.
+- Queued next: codifying the multi-agent sprint SLA globally with `/learn`, publishing Cloud Brain architecture diagrams, and fixing Discord embed avatar caching.

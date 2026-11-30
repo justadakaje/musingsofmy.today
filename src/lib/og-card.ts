@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
+import { fmtDuration, SURFACE_META, type LogEntry } from './logs';
 import { fmtDate, readMinutes, type Post } from './posts';
 import { SHOWS, SITE, sectionById, type SectionId } from '../site';
 
@@ -91,32 +92,27 @@ function truncateDescription(desc: string, max = 145): string {
   return `${clean.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
 }
 
-export async function renderPostOgPng(post: Post): Promise<Buffer> {
-  const { fonts, avatarDataUri } = await loadAssets();
-  const d = post.data;
-  const section = sectionById(d.section);
-  const laneColor = SECTION_COLORS[d.section] ?? '#22d3ee';
-  const minutes = readMinutes(post.body);
-  const titleSize = titleFontSize(d.title.length);
-  const showDesc = Boolean(d.description?.trim()) && d.title.length <= 95;
-  const desc = showDesc ? truncateDescription(d.description) : '';
+interface OgCardParams {
+  eyebrow: string;
+  laneColor: string;
+  title: string;
+  description: string;
+  footerRight: string;
+  rightBadge: { text: string; color: string; border: string } | null;
+}
 
-  let rightBadge: { text: string; color: string; border: string } | null = null;
-  if (d.podcast) {
-    const showName = SHOWS[d.podcast.show].name.toUpperCase();
-    const ep = d.podcast.episode ? ` · ${d.podcast.episode}` : '';
-    rightBadge = {
-      text: `PODCAST · ${showName}${ep}`,
-      color: '#f5c95f',
-      border: 'rgba(224, 169, 59, 0.55)',
-    };
-  } else if (d.series) {
-    rightBadge = {
-      text: `SERIES · PART ${d.series.part}`,
-      color: '#67e8f9',
-      border: 'rgba(34, 211, 238, 0.5)',
-    };
-  }
+async function renderOgCardPng({
+  eyebrow,
+  laneColor,
+  title,
+  description,
+  footerRight,
+  rightBadge,
+}: OgCardParams): Promise<Buffer> {
+  const { fonts, avatarDataUri } = await loadAssets();
+  const titleSize = titleFontSize(title.length);
+  const showDesc = Boolean(description.trim()) && title.length <= 95;
+  const desc = showDesc ? truncateDescription(description) : '';
 
   const svg = await satori(
     {
@@ -184,7 +180,7 @@ export async function renderPostOgPng(post: Post): Promise<Buffer> {
                                 },
                               },
                             },
-                            `// ${section.label}`,
+                            eyebrow,
                           ],
                         },
                       },
@@ -230,7 +226,7 @@ export async function renderPostOgPng(post: Post): Promise<Buffer> {
                             letterSpacing: '-0.02em',
                             color: '#ffffff',
                           },
-                          children: d.title,
+                          children: title,
                         },
                       },
                       desc
@@ -327,7 +323,7 @@ export async function renderPostOgPng(post: Post): Promise<Buffer> {
                             fontWeight: 500,
                             color: '#9bb0bd',
                           },
-                          children: `${fmtDate(d.date)}  ·  ${minutes} min read`,
+                          children: footerRight,
                         },
                       },
                     ],
@@ -347,4 +343,60 @@ export async function renderPostOgPng(post: Post): Promise<Buffer> {
   );
 
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
+}
+
+export async function renderPostOgPng(post: Post): Promise<Buffer> {
+  const d = post.data;
+  const section = sectionById(d.section);
+  const laneColor = SECTION_COLORS[d.section] ?? '#22d3ee';
+  const minutes = readMinutes(post.body);
+
+  let rightBadge: { text: string; color: string; border: string } | null = null;
+  if (d.podcast) {
+    const showName = SHOWS[d.podcast.show].name.toUpperCase();
+    const ep = d.podcast.episode ? ` · ${d.podcast.episode}` : '';
+    rightBadge = {
+      text: `PODCAST · ${showName}${ep}`,
+      color: '#f5c95f',
+      border: 'rgba(224, 169, 59, 0.55)',
+    };
+  } else if (d.series) {
+    rightBadge = {
+      text: `SERIES · PART ${d.series.part}`,
+      color: '#67e8f9',
+      border: 'rgba(34, 211, 238, 0.5)',
+    };
+  }
+
+  return renderOgCardPng({
+    eyebrow: `// ${section.label}`,
+    laneColor,
+    title: d.title,
+    description: d.description ?? '',
+    footerRight: `${fmtDate(d.date)}  ·  ${minutes} min read`,
+    rightBadge,
+  });
+}
+
+export async function renderLogOgPng(log: LogEntry): Promise<Buffer> {
+  const d = log.data;
+  const m = d.metrics;
+  const learns = Math.max(m.orchestration.learns, d.learnings.length);
+  const surfaceTag = d.surfaces.map((s) => SURFACE_META[s].short).join(' + ');
+  const badgeParts = [surfaceTag];
+  if (m.git.commits > 0) badgeParts.push(`${m.git.commits} COMMITS`);
+  if (learns > 0) badgeParts.push(`+${learns} /LEARN`);
+
+  return renderOgCardPng({
+    eyebrow: `// work.log · ${log.id}`,
+    laneColor: '#22d3ee',
+    title: d.title,
+    description: d.summary,
+    footerRight: `${log.id}  ·  ${fmtDuration(m.active_minutes)}  ·  ${m.tool_calls.total} tools`,
+    rightBadge: {
+      text: badgeParts.join(' · '),
+      color: learns > 0 ? '#f5c95f' : '#67e8f9',
+      border: learns > 0 ? 'rgba(224, 169, 59, 0.55)' : 'rgba(34, 211, 238, 0.5)',
+    },
+  });
 }

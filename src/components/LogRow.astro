@@ -1,0 +1,42 @@
+---
+import type { LogEntry } from '../lib/logs';
+import { fmtDuration, logPath, SURFACE_META } from '../lib/logs';
+
+interface Props {
+  log: LogEntry;
+}
+const { log } = Astro.props;
+const d = log.data;
+const m = d.metrics;
+const blurb = d.summary.length > 150 ? d.summary.slice(0, 147).replace(/\s+\S*$/, '') + '…' : d.summary;
+const learns = Math.max(m.orchestration.learns, d.learnings.length);
+const metricParts: string[] = [];
+if (m.active_minutes > 0) metricParts.push(fmtDuration(m.active_minutes));
+if (m.git.commits > 0) metricParts.push(`${m.git.commits}c`);
+if (m.git.lines_added > 0 || m.git.lines_deleted > 0) {
+  metricParts.push(`+${m.git.lines_added}/-${m.git.lines_deleted}`);
+}
+const metricLabel = metricParts.join(' · ') || `${m.sessions.total} sess`;
+---
+<a
+  class="row log-row"
+  href={logPath(log)}
+  data-surfaces={d.surfaces.join(' ')}
+  data-has-learn={learns > 0 ? 'true' : 'false'}
+  data-tags={d.tags.map((t) => t.toLowerCase()).join(' ')}
+>
+  <span class="d">{log.id}</span>
+  <span class="l log-agents">
+    {d.surfaces.map((s) => (
+      <span class={`agent-chip ${SURFACE_META[s].cls}`}>{SURFACE_META[s].short}</span>
+    ))}
+  </span>
+  <span class="t">
+    {d.title}
+    {learns > 0 && (
+      <span class="ep">+{learns} /learn</span>
+    )}
+    {blurb && <small>{blurb}</small>}
+  </span>
+  <span class="r">{metricLabel}</span>
+</a>

@@ -3,16 +3,17 @@
  */
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { getLogs, logPath } from '../lib/logs';
 import { getPosts, postPath } from '../lib/posts';
 import { SECTIONS, SITE } from '../site';
 
 export async function GET(context: APIContext) {
   const site = context.site ?? new URL(SITE.url);
-  const posts = await getPosts();
-  const pages = await getCollection('pages');
+  const [posts, logs, pages] = await Promise.all([getPosts(), getLogs(), getCollection('pages')]);
   const urls: { loc: string; lastmod?: Date }[] = [
     { loc: '/', lastmod: posts[0]?.data.date },
     { loc: '/archive/' },
+    { loc: '/log/', lastmod: logs[0]?.data.date },
     { loc: '/podcasts/' },
     { loc: '/subscribe/' },
     { loc: '/now/' },
@@ -20,6 +21,7 @@ export async function GET(context: APIContext) {
     ...pages.map((p) => ({ loc: `/${p.id}/`, lastmod: p.data.updated })),
     ...SECTIONS.map((s) => ({ loc: `/section/${s.id}/` })),
     ...posts.map((p) => ({ loc: postPath(p), lastmod: p.data.updated ?? p.data.date })),
+    ...logs.map((l) => ({ loc: logPath(l), lastmod: l.data.updated ?? l.data.date })),
     // Tag archives (/tag/<slug>/) are intentionally omitted to avoid thin-archive indexing bloat in Search Console.
   ];
   const body =

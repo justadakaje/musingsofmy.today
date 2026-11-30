@@ -18,6 +18,7 @@ import { SECTIONS, SHOWS, SHOW_IDS } from '../site';
         {SECTIONS.map((s) => (
           <li><strong>{s.label}</strong>: <a href={`/section/${s.id}/rss.xml`}>/section/{s.id}/rss.xml</a> — {s.blurb}</li>
         ))}
+        <li><strong>work.log (daily session log)</strong>: <a href="/log/rss.xml">/log/rss.xml</a> — Daily engineering, Agy /learn codifications, and Claude Code build notes.</li>
       </ul>
       <h2 id="email">Email</h2>
       <p id="subscribe-status-banner" class="sub-status" role="status" hidden></p>
