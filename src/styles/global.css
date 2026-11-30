@@ -270,6 +270,26 @@ footer ul a:hover { color: var(--text); }
 .comment .body p { margin: 8px 0 0; }
 .comment.reply { margin-left: 28px; }
 
+.giscus-card {
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background: rgba(10, 18, 24, 0.82);
+}
+.giscus-card h2 {
+  margin: 0 0 16px;
+}
+.giscus-host,
+.giscus,
+iframe.giscus-frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+iframe.giscus-frame {
+  border: 0;
+  color-scheme: dark;
+}
+
 /* ---------- search ---------- */
 .search-box { --pagefind-ui-scale: 0.9; --pagefind-ui-primary: var(--cyan); --pagefind-ui-text: var(--read); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--line-strong); --pagefind-ui-tag: var(--raised); --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 0; --pagefind-ui-font: var(--body); }
 
@@ -433,7 +453,7 @@ footer ul a:hover { color: var(--text); }
 }
 
 /* ---------- article QoL: copy buttons & heading anchors (BLOG-09) ---------- */
-.copy {
+span.copy {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -466,7 +486,7 @@ footer ul a:hover { color: var(--text); }
   margin-top: 14px;
 }
 
-.copy .tip {
+span.copy .tip {
   position: absolute;
   inset-block-end: calc(100% + 6px);
   inset-inline-end: 0;
@@ -495,7 +515,7 @@ footer ul a:hover { color: var(--text); }
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .copy .tip {
+  span.copy .tip {
     transform: none;
     transition: opacity var(--khc-duration-fast) linear;
   }

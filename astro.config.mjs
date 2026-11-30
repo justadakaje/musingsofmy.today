@@ -57,7 +57,7 @@ function cloudflareRedirects() {
         const csp = [
           "default-src 'self'",
           "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://giscus.app",
-          "style-src 'self' 'unsafe-inline'",
+          "style-src 'self' 'unsafe-inline' https://giscus.app",
           "img-src 'self' data: blob: https://musingsofmytoday.wordpress.com https://media.musingsofmy.today https://*.ytimg.com https://i.scdn.co https://avatars.githubusercontent.com",
           "font-src 'self' data:",
           "media-src 'self' blob: https://media.musingsofmy.today https://videos.files.wordpress.com",
