@@ -8,6 +8,7 @@ import { loadRenderers } from 'astro:container';
 import { getContainerRenderer as mdxRenderer } from '@astrojs/mdx/container-renderer';
 import { render } from 'astro:content';
 import sanitizeHtml from 'sanitize-html';
+import { logPath, type LogEntry } from './logs';
 import { postPath, type Post } from './posts';
 import { mdxComponents } from '../components/mdx';
 import { SITE, sectionById } from '../site';
@@ -63,6 +64,27 @@ export interface BuildRssOptions {
   site: URL;
 }
 
+async function renderEntryToRssHtml(
+  entry: Post | LogEntry,
+  container: Awaited<ReturnType<typeof AstroContainer.create>>,
+  site: URL,
+): Promise<string> {
+  const { Content } = await render(entry);
+  const raw = await container.renderToString(Content, { props: { components: mdxComponents } });
+  return sanitizeHtml(iframesToLinks(absolutize(raw, site)), {
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'figure', 'figcaption', 'audio', 'video', 'source', 'sup', 'sub']),
+    allowedAttributes: {
+      a: ['href', 'title'],
+      img: ['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading'],
+      audio: ['src', 'controls'],
+      video: ['src', 'controls', 'poster'],
+      source: ['src', 'type'],
+      '*': ['id'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+  });
+}
+
 export async function buildRssResponse({ title, description, selfPath, posts, site }: BuildRssOptions): Promise<Response> {
   const renderers = await loadRenderers([mdxRenderer()]);
   const container = await AstroContainer.create({ renderers });
@@ -70,20 +92,7 @@ export async function buildRssResponse({ title, description, selfPath, posts, si
 
   const items = [];
   for (const post of feedPosts) {
-    const { Content } = await render(post);
-    const raw = await container.renderToString(Content, { props: { components: mdxComponents } });
-    const content = sanitizeHtml(iframesToLinks(absolutize(raw, site)), {
-      allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'figure', 'figcaption', 'audio', 'video', 'source', 'sup', 'sub']),
-      allowedAttributes: {
-        a: ['href', 'title'],
-        img: ['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading'],
-        audio: ['src', 'controls'],
-        video: ['src', 'controls', 'poster'],
-        source: ['src', 'type'],
-        '*': ['id'],
-      },
-      allowedSchemes: ['http', 'https', 'mailto'],
-    });
+    const content = await renderEntryToRssHtml(post, container, site);
     const link = new URL(postPath(post), site).toString();
     const guid = post.data.legacy?.guid ?? link;
     items.push({
@@ -95,6 +104,45 @@ export async function buildRssResponse({ title, description, selfPath, posts, si
       categories: [sectionById(post.data.section).label, ...post.data.tags],
       // No <author>: RSS 2.0 requires an email there. <dc:creator> carries the name, as on WordPress.
       customData: `<guid isPermaLink="${guid === link}">${guid}</guid><dc:creator><![CDATA[${SITE.author}]]></dc:creator>`,
+    });
+  }
+
+  return rss({
+    title,
+    description,
+    site,
+    items,
+    xmlns: { dc: 'http://purl.org/dc/elements/1.1/', atom: 'http://www.w3.org/2005/Atom' },
+    customData: `<language>en</language><atom:link href="${new URL(selfPath, site)}" rel="self" type="application/rss+xml" />`,
+    trailingSlash: true,
+  });
+}
+
+export interface BuildLogRssOptions {
+  title: string;
+  description: string;
+  selfPath: string;
+  logs: LogEntry[];
+  site: URL;
+}
+
+export async function buildLogRssResponse({ title, description, selfPath, logs, site }: BuildLogRssOptions): Promise<Response> {
+  const renderers = await loadRenderers([mdxRenderer()]);
+  const container = await AstroContainer.create({ renderers });
+  const feedLogs = logs.slice(0, FEED_SIZE);
+
+  const items = [];
+  for (const log of feedLogs) {
+    const content = await renderEntryToRssHtml(log, container, site);
+    const link = new URL(logPath(log), site).toString();
+    items.push({
+      title: `${log.id} · ${log.data.title}`,
+      link,
+      pubDate: log.data.date,
+      description: log.data.summary,
+      content,
+      categories: ['work.log', ...log.data.surfaces, ...log.data.tags],
+      customData: `<guid isPermaLink="true">${link}</guid><dc:creator><![CDATA[${SITE.author}]]></dc:creator>`,
     });
   }
 

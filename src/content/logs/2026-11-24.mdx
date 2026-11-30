@@ -1,0 +1,84 @@
+---
+title: "GoldFinder v2.0.2–v2.0.3, Cloud Brain MCP & OAuth Recovery"
+date: "2026-11-24T20:00:00-06:00"
+summary: "Shipped two GoldFinder WoW addon hotfixes, stood up a Firebase Shared Cloud Brain MCP server, refreshed the blog homepage, and fixed domain-migration OAuth."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["wow-addons", "musingsofmy.today", "daw-agent-skills", "SkyAlertsApp"]
+tags: ["wow-addons", "mcp", "oauth", "astro", "claude-code"]
+skills_used: ["native_swarm"]
+mcp_servers: ["trello"]
+metrics:
+  active_minutes: 275
+  sessions:
+    total: 15
+    agy_desktop: 14
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 32
+  agent_steps: 1528
+  tool_calls:
+    total: 843
+    shell: 252
+    file_edits: 140
+    file_reads: 216
+    mcp: 3
+    web: 10
+  orchestration:
+    plan_handoffs: 15
+    subagents: 4
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 15202401
+    agy_cached: 88520087
+    agy_output: 532195
+    claude_input: 77307
+    claude_cached: 1109194
+    claude_output: 4053
+    cache_hit_pct: 85.4
+  git:
+    commits: 20
+    bot_commits: 0
+    public_commits: 5
+    private_commits: 15
+    files_changed: 99
+    lines_added: 17171
+    lines_deleted: 2160
+  github:
+    prs_merged: 6
+    prs_closed: 5
+    issues_opened: 1
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-24"
+  - kind: "ok"
+    text: "14 agy-desktop + 1 claude-cli · 275m · 843 tools · 20 commits (+17.2k/-2.2k)"
+---
+
+## Shipped & Touched
+
+- **GoldFinder v2.0.2 & v2.0.3 (`wow-addons`):** Fixed two UI layering regressions in live client testing:
+  - [PR #69](https://github.com/justadakaje/wow-addons/pull/69) — promoted `UIParent` overlay strata above host `UIPanels` after snipe alerts fired on an unexpectedly blank tab (`v2.0.2`).
+  - [PR #70](https://github.com/justadakaje/wow-addons/pull/70) — docked the TradeSkill margin badge cleanly below the Professions window (`v2.0.3`).
+- **Musings of My Today (`musingsofmy.today`):** Refreshed `now.log` for Thanksgiving week and promoted [Velvet Static](/2026/11/19/velvet-static/) to the featured homepage slot (`d9acd7e`).
+- **DAW Agent Skills (private):** Merged `3` collaborator PRs (`#1`, `#3`, `#4`), then shipped the Firebase Shared Cloud Brain, Streamable HTTP `/mcp` server with SQLite FTS5 local cache, `/api/healthz` route fix, SHA-pinned CI with secret/audio leak guards, and a 1Password-friendly stdio MCP bridge upgrading `zod@4`, `firebase-admin@14`, `firebase-functions@7`, and `vitest@5` (clearing `7` Dependabot alerts).
+- **Sky Alerts (private):** Diagnosed and fixed a Google Sign-In `redirect_uri_mismatch` after domain cutover, added a `Grant Pro` admin card (`#64`), and configured CodeQL with a local SARIF gate for private repos.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`14` sessions, `1,528` steps, `4` subagents):** Used `15` plan-mode handoffs across `daw-agent-skills` (`bb55d96c`, `416` steps), `SkyAlertsApp`, `GoldFinder`, and podcast planning, maintaining an `85.4%` prompt-cache hit rate across `105.4M` total tokens.
+- **Claude Code CLI (`1` session):** Executed Trello-backed Control Room work via `trelloReadCard` and PowerShell scripting.
+
+## Agy /learn & Engineering Takeaways
+
+- **Google Frontend reserves bare `/healthz`:** On Firebase / Cloud Run behind Google Frontend (GFE), bare `/healthz` requests are intercepted at the edge before reaching container handlers; routing the probe to `/api/healthz` immediately resolved false health-check failures.
+- **FFmpeg version skew breaks optional filter flags:** `ebur128=framelog=quiet` fails outright on FFmpeg `5.1` (`PR #1`); stripping version-fragile logging modifiers keeps audio DSP pipelines portable across developer workstations and CI runners.
+- **Run CodeQL locally to a SARIF gate on private repos without Advanced Security:** Private repositories without GitHub Advanced Security cannot upload remote CodeQL alerts or run dependency review reliably (`5be47e8`); emitting local SARIF and failing CI on findings preserves static-analysis coverage cleanly.
+- **Pin WoW addon overlays above Blizzard `UIPanels`:** Parent-inherited frame strata let Blizzard `UIPanels` clip custom alerts when switching Professions tabs; explicitly promoting overlay strata and anchoring margin badges below host frames avoids z-order fights.
+
+## Repo Watchers & Next Up
+
+- Dependabot (`dependabot[bot]`) automatically closed `5` superseded `vitest` and `zod` dependency PRs (`#7`–`#11`) on `daw-agent-skills` after the runtime upgrade commit.
+- Queued next: overnight blog backlog sprint (`BLOG-01..11`) and `S26.E1125` production release.

@@ -1,0 +1,90 @@
+---
+title: "Overnight Blog Sprint, Dual-Agent AGENTS.md Parity & S26.E1125"
+date: "2026-11-25T20:00:00-06:00"
+summary: "Landed 11 blog backlog items in an overnight subagent sprint, shipped Runtime Reality S26.E1125, synced AGENTS.md across 6 repos, and codified /learn episode-credit rules."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "wow-addons", "justadakaje", "control-room", "daw-agent-skills", "SkyAlertsApp", "livestream-production"]
+tags: ["agy-workflow", "learn", "astro", "cloudflare-workers", "agents-md"]
+skills_used: ["agy-customizations", "podcastinator"]
+mcp_servers: ["cloudflare", "trello"]
+metrics:
+  active_minutes: 569
+  sessions:
+    total: 18
+    agy_desktop: 17
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 56
+  agent_steps: 2855
+  tool_calls:
+    total: 1597
+    shell: 281
+    file_edits: 289
+    file_reads: 452
+    mcp: 105
+    web: 3
+  orchestration:
+    plan_handoffs: 41
+    subagents: 11
+    compactions: 10
+    learns: 1
+  tokens:
+    agy_input: 33651390
+    agy_cached: 149370874
+    agy_output: 1037623
+    claude_input: 231548
+    claude_cached: 226783
+    claude_output: 2292
+    cache_hit_pct: 81.5
+  git:
+    commits: 36
+    bot_commits: 3
+    public_commits: 12
+    private_commits: 24
+    files_changed: 215
+    lines_added: 21428
+    lines_deleted: 837
+  github:
+    prs_merged: 15
+    prs_closed: 1
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "rule"
+    scope: "podcast pipeline AGENTS.md + skill reference"
+    summary: "Promoted the mandatory trailing episode credit line from an on-demand skill to an always-on project rule after catching a progressive-disclosure gap."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-25"
+  - kind: "ok"
+    text: "17 agy-desktop + 1 claude-cli · 569m · 1,597 tools · 36 commits (+21.4k/-837) · +1 /learn"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - Merged [PR #2](https://github.com/justadakaje/musingsofmy.today/pull/2) delivering `BLOG-01..11`: refreshed `/about/` and `/contact/`, added dynamic Satori OG image cards, expanded the homepage Projects grid to `2×2`, fixed mobile nav wrapping, added a Giscus zero-discussion fallback (`Discussion not found` handler), and added Archify trailing-slash redirects.
+  - Published [Runtime Reality S26.E1125](/2026/11/25/get-used-to-it-part-1/) and its companion essay [The Patchpocalypse and the Great Tech Cascade](/2026/11/25/the-patchpocalypse-and-the-great-tech-cascade/).
+  - Merged [PR #3](https://github.com/justadakaje/musingsofmy.today/pull/3) establishing `AGENTS.md` as the single shared context file for Claude Code and Antigravity.
+- **Public Profile & Addons:** Added dual-agent `AGENTS.md` parity to `wow-addons` ([PR #71](https://github.com/justadakaje/wow-addons/pull/71)) and shipped dual-agent/profile updates (`justadakaje` PR `#1`).
+- **Private Workspaces (`control-room`, `daw-agent-skills`, `SkyAlertsApp`, `livestream-production`):** Shipped S26.E1125 full release (R2/OP3 RSS + 1Password YouTube/Instagram publishers, show-scoped Whisper hotwords), Smart-Scope v1.1 planning features + Pro client unlock lockdown (`#67`, `#68`) and `minimatch` CVE-2026-118764 remediation (`#69`) on `SkyAlertsApp`, plus `AGENTS.md` parity across all active repos.
+
+## How I Used Agy & Claude
+
+- **Parallel overnight fan-out (`b49032b9`, `895` steps):** Seeded the blog backlog privately on Trello via MCP (`105` MCP calls on the day), then dispatched `11` subagents overall — including *Worker & Subscribe Engineer*, *Frontend UX & Article QoL Engineer*, and *Automation, SEO & Podcasts Engineer* — across `41` plan-mode handoffs and `10` compactions.
+- **Multi-session role hygiene (`5a1b8928`):** Used `/learn` and `agy-customizations` to separate dedicated podcast-pipeline sessions from web-dev sessions and prevent context bleed.
+- **Claude Code CLI (`1` session):** Audited credit/token burn alongside heavy parallel Antigravity orchestration (`184.5M` combined tokens, `81.5%` cache hit).
+
+## Agy /learn & Engineering Takeaways
+
+- **Progressive disclosure leaves blind spots without an always-on rule (`/learn`):** Skills only load when triggered. Because `control-room` lacked a project-level `AGENTS.md` rule, any session editing episode metadata without invoking `/podcastinator` could drop the mandatory credit line. Promoting the invariant into `AGENTS.md` while keeping plain-text and HTML formats synced in the skill reference closed the gap permanently.
+- **Keep `AGENTS.md` authoritative with thin `CLAUDE.md` / `GEMINI.md` pointers:** Duplicating architecture notes across two instruction files drifts immediately under multi-agent PRs; pointing both `CLAUDE.md` and `GEMINI.md` at `AGENTS.md` guarantees shared memory across tools.
+- **Scope link checkers and utility classes defensively:** External link checkers (`lychee`) trip on dynamic `/api/*` endpoints unless explicitly excluded (`6c06bb2`), un-scoped `.copy` utility classes collide across components, and Giscus iframes emit `'Discussion not found'` `postMessage` errors on zero-comment posts until gracefully suppressed (`93f2e52`).
+- **Scope Whisper ASR hotwords per show:** Domain vocabulary differs wildly between *Runtime Reality* tech incidents and *The Chronos Archive* deep-history episodes (`e69be66`); per-show hotword prompts dramatically reduce proper-noun transcription drift.
+- **Never trust client-side Pro feature flags without server verification:** Locking down Sky Alerts' client preview unlock (`#67`) and delegating billing verification server-side eliminates accidental free-tier Pro bypasses.
+
+## Repo Watchers & Next Up
+
+- Dependabot (`dependabot[bot]`) + security workflows resolved `CVE-2026-118764` (`minimatch` lockfile patch `#69`) and SHA-pinned Actions bumps (`#66`) on `SkyAlertsApp`.
+- Queued next: Wave 2 blog features (air-gapped newsletter dispatch, Turnstile, Discord thread previews) and resolving authenticated MCP bridging.

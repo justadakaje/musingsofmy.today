@@ -119,4 +119,125 @@ const pages = defineCollection({
     .strict(),
 });
 
-export const collections = { posts, pages };
+const logs = defineCollection({
+  loader: glob({
+    pattern: '*.{md,mdx}',
+    base: './src/content/logs',
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+  }),
+  schema: z
+    .object({
+      title: z.string().min(1),
+      date: zonedDate,
+      updated: zonedDate.optional(),
+      summary: z.string().min(1),
+      surfaces: z
+        .array(z.enum(['agy-desktop', 'agy-cli', 'claude-desktop', 'claude-cli', 'grok-bot']))
+        .min(1),
+      repos: z.array(z.string()).default([]),
+      tags: z.array(z.string()).default([]),
+      skills_used: z.array(z.string()).default([]),
+      mcp_servers: z.array(z.string()).default([]),
+      metrics: z
+        .object({
+          active_minutes: z.number().int().nonnegative().default(0),
+          sessions: z
+            .object({
+              total: z.number().int().nonnegative().default(0),
+              agy_desktop: z.number().int().nonnegative().default(0),
+              agy_cli: z.number().int().nonnegative().default(0),
+              claude_desktop: z.number().int().nonnegative().default(0),
+              claude_cli: z.number().int().nonnegative().default(0),
+            })
+            .strict(),
+          prompts: z.number().int().nonnegative().default(0),
+          agent_steps: z.number().int().nonnegative().default(0),
+          tool_calls: z
+            .object({
+              total: z.number().int().nonnegative().default(0),
+              shell: z.number().int().nonnegative().default(0),
+              file_edits: z.number().int().nonnegative().default(0),
+              file_reads: z.number().int().nonnegative().default(0),
+              mcp: z.number().int().nonnegative().default(0),
+              web: z.number().int().nonnegative().default(0),
+            })
+            .strict(),
+          orchestration: z
+            .object({
+              plan_handoffs: z.number().int().nonnegative().default(0),
+              subagents: z.number().int().nonnegative().default(0),
+              compactions: z.number().int().nonnegative().default(0),
+              learns: z.number().int().nonnegative().default(0),
+            })
+            .strict(),
+          tokens: z
+            .object({
+              agy_input: z.number().int().nonnegative().default(0),
+              agy_cached: z.number().int().nonnegative().default(0),
+              agy_output: z.number().int().nonnegative().default(0),
+              claude_input: z.number().int().nonnegative().default(0),
+              claude_cached: z.number().int().nonnegative().default(0),
+              claude_output: z.number().int().nonnegative().default(0),
+              cache_hit_pct: z.number().min(0).max(100).default(0),
+            })
+            .strict(),
+          git: z
+            .object({
+              commits: z.number().int().nonnegative().default(0),
+              bot_commits: z.number().int().nonnegative().default(0),
+              public_commits: z.number().int().nonnegative().default(0),
+              private_commits: z.number().int().nonnegative().default(0),
+              files_changed: z.number().int().nonnegative().default(0),
+              lines_added: z.number().int().nonnegative().default(0),
+              lines_deleted: z.number().int().nonnegative().default(0),
+            })
+            .strict(),
+          github: z
+            .object({
+              prs_merged: z.number().int().nonnegative().default(0),
+              prs_closed: z.number().int().nonnegative().default(0),
+              issues_opened: z.number().int().nonnegative().default(0),
+              issues_closed: z.number().int().nonnegative().default(0),
+            })
+            .strict(),
+        })
+        .strict(),
+      learnings: z
+        .array(
+          z
+            .object({
+              kind: z.enum(['rule', 'skill']),
+              scope: z.string().min(1),
+              summary: z.string().min(1),
+            })
+            .strict(),
+        )
+        .default([]),
+      watchers: z
+        .array(
+          z
+            .object({
+              actor: z.string().min(1),
+              note: z.string().min(1),
+            })
+            .strict(),
+        )
+        .default([]),
+      terminal: z
+        .array(
+          z
+            .object({
+              kind: z.enum(['prompt', 'ok', 'x']),
+              text: z.string(),
+              note: z.string().optional(),
+            })
+            .strict(),
+        )
+        .optional(),
+      short: z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/).optional(),
+      draft: z.boolean().default(false),
+    })
+    .strict(),
+});
+
+export const collections = { posts, pages, logs };

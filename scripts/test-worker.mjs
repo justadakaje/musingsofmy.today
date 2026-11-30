@@ -656,10 +656,20 @@ test('shortlinks: deterministic 4-char codes, vanity aliases, and collision reje
     /Duplicate custom short alias/,
   );
 
-  // Live repo registry maps posts and pages with valid 4-char Base36 codes
+  // Live repo registry maps posts, pages, and work logs with valid 4-char Base36 codes
   const livePost = getShortLinkForPath(samplePath);
   assert.ok(livePost);
   assert.match(livePost.hashCode, /^[0-9a-z]{4}$/);
   assert.equal(livePost.shortUrl, `https://kenhen.win/s/${livePost.code}`);
+
+  const liveLogIndex = getShortLinkForPath('/log/');
+  assert.ok(liveLogIndex);
+  assert.equal(liveLogIndex.shortUrl, 'https://kenhen.win/s/log');
+
+  const liveLogDay = getShortLinkForPath('/log/2026-11-29/');
+  assert.ok(liveLogDay);
+  assert.match(liveLogDay.code, /^[0-9a-z]{4}$/);
+  assert.equal(liveLogDay.shortUrl, `https://kenhen.win/s/${liveLogDay.code}`);
+
   assert.equal(getShortLinkForPath('/nonexistent-404/'), null);
 });

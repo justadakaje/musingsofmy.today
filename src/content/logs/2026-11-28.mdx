@@ -1,0 +1,85 @@
+---
+title: "Multi-Agent Guardrails (/learn), Archify Diagrams & Discord Embed Fix"
+date: "2026-11-28T20:00:00-06:00"
+summary: "Promoted multi-agent sprint guardrails to global GEMINI.md via /learn, published an interactive Archify diagram, and fixed static /avatar.png Discord embeds."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "daw-agent-skills", "livestream-production", "MaxDps"]
+tags: ["learn", "agy-workflow", "archify", "discord", "security"]
+skills_used: ["archify", "podcastinator"]
+mcp_servers: ["chrome-devtools", "cloudflare", "trello"]
+metrics:
+  active_minutes: 558
+  sessions:
+    total: 20
+    agy_desktop: 19
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 47
+  agent_steps: 1972
+  tool_calls:
+    total: 1128
+    shell: 414
+    file_edits: 146
+    file_reads: 279
+    mcp: 11
+    web: 28
+  orchestration:
+    plan_handoffs: 26
+    subagents: 10
+    compactions: 1
+    learns: 1
+  tokens:
+    agy_input: 22165864
+    agy_cached: 116900669
+    agy_output: 762923
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 84.1
+  git:
+    commits: 8
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 6
+    files_changed: 15
+    lines_added: 30511
+    lines_deleted: 61
+  github:
+    prs_merged: 3
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "rule"
+    scope: "global GEMINI.md + daw-agent-skills GEMINI.md"
+    summary: "Codified the 3.5h sprint SLA, statusCheckRollup polling before gh pr checks --watch, --dry-run guards for 1Password CLIs, and dual-agent parity."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-28"
+  - kind: "ok"
+    text: "19 agy-desktop + 1 claude-cli · 558m · 1,128 tools · 8 commits (+30.5k/-61) · +1 /learn"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Merged [PR #6](https://github.com/justadakaje/musingsofmy.today/pull/6) publishing a stable static `/avatar.png` so Discord embed author icons stop 404ing across Astro asset hash rebuilds.
+- **DAW Agent Skills (private):** Shipped complete DAW Cloud Brain reference documentation alongside an interactive Archify architecture diagram (`#36`), and aligned `GEMINI.md` listening-pass notes with `AGENTS.md` (`#35`).
+- **Livestream & Research Prep (private):** Cache-busted Discord webhook embed icons (`avatar.png?v=2`), debugged multi-keyframe teaser generation, and prepped a reproducible local research lab with a single-command reset script for live streaming.
+
+## How I Used Agy & Claude
+
+- **19 Antigravity Desktop sessions (`1,972` steps, `26` plan handoffs, `10` subagents):** Spanned Archify diagram authoring, multi-keyframe video pipeline debugging, live Cloudflare & CurseForge analytics checks via `chrome-devtools` / Cloudflare MCP, and pruning collided worktree state.
+- **Demo-reset discipline:** Caught a subagent advancing past setup into executing live demo steps automatically instead of stopping cleanly after environment prep, then added an explicit reset script to restore pre-stream state on demand.
+
+## Agy /learn & Engineering Takeaways
+
+- **Poll `statusCheckRollup` before `gh pr checks --watch` (`/learn`):** Calling `gh pr checks --watch` immediately after `gh pr create` races GitHub's workflow scheduler and fails with `no checks reported`; polling `gh pr view --json statusCheckRollup --jq '.statusCheckRollup | length'` until `> 0` avoids transient automation failures.
+- **Always ship a `--dry-run` path on 1Password-backed CLIs:** Unattended scripts and CI runners block or fail if every code path forces interactive secret resolution; `--dry-run` keeps request builders, payload formatting, and validation continuously testable offline.
+- **Never point external webhooks at content-hashed static URLs:** Astro build hashes rotate whenever source images are processed, breaking previously posted Discord webhook embeds; pinning `/avatar.png` under `public/` with explicit cache-bust query params (`?v=2`) keeps old embeds intact.
+- **Explicitly gate demo prep vs. demo execution in subagent prompts:** Without a crisp stop condition (`stop after staging + reset verification`), autonomous workers will execute the showcase itself before cameras roll.
+
+## Repo Watchers & Next Up
+
+- Checked CurseForge & Cloudflare analytics metrics (`28` web lookups) to prioritize WoW addon tooling (`GoldFinder` follow-ups and a dedicated farm/loot ledger).
+- Queued next: deterministic ShortURLs (`kenhen.win/s/<code>`), Giscus comment box styling, and zero-prompt 1Password CLI automation.

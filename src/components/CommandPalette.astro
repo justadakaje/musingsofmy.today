@@ -45,6 +45,7 @@ const projectItems: StaticJumpItem[] = PROJECTS.map((p) => {
 
 const pageItems: StaticJumpItem[] = [
   { kind: 'page', title: 'All Writing', url: '/archive/', subtitle: 'Chronological post archive by year', keywords: 'archive posts index' },
+  { kind: 'page', title: 'Work Log', url: '/log/', subtitle: 'Daily Antigravity, /learn, Claude Code & GitHub session logs', keywords: 'worklog devlog daily session agy learn claude grok' },
   { kind: 'page', title: 'Podcasts', url: '/podcasts/', subtitle: 'Runtime Reality & The Chronos Archive episodes', keywords: 'audio shows episodes' },
   { kind: 'page', title: 'Now', url: '/now/', subtitle: 'What is active right now', keywords: 'status current focus' },
   { kind: 'page', title: 'Uses', url: '/uses/', subtitle: 'Hardware, software, DAW & studio stack', keywords: 'gear setup tools stack' },
@@ -116,7 +117,7 @@ const serializedStatic = JSON.stringify(staticItems).replace(/</g, '\\u003c');
   }
 
   interface PaletteRow {
-    kind: 'post' | 'section' | 'show' | 'project' | 'page';
+    kind: 'post' | 'log' | 'section' | 'show' | 'project' | 'page';
     title: string;
     url: string;
     subtitle: string;
@@ -304,7 +305,7 @@ const serializedStatic = JSON.stringify(staticItems).replace(/</g, '\\u003c');
       if (seq !== searchSeq) return;
 
       const postRows: PaletteRow[] = hitData.map((item) => ({
-        kind: 'post',
+        kind: item.url.startsWith('/log/') ? 'log' : 'post',
         title: item.meta?.title?.trim() || item.url,
         url: item.url,
         subtitle: (item.excerpt ?? '').replace(/<[^>]+>/g, ''),
@@ -586,6 +587,10 @@ const serializedStatic = JSON.stringify(staticItems).replace(/</g, '\\u003c');
   .cmd-results :global(.cmd-badge-page) {
     color: var(--muted);
     border-color: var(--line-quiet);
+  }
+  .cmd-results :global(.cmd-badge-log) {
+    color: var(--success);
+    border-color: rgba(52, 211, 153, 0.5);
   }
 
   .cmd-results :global(.cmd-title) {

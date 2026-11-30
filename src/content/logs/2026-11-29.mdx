@@ -1,0 +1,91 @@
+---
+title: "ShortURLs (kenhen.win/s), Giscus Polish, Zero-Prompt 1Password & /learn"
+date: "2026-11-29T20:00:00-06:00"
+summary: "Shipped deterministic kenhen.win/s/<code> ShortURLs, polished Giscus cyber-glass styling, eliminated Windows Hello 1Password prompts, and launched // work.log."
+surfaces: ["agy-desktop", "grok-bot"]
+repos: ["musingsofmy.today", "control-room", "daw-agent-skills", "livestream-production", "wow-addons"]
+tags: ["shortlinks", "giscus", "1password", "learn", "obs", "wow-addons"]
+skills_used: []
+mcp_servers: ["cloudflare", "daw-cloud-brain", "gemini-api-docs", "wow-api"]
+metrics:
+  active_minutes: 381
+  sessions:
+    total: 15
+    agy_desktop: 15
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 55
+  agent_steps: 2283
+  tool_calls:
+    total: 1467
+    shell: 332
+    file_edits: 294
+    file_reads: 398
+    mcp: 106
+    web: 44
+  orchestration:
+    plan_handoffs: 18
+    subagents: 2
+    compactions: 5
+    learns: 1
+  tokens:
+    agy_input: 18054416
+    agy_cached: 124366391
+    agy_output: 933540
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 87.3
+  git:
+    commits: 16
+    bot_commits: 0
+    public_commits: 8
+    private_commits: 8
+    files_changed: 89
+    lines_added: 1668
+    lines_deleted: 386
+  github:
+    prs_merged: 5
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "skill"
+    scope: "global color-matching heuristic + 1Password op-run pattern"
+    summary: "Codified an emissive-display color calibration heuristic (~25-35% darker hex for backlit screens vs matte physical swatches) and moved unattended reads to DPAPI-backed op-run.mjs."
+watchers:
+  - actor: "grok-bot (zeph)"
+    note: "Configured daily 8:00 AM ET read-only repo brief routine (new collaborator comments, overnight merges, and pending replies — weekends included) and assigned Zeph to fix the daw-agent-skills premaster linter."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-29"
+  - kind: "ok"
+    text: "15 agy-desktop · 381m · 1,467 tools · 16 commits (+1.7k/-386) · +1 /learn · grok-bot"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - [PR #7](https://github.com/justadakaje/musingsofmy.today/pull/7) — deterministic 4-char Base36 ShortURLs (`kenhen.win/s/<code>` -> `musingsofmy.today/s/<code>` -> canonical URL), vanity `short:` aliases, `<link rel="shortlink">`, and header/CTA copy chips.
+  - [PR #8](https://github.com/justadakaje/musingsofmy.today/pull/8) & [PR #9](https://github.com/justadakaje/musingsofmy.today/pull/9) — corrected [S26.E1114](/2026/11/14/oldest-rock-in-the-tent/) title, cover art typography, and Western Australia provenance citations across post, RSS, and `/now`.
+  - [PR #11](https://github.com/justadakaje/musingsofmy.today/pull/11) — allowed `giscus.app` in `style-src` CSP, wrapped `// comments` in cyber-glass framing, and scoped `span.copy` CSS.
+- **Broadcast & Addons (private / local):** Built a zero-dependency `obs-websocket` v5 CLI bridge (`16a897c`), added `seam=off`/`cam=off` HUD query params (`dc17bde`), switched Spotify HUD secrets to `op-run.mjs` removing plaintext disk fallback (`88e30d9`), and kicked off `LootLedger` multi-client WoW addon architecture gated by `wow-api` MCP.
+- **DAW Knowledge & Podcast Pipeline (private):** Ingested `24` curated creator pilot videos (`YT-0001..YT-0024`) into Cloud Brain (`#37`) and published an Instagram provenance carousel with `@connerock` / `@australianoutbackmining` tagging (`e62b41f`).
+
+## How I Used Agy & Claude
+
+- **Cross-session orchestration (`15` Antigravity Desktop sessions, `2,283` steps, `87.3%` cache hit):** Coordinated parallel threads across `LootLedger` (`wow-api` MCP), OBS WebSocket tooling, `musingsofmy.today` ShortURLs + errata PRs, Cloud Brain ingestion (`106` total MCP calls), and building `// work.log`.
+- **Check domain renewal traps before checkout:** Almost registered a dedicated shortlink domain until checkout jumped to `$750.20/yr` premium renewal — pivoted immediately to routing `kenhen.win/s/<code>` through existing Cloudflare Worker infrastructure.
+
+## Agy /learn & Engineering Takeaways
+
+- **Backlit monitors need ~25–35% darker hex values than physical swatches (`/learn`):** Physical matte/satin wall swatches reflect ambient room light, whereas displays emit photons directly (`#475842` rendered noticeably brighter on monitor than `#354232`). Storing both official physical swatches and screen-calibrated hex tokens makes dark-mode and desktop theming match reality.
+- **Eliminate Windows Hello prompts with DPAPI-backed `op-run.mjs`:** Calling bare `op` falls back to Desktop IPC and triggers interactive Windows Hello prompts whenever `OP_SERVICE_ACCOUNT_TOKEN` isn't in global env. Loading the DPAPI-encrypted service-account token via `op-run.mjs` keeps unattended secret injection (`Spotify HUD`, MCP bridges, uploaders) strictly in memory with zero prompts.
+- **Allow-list third-party iframe CSS origins explicitly when tightening CSP:** Hardening `style-src` with `'self'` alone silently stripped Giscus theme stylesheets until `https://giscus.app` was explicitly permitted alongside scoped `.copy` utility selectors (`1af5d30`).
+- **Make ShortURLs deterministic before publishing `short:` aliases:** Hashing canonical paths into stable 4-character Base36 codes with built-in collision guards plus optional frontmatter `short:` overrides keeps social links permanent without maintaining a stateful database.
+
+## Repo Watchers & Next Up
+
+- **Grok Bot (`Zeph`):** Configured a daily `~8:00 AM ET` read-only morning repository brief (including weekends, when repos are busiest) summarizing new collaborator comments, overnight merges, and items waiting on a reply (*read-only — never comments or merges*), and delegated Zeph the task of fixing the `--check-premaster` bounce readiness linter in `daw-agent-skills`.
+- Queued next: reviewing this `2026-11-23..29` `/log/` backfill with dense telemetry and extending coverage back to `2026-11-01` (distinguishing early `agy-cli` sessions from `agy-desktop`).

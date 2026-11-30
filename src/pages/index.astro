@@ -1,17 +1,21 @@
 ---
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import LogRow from '../components/LogRow.astro';
 import PostRow from '../components/PostRow.astro';
 import PodcastCard from '../components/PodcastCard.astro';
 import avatar from '../assets/avatar.png';
+import { getLogs, logPath } from '../lib/logs';
 import { getPosts, postPath, fmtDate, readMinutes } from '../lib/posts';
 import { SECTIONS, SHOWS, SHOW_IDS, sectionById } from '../site';
 import { NOW, FEATURED, PROJECTS } from '../data/home';
 
-const posts = await getPosts();
+const [posts, logs] = await Promise.all([getPosts(), getLogs()]);
 const featured = posts.find((p) => p.data.featured) ?? posts.find((p) => p.id === FEATURED.id) ?? posts[0];
 const featuredTerm = featured.data.terminal ?? (featured.id === FEATURED.id ? FEATURED.term : undefined);
 const latest = posts.filter((p) => p !== featured).slice(0, 8);
+const recentLogs = logs.slice(0, 3);
+const latestLog = logs[0];
 const counts = Object.fromEntries(SECTIONS.map((s) => [s.id, posts.filter((p) => p.data.section === s.id).length]));
 const latestByShow = Object.fromEntries(SHOW_IDS.map((id) => [id, posts.find((p) => p.data.podcast?.show === id)]));
 const latestEp = posts.find((p) => p.data.podcast?.episode);
@@ -55,6 +59,12 @@ legacyIds[2] = '/contact/';
             </>
           )}
           {NOW.rows.slice(2).map((r) => <><dt>{r.k}</dt><dd>{r.href ? <a href={r.href}>{r.v}</a> : r.v}</dd></>)}
+          {latestLog && (
+            <>
+              <dt>work.log</dt>
+              <dd><a href={logPath(latestLog)}>{latestLog.id}</a> · {latestLog.data.metrics.git.commits} commits</dd>
+            </>
+          )}
         </dl>
         <div class="now-foot"><span>last updated {NOW.updated}</span><a href="/now/">/now/ →</a></div>
       </aside>
@@ -92,6 +102,13 @@ legacyIds[2] = '/contact/';
 
     <div class="sec"><h2>// latest</h2><span class="rule"></span><a href="/archive/">all {posts.length} posts →</a></div>
     <div class="log">{latest.map((p) => <PostRow post={p} />)}</div>
+
+    {recentLogs.length > 0 && (
+      <>
+        <div class="sec"><h2>// work.log</h2><span class="rule"></span><a href="/log/">all {logs.length} days →</a></div>
+        <div class="log">{recentLogs.map((l) => <LogRow log={l} />)}</div>
+      </>
+    )}
 
     <div class="sec"><h2>// podcasts</h2><span class="rule"></span><a href="/podcasts/">episodes on the blog →</a></div>
     <div class="cards two">{SHOW_IDS.map((id) => <PodcastCard show={id} latest={latestByShow[id]} />)}</div>

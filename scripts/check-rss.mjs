@@ -102,6 +102,18 @@ export async function run({ w3c = null } = {}) {
     }
   }
 
+  const logRssPath = path.join(DIST, 'log', 'rss.xml');
+  if (fs.existsSync(logRssPath)) {
+    const logXml = fs.readFileSync(logRssPath, 'utf8');
+    checkFeedXml({
+      xml: logXml,
+      expectedSelfPath: '/log/rss.xml',
+      prefix: '[log] ',
+      add,
+      wpGuid: null,
+    });
+  }
+
   const rules = loadRedirects();
   const feed = matchRedirect(rules, '/feed/');
   add('/feed/ redirects to /rss.xml (301)', feed && feed.to === '/rss.xml' && feed.status === 301, feed ? `${feed.from} → ${feed.to} ${feed.status}` : 'no rule');
