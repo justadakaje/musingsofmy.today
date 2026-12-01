@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2026-12-01 09:10 UTC from commit `403384c` by `scripts/validate.mjs`.
+Generated 2026-12-01 10:29 UTC from commit `964c22d` by `scripts/validate.mjs`.
 Baselines are what WordPress.com served on 2026-11-04 (frozen in `data/wpcom/`).
 
 ## Checks
