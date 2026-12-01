@@ -10,7 +10,7 @@ export const SURFACE_META: Record<SurfaceId, { label: string; short: string; cls
   'agy-cli': { label: 'Agy CLI', short: 'AGY CLI', cls: 'agy-cli' },
   'claude-desktop': { label: 'Claude Desktop', short: 'CLAUDE', cls: 'claude' },
   'claude-cli': { label: 'Claude CLI', short: 'CLAUDE CLI', cls: 'claude' },
-  'grok-bot': { label: 'Grok Bot (Zeph)', short: 'GROK', cls: 'grok' },
+  'grok-bot': { label: 'Zeph (Grok Bot)', short: 'ZEPH', cls: 'grok' },
 };
 
 const LOG_ID = /^\d{4}-\d{2}-\d{2}$/;

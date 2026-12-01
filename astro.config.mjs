@@ -31,8 +31,6 @@ function cloudflareRedirects() {
           '/wp-login.php / 302',
           '/archify/dual-harness-timeline.html /archify/dual-harness-timeline/ 301',
           '/archify/config-as-code-cloudflare.html /archify/config-as-code-cloudflare/ 301',
-          '/archify/lazarus-swiglu-cascade.html /archify/lazarus-swiglu-cascade/ 301',
-          '/archify/lazarus-lab-plan.html /archify/lazarus-lab-plan/ 301',
           '/2026/11/30/get-used-to-it-part-1/ /2026/11/25/get-used-to-it-part-1/ 301',
           '/2026/11/28/the-patchpocalypse-and-the-great-tech-cascade/ /2026/11/25/the-patchpocalypse-and-the-great-tech-cascade/ 301',
           ...getShortRedirectRules(),

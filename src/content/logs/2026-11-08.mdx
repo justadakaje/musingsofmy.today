@@ -1,0 +1,83 @@
+---
+title: "GoldFinder v1.0.4 Diagnostic Vault, BiSGearFinder & Lua CI"
+date: "2026-11-08T20:00:00-06:00"
+summary: "Shipped GoldFinder v1.0.1-v1.0.4 with zero AH/Bag taint, German localization, Smart Buy Parity, BiSGearFinder Phases 1-5, Luacheck/Busted CI, and updated wow-api MCP for build 70862."
+surfaces: ["agy-desktop"]
+repos: ["wow-addons", "musingsofmy.today", "MaxDps"]
+tags: ["agy-desktop", "wow-addons", "lua", "ci", "wsl2"]
+skills_used: []
+mcp_servers: ["wow-api"]
+metrics:
+  active_minutes: 423
+  sessions:
+    total: 8
+    agy_desktop: 8
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 52
+  agent_steps: 3383
+  tool_calls:
+    total: 1600
+    shell: 724
+    file_edits: 238
+    file_reads: 468
+    mcp: 56
+    web: 48
+  orchestration:
+    plan_handoffs: 0
+    subagents: 3
+    compactions: 7
+    learns: 0
+  tokens:
+    agy_input: 9323108
+    agy_cached: 216298174
+    agy_output: 940261
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 95.9
+  git:
+    commits: 20
+    bot_commits: 0
+    public_commits: 16
+    private_commits: 4
+    files_changed: 509
+    lines_added: 6898
+    lines_deleted: 1002
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 3
+    issues_closed: 2
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-08"
+  - kind: "ok"
+    text: "8 agy-desktop · 423m · 1,600 tools · 20 commits (+6.9k/-1k)"
+---
+
+## Shipped & Touched
+
+- **WoW Addons (`wow-addons`):** Landed `13` commits, merged [PR #28](https://github.com/justadakaje/wow-addons/pull/28), and shipped *GoldFinder* `v1.0.1` through `v1.0.4`:
+  - **Taint & Localization:** Eradicated remaining `AuctionHouseFrame` / `ContainerFrame` item-click taint (`864b313`), resolved German client item matching (`9927daf`, closing `#56`), refreshed `wow-api` MCP reference data for build `70862` (`686e6b6`), fixed lifetime scan counters + duplicate scan dropping (`5ce5033`), and built the Pillar 1 in-game diagnostic vault (`d69b947`).
+  - **BiSGearFinder & Parity Advisor:** Delivered *BiSGearFinder* Phases 1–5 (`f98283f`, `f43c345`, `#55`) alongside the *GoldFinder* Smart Buy Parity Advisor for ore/bar and cloth/bolt arbitrage (closing `#57`).
+  - **QA Automation:** Built a Luacheck + Busted test runner and GitHub Actions workflow (`3966da6`), resolving lint warnings across both addons (`a066a31`) and enforcing LF line endings (`95289e7`).
+- **Musings of My Today (`musingsofmy.today`):** Published [GoldFinder v1.0.4: Telemetry Vaults, Smart Buy Parity, and the 100-Scan Ceiling Mystery](/2026/11/08/goldfinder-v104-diagnostic-vault-and-scan-resilience/) (`7cab40e`) and updated the featured homepage card (`67dac35`).
+- **Class Rotation Addons (`MaxDps`, private):** `4` commits updating `SmartAoe`, watcher UIDs, and Forever spell tables.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`8` sessions, `423m`, `3,383` steps, `3` subagents):** `da8a01db` (`232m`, `1,914` steps, `26` `wow-api` MCP calls) drove *GoldFinder* `v1.0.1`–`v1.0.4` and spawned *AddOn Logo Designer* + *Cover Banner Designer*; `24498369` (`51m`, `699` steps, `30` MCP calls) built *BiSGearFinder* and its live-testing checklist; `49a347d7` spawned a *Linux QA Engineer* subagent on WSL2 Ubuntu 24 to wire Busted + Luacheck; `9d339669` (`82m`) processed marathon stream clips for YouTube.
+
+## Agy /learn & Engineering Takeaways
+
+- **Enforce LF line endings on CI shell scripts in Windows repos:** Committing `.sh` test runners with CRLF breaks Linux GitHub Actions containers immediately; adding `.gitattributes` LF enforcement (`95289e7`) prevents silent CI failures.
+- **Avoid the 100-scan SavedVariables ceiling via lifetime counters + delta deduplication:** Capping rolling scan arrays without preserving lifetime totals hides long-term market drift (`5ce5033`).
+- **Use WSL2 Ubuntu for native Lua/C QA tooling when Windows paths fight Luacheck/Busted:** Delegating Linux QA setup to a WSL2-aware subagent gets native rock/linter parity running in one pass.
+- **Keep `wow-api` MCP reference tables synced to exact PTR/Forever builds:** Updating the MCP catalog for build `70862` (`686e6b6`) eliminated stale API signature assumptions mid-sprint.
+
+## Repo Watchers & Next Up
+
+- Opened `3` and closed `2` issues on `wow-addons` (`#56`, `#57`); `#55` remains open as the *BiSGearFinder* epic tracker.
+- Queued next: *BiSGearFinder* CurseForge publishing kit, YouTube video embeds, and syncing `SkyAlertsApp`.

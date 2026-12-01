@@ -1,0 +1,78 @@
+---
+title: "Voice-Driven Blog Review & MaxDps Forever Aura Engine"
+date: "2026-11-06T20:00:00-06:00"
+summary: "Tested Antigravity Desktop voice talker mode on local Astro draft previews while 13 private MaxDps commits hardened buff duration tracking, spell caching, and spec detection."
+surfaces: ["agy-desktop"]
+repos: ["MaxDps", "MaxDps-Paladin", "musingsofmy.today"]
+tags: ["agy-desktop", "voice-agent", "lua", "maxdps", "astro"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 24
+  sessions:
+    total: 1
+    agy_desktop: 1
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 15
+  agent_steps: 123
+  tool_calls:
+    total: 46
+    shell: 26
+    file_edits: 13
+    file_reads: 3
+    mcp: 0
+    web: 0
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 708604
+    agy_cached: 5955322
+    agy_output: 43308
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 89.4
+  git:
+    commits: 13
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 13
+    files_changed: 17
+    lines_added: 535
+    lines_deleted: 34
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-06"
+  - kind: "ok"
+    text: "1 agy-desktop · 24m · 46 tools · 13 commits (+535/-34)"
+---
+
+## Shipped & Touched
+
+- **Class Rotation Addons (`MaxDps`, `MaxDps-Paladin`, private):** Landed `13` Forever commits (`+535/-34`): added spell caching (`a35e742`, `6c12dc6`), fixed spec detection (`d4772b8`), improved buff duration and watcher tracking (`35ecc1f`, `a9f7772`, `cd3eaee`), fixed `IsTrackedAuraActive` typos (`e60d455`), and updated Retribution Paladin Forever logic (`513ffd5`).
+- **Musings of My Today (`musingsofmy.today`):** Reviewed local Astro dev-server draft previews and WoW Forever lore accuracy (`be1e4fe0`).
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`1` session, `24m`, `123` steps, `0` `agy-cli` / `0` Claude):** Used Antigravity's live `talker_agent_context` voice interface inside `be1e4fe0` to iterate conversationally on local Astro draft posts and lore timeline distinctions (Classic vs. Season of Discovery vs. Forever).
+
+## Agy /learn & Engineering Takeaways
+
+- **Voice talker layers need explicit homophone/lore grounding:** Speech-to-text transcribed domain terms loosely (`"folder"` vs. `"fola"`, Season of Discovery vs. Forever); feeding canonical lore constraints into session context prevents subtle factual drift in narrative drafts.
+- **Cache resolved spell IDs once per spec change in Lua rotation engines:** Recomputing spell lookups and creating duplicate aura watchers on every combat tick adds GC pressure; caching per spec (`a35e742`, `d4772b8`) keeps frame budgets flat.
+- **Use Astro dev-mode draft previews for rapid editorial review:** Serving `draft: true` posts locally lets voice-assisted sessions inspect rendered narrative flow before committing to `main`.
+
+## Repo Watchers & Next Up
+
+- `MaxDps` Forever core stabilized across `12` consecutive fixes.
+- Queued next: full *GoldFinder* `v0.6.0` -> `v1.0.0 Production Gold Master` push and Eklipse clip harvesting.

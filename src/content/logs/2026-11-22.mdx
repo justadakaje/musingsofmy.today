@@ -1,0 +1,81 @@
+---
+title: "SkyAlerts Cutover to skyalerts.space & Gemini 3.8 Dual-Host TTS"
+date: "2026-11-22T20:00:00-06:00"
+summary: "Fixed SIMBAD/ALeRCE/JPL catalog links (#57), shipped Gemini 3.8 Flash multi-speaker TTS podcast dispatch + /welcome.html (#59), cut over skyalerts.space (#60), and verified live prod with 3 swarm subagents."
+surfaces: ["agy-desktop"]
+repos: ["SkyAlertsApp"]
+tags: ["agy-desktop", "gemini-api", "tts", "flutter", "cloudflare"]
+skills_used: ["native_swarm"]
+mcp_servers: ["gemini-api-docs"]
+metrics:
+  active_minutes: 279
+  sessions:
+    total: 14
+    agy_desktop: 14
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 11
+  agent_steps: 1977
+  tool_calls:
+    total: 1173
+    shell: 277
+    file_edits: 225
+    file_reads: 357
+    mcp: 2
+    web: 0
+  orchestration:
+    plan_handoffs: 6
+    subagents: 3
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 9014510
+    agy_cached: 118303706
+    agy_output: 713614
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 92.9
+  git:
+    commits: 14
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 14
+    files_changed: 138
+    lines_added: 14558
+    lines_deleted: 722
+  github:
+    prs_merged: 4
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-22"
+  - kind: "ok"
+    text: "14 agy-desktop · 279m · 1,173 tools · 14 commits (+14.6k/-722) · 4 PRs"
+---
+
+## Shipped & Touched
+
+- **Sky Alerts (private):** Landed `14` commits and merged `4` PRs (`#57`–`#60`, `+14.5k/-722` lines) culminating in a dedicated domain launch:
+  - **Broker & Catalog Resilience (`#57`, `#58`):** Fixed CDS SIMBAD cone-search timeouts by routing to the CfA mirror, fixed ALeRCE LSST `404`s and JPL SBDB query links, hardened WebMCP `/objects/` routes + `/object/` redirects (`c3e0b14`), and added `try/catch` + `SnackBar` fallbacks to `GearRecommendationCard` external URL launches (`568a26f`).
+  - **Gemini `3.8` Neural TTS & Human Explainer (`#59`):** Built the Gemini `3.8` Flash dual-host neural TTS podcast backend (`tts_podcast`), upgraded the Flutter Sky Dispatch audio player, and shipped a shareable `/welcome.html` non-technical guide with a `60s` storyboard and updated `media-src` CSP (`0c79dd6`).
+  - **Canonical Domain Cutover (`#60`):** Registered and cut over the canonical production domain to [`https://skyalerts.space`](https://skyalerts.space) (`5985bc7`) after verifying DNS, TLS, audio streaming, and welcome routes live.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`14` sessions, `279m`, `1,977` steps, `3` subagents, `gemini-api-docs` MCP):** `d9efbdd8` (`119m`, `510` steps, `6` plan handoffs) coordinated fixes across `#57`–`#60`, queried `gemini-api-docs` MCP to verify current Gemini TTS SDK calls, and dispatched `3` live production verifier subagents (*Live Audio & Welcome Verifier*, *Live Production Verifier*, *SkyAlerts Space Live Domain Verifier*) alongside `11` background worker sessions.
+
+## Agy /learn & Engineering Takeaways
+
+- **Mirror external astronomical catalog links when primary endpoints time out:** Routing CDS SIMBAD cone searches to the CfA mirror and normalizing broker-specific LSST/ZTF/SBDB URL templates (`#57`) prevents dead-end taps from mobile object detail cards.
+- **Wrap `launchUrl` calls in `try/catch` with visible user feedback:** Silent external-browser launch failures look like frozen buttons on mobile web; a `SnackBar` fallback (`#58`) makes link failures diagnosable immediately.
+- **Remember `media-src` CSP directives when introducing neural TTS audio streams:** Serving generated Gemini TTS audio from new dispatch endpoints triggers silent browser blocks unless `media-src` CSP rules are updated in lockstep (`e6b1e57`).
+- **Verify canonical domain cutovers with dedicated post-deploy verifier subagents:** Running independent checks against audio playback, `/welcome.html`, and live `skyalerts.space` routing catches lingering old-domain canonical tags or OAuth callback mismatches right after cutover.
+
+## Repo Watchers & Next Up
+
+- Merged `SkyAlertsApp` `#57`–`#60` cleanly with all `3` live production verifier subagents passing.
+- Queued next: bootstrapping `daw-agent-skills` for audio DSP forensics (`2026-11-23`) and the *GoldFinder* `v2.0.2`–`v2.0.3` hotfixes.

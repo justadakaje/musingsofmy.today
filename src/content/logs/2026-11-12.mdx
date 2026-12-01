@@ -1,0 +1,83 @@
+---
+title: "GoldFinder v2.0.0 Release & 14 SkyAlerts Firebase PRs"
+date: "2026-11-12T20:00:00-06:00"
+summary: "Shipped GoldFinder v2.0.0 with native Game Options settings and Smart Buy Parity 2.0, merged 14 SkyAlertsApp PRs retiring Vercel configs for Firebase, and handed off tasks across Agy and Claude."
+surfaces: ["agy-desktop", "claude-desktop", "claude-cli"]
+repos: ["SkyAlertsApp", "wow-addons", "MaxDps"]
+tags: ["agy-desktop", "claude-code", "firebase", "flutter", "wow-addons"]
+skills_used: []
+mcp_servers: ["vercel", "wow-api"]
+metrics:
+  active_minutes: 242
+  sessions:
+    total: 8
+    agy_desktop: 6
+    agy_cli: 0
+    claude_desktop: 1
+    claude_cli: 1
+  prompts: 32
+  agent_steps: 1771
+  tool_calls:
+    total: 914
+    shell: 358
+    file_edits: 196
+    file_reads: 257
+    mcp: 32
+    web: 4
+  orchestration:
+    plan_handoffs: 4
+    subagents: 3
+    compactions: 6
+    learns: 0
+  tokens:
+    agy_input: 8205788
+    agy_cached: 91289925
+    agy_output: 470479
+    claude_input: 516426
+    claude_cached: 9700389
+    claude_output: 59678
+    cache_hit_pct: 92
+  git:
+    commits: 33
+    bot_commits: 0
+    public_commits: 3
+    private_commits: 30
+    files_changed: 161
+    lines_added: 12432
+    lines_deleted: 962
+  github:
+    prs_merged: 14
+    prs_closed: 0
+    issues_opened: 5
+    issues_closed: 6
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-12"
+  - kind: "ok"
+    text: "6 agy-desktop + 1 claude-desktop + 1 claude-cli · 242m · 914 tools · 33 commits · 14 PRs"
+---
+
+## Shipped & Touched
+
+- **Sky Alerts (private):** Merged `14` PRs (`#32`–`#45`) completing the Firebase/Flutter cutover and retiring Vercel deployment configs (`#40`):
+  - **Auth & Cloud Functions:** Fixed Google Sign-In custom `authDomain` (`#32`), removed pre-filled admin email (`#33`), initialized `firebase_admin` at module load for callable auth (`#34`), aligned callable timeouts/enrichment budgets (`#38`), made admin audit logs clickable (`#39`), and added anonymous-first auth linking + account deletion + legal pages (`#44`).
+  - **Catalog, Planner & Pro Paywall:** Added Web Speech API dispatch playback + modal close (`#35`, `#36`), expanded bright supernovae/comets/NEOs/variable stars catalog (`#37`), built on-device Backyard Planner + Red Night Mode + Tonight's Arc (`#41`), fixed string tier parsing in `CatalogObject.fromMap` (`#42`), added 7-night astro weather + Lighthouse perf/SEO fixes (`#43`), and wired SkyAlerts Pro paywall scaffolding + server-side clear-sky matcher (`#45`).
+- **WoW Addons (`wow-addons`):** Closed `6` issues (`#58`–`#63`) and shipped *GoldFinder* `v2.0.0` (`c66d2f3`): native Blizzard Game Options hybrid settings (`#58`), Mega Snipe mute/throttle/capture gating (`#59`), Smart Buy Parity `2.0` (`#60`), Trade Chat `/2` & `/4` bark scanner + cross-market arbitrage (`#61`), 30-day chart modal + `LibSharedMedia-3.0` (`#62`), and Multi-Alt Reagent Hub (`#63`).
+- **Class Rotation Addons (`MaxDps`, private):** `2` Forever fixes for totems and starved-resource handling.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`6` sessions, `203m`, `1,676` steps, `3` subagents):** `d9efbdd8` (`139m`, `847` steps) ran `/grill-me` on SkyAlerts monetization, dispatched `Firestore Security Rules Author`, and generated explicit disk handoff docs (`monetization_decisions.md`) when Agy usage credits ran low; `da8a01db` (`52m`, `669` steps, `21` `wow-api` MCP calls) bundled *GoldFinder* `v2.0.0`; `5141b4d7` spawned `Image Generator` subagents.
+- **Claude Desktop & CLI (`2` sessions, `37m`):** Ran `/doctor` + `/reload-skills` on Claude Desktop to audit extension context cost while picking up disk handoffs during Agy credit reset.
+
+## Agy /learn & Engineering Takeaways
+
+- **Initialize `firebase_admin` at module load for Python callable Functions:** Lazy initialization inside request handlers causes unauthenticated/cold-start errors on callable context verification; calling `firebase_admin.initialize_app()` at module top level (`#34`) fixes callable auth reliably.
+- **Parse polymorphic numeric-or-string fields defensively in Dart models:** Firestore documents with mixed legacy tier values (`'bright'` vs. integers) crash strict `as int` casts unless `CatalogObject.fromMap` handles both types (`#42`).
+- **Use anonymous-first auth with account linking instead of forced upfront sign-in:** Letting backyard astronomers save equipment profiles anonymously and link Google Sign-In later (`#44`) removes onboarding friction.
+- **Persist structured disk handoff artifacts before switching harnesses:** Writing decision logs and open-item context to markdown lets Claude Code continue seamlessly when Antigravity quota resets.
+
+## Repo Watchers & Next Up
+
+- `vercel[bot]` posted `9` deployment preview comments across the final Vercel-era `SkyAlertsApp` PRs before `#40` removed Vercel configs.
+- Queued next: capturing `/learn` rules from live *GoldFinder* `v2.0.0` and *SkyAlerts* testing.

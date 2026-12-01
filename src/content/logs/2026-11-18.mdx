@@ -1,0 +1,77 @@
+---
+title: "Self-Hosted Data-Broker Privacy Architecture Spec"
+date: "2026-11-18T20:00:00-06:00"
+summary: "Designed and documented a Cloudflare Workers + notification webhook architecture comparing managed data-broker removal services against a self-hosted microservice."
+surfaces: ["agy-desktop"]
+repos: []
+tags: ["agy-desktop", "architecture", "cloudflare-workers", "privacy"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 31
+  sessions:
+    total: 1
+    agy_desktop: 1
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 6
+  agent_steps: 127
+  tool_calls:
+    total: 54
+    shell: 19
+    file_edits: 7
+    file_reads: 10
+    mcp: 0
+    web: 9
+  orchestration:
+    plan_handoffs: 4
+    subagents: 0
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 3193840
+    agy_cached: 6214952
+    agy_output: 57633
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 66.1
+  git:
+    commits: 0
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 0
+    files_changed: 0
+    lines_added: 0
+    lines_deleted: 0
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-18"
+  - kind: "ok"
+    text: "1 agy-desktop · 31m · 54 tools · 0 commits (spec & design)"
+---
+
+## Shipped & Touched
+
+- **Privacy & Data-Broker Opt-Out Architecture Spec:** Researched managed data-broker removal pricing and automation workflows, then authored an engineering-grade design comparison pitting a paid third-party opt-out service against a self-hosted Cloudflare Workers microservice with webhook notifications (`ntfy.sh` vs. Discord) saved to Google Docs for peer infrastructure review (`ec0830c2`).
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`1` session, `31m`, `127` steps, `6` prompts, `4` plan handoffs, `9` web lookups):** Iterated purely in architecture/design mode inside `ec0830c2` without committing code, refining build-vs.-buy boundaries, notification privacy trade-offs, and local `127.0.0.1` redirect debugging.
+
+## Agy /learn & Engineering Takeaways
+
+- **Evaluate build-vs.-buy privacy automation on maintenance surface, not just hosting cost:** Cloudflare Workers can run scheduled opt-out/verification jobs near zero compute cost, but scraper/CAPTCHA maintenance against dozens of data brokers quickly outweighs subscription fees unless scoped tightly.
+- **Audit notification transports for metadata leakage before wiring alerts:** Public or unauthenticated `ntfy.sh` topics expose payload metadata to anyone guessing the topic slug; private authenticated Discord webhooks or encrypted channels avoid leaking personal removal events.
+- **Check OAuth/local callback assumptions when testing auth-backed services:** Hitting unexpected `127.0.0.1` redirect loops early during spec prototyping highlights where remote redirect URIs vs. local CLI callbacks diverge.
+
+## Repo Watchers & Next Up
+
+- Zero git commits on this exploration-only day.
+- Queued next: curating *Velvet Static* on Spotify and refreshing the *SkyAlerts* Firebase Archify explainer.

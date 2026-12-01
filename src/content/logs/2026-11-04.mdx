@@ -1,0 +1,82 @@
+---
+title: "WordPress-to-Astro Cloudflare Migration & GoldFinder Dual-Harness"
+date: "2026-11-04T20:00:00-06:00"
+summary: "Migrated musingsofmy.today (55 posts, 3 pages, W3C RSS) from WordPress.com to Astro on Cloudflare Workers, shipped Threads + cyber-glass HUD overlays, and merged 3 GoldFinder PRs."
+surfaces: ["agy-cli", "claude-cli"]
+repos: ["musingsofmy.today", "wow-addons", "MaxDps", "MaxDps-Paladin"]
+tags: ["agy-cli", "claude-cli", "astro", "cloudflare-workers", "wow-addons"]
+skills_used: ["cf-cli"]
+mcp_servers: ["claude-artifacts", "claude-browser", "context7", "wpcom"]
+metrics:
+  active_minutes: 391
+  sessions:
+    total: 4
+    agy_desktop: 0
+    agy_cli: 1
+    claude_desktop: 0
+    claude_cli: 3
+  prompts: 71
+  agent_steps: 1423
+  tool_calls:
+    total: 854
+    shell: 496
+    file_edits: 177
+    file_reads: 94
+    mcp: 17
+    web: 17
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 3
+    learns: 0
+  tokens:
+    agy_input: 5678044
+    agy_cached: 66077507
+    agy_output: 263344
+    claude_input: 1587992
+    claude_cached: 102691493
+    claude_output: 294407
+    cache_hit_pct: 95.9
+  git:
+    commits: 32
+    bot_commits: 0
+    public_commits: 26
+    private_commits: 6
+    files_changed: 418
+    lines_added: 23094
+    lines_deleted: 254
+  github:
+    prs_merged: 3
+    prs_closed: 0
+    issues_opened: 1
+    issues_closed: 3
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-04"
+  - kind: "ok"
+    text: "1 agy-cli + 3 claude-cli · 391m · 854 tools · 32 commits (+23.1k/-254)"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Executed the full WordPress.com exit in `17` commits:
+  - Imported `71` WordPress posts (`55` published) and `3` pages into Astro (`07f0ea3`, `+20,682` lines), deployed on Cloudflare Workers static assets with a W3C-valid RSS feed (`83a3cc0`), and cut over DNS to Cloudflare (`5124700`, `docs/dns-cutover.md`).
+  - Built `post-threads.mjs` supporting `--reply-to` chains and image attachments (`66a12c2`, `e2f2ab9`, `4253db4`), plus the initial cyber-glass stream HUD overlay & Starting Soon scene (`8278dd4`, `70bd3d6`, `53f1cbe`, `290c729`).
+- **WoW Addons (`wow-addons`):** Merged [PR #29](https://github.com/justadakaje/wow-addons/pull/29) (real-time in-tab search `#24`), [PR #31](https://github.com/justadakaje/wow-addons/pull/31) (`/gf minprofit` filter `#30`), and [PR #32](https://github.com/justadakaje/wow-addons/pull/32) (visual tier highlights `#25`), plus multi-client TOCs and engine compatibility shims (`f73b4e9`).
+- **Class Rotation Addons (`MaxDps`, `MaxDps-Paladin`, private):** Landed `6` Forever updates (`ThreatCounter` secret-value check, `Spell Usable` fix).
+
+## How I Used Agy & Claude
+
+- **Antigravity CLI (`1` `agy-cli` session, `277m`, `1,176` steps):** Managed *GoldFinder* CurseForge release `v0.2.0`, `HANDOFF.md` dual-harness queueing (`5ab579c`), Search Console verification post-cutover, and Cloudflare Workers API setup.
+- **Claude Code CLI (`3` sessions, `114m`):** Spawned the autonomous Astro migration worker (`Migrate musingsofmy.today to Astro + GitHub`) and installed `cf-cli` via Cloudflare's `agent-setup` guide.
+
+## Agy /learn & Engineering Takeaways
+
+- **Record a `dns-cutover.md` rollback timeline and Search Console re-verification checklist:** Leaving WordPress.com drops WordPress-hosted Google Search Console verification tags silently; adding DNS/meta verification during cutover prevents indexing gaps.
+- **Separate `HANDOFF.md` sprint queues when coordinating parallel CLI harnesses:** Writing explicit per-issue handoff state (`263cd9a`, `23eccce`) kept `agy-cli` and `AgyBuild` from colliding on the same Lua modules.
+- **Preserve legacy WordPress URL slugs as Astro content folder names:** Keeping exact `YYYY/MM/DD/slug` paths avoids redirect bloat and keeps decades of external links resolving cleanly on Cloudflare Workers static assets.
+
+## Repo Watchers & Next Up
+
+- Merged `3` PRs and closed `3` issues on `wow-addons` (`#24`, `#25`, `#30`), with `#12` queued next.
+- Queued next: *GoldFinder* `v0.3.0` category subtabs/watchlist stars and Spotify Web API HUD integration.

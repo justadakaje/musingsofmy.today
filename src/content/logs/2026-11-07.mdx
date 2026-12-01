@@ -1,0 +1,84 @@
+---
+title: "GoldFinder v1.0.0 Production Gold Master (60 Commits, 30 Issues)"
+date: "2026-11-07T20:00:00-06:00"
+summary: "Shipped 52 commits and closed 30 issues on wow-addons to reach GoldFinder v1.0.0, republished the Launch Day blog teardown, and shifted from Agy CLI to Desktop for Eklipse debugging."
+surfaces: ["agy-desktop", "agy-cli"]
+repos: ["wow-addons", "musingsofmy.today", "MaxDps"]
+tags: ["agy-desktop", "agy-cli", "wow-addons", "lua", "astro"]
+skills_used: []
+mcp_servers: ["wow-api"]
+metrics:
+  active_minutes: 607
+  sessions:
+    total: 10
+    agy_desktop: 9
+    agy_cli: 1
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 98
+  agent_steps: 5551
+  tool_calls:
+    total: 2626
+    shell: 1315
+    file_edits: 354
+    file_reads: 735
+    mcp: 66
+    web: 55
+  orchestration:
+    plan_handoffs: 0
+    subagents: 3
+    compactions: 11
+    learns: 0
+  tokens:
+    agy_input: 14547521
+    agy_cached: 354689957
+    agy_output: 1329275
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 96.1
+  git:
+    commits: 60
+    bot_commits: 0
+    public_commits: 55
+    private_commits: 5
+    files_changed: 265
+    lines_added: 44837
+    lines_deleted: 1003
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 23
+    issues_closed: 30
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-07"
+  - kind: "ok"
+    text: "9 agy-desktop + 1 agy-cli · 607m · 2,626 tools · 60 commits (+44.8k/-1k)"
+---
+
+## Shipped & Touched
+
+- **GoldFinder `v1.0.0` (`wow-addons`):** Landed `52` commits and closed `30` issues (`#12`, `#14`, `#17`, `#18`, `#22`, `#23`, `#26`, `#27`, `#33`–`#54`) in an overnight sprint:
+  - **Valuation & Analytics:** Added direct commodity quick-buy (`#14`), crafting conversion arbitrage (`#18`), undercut cancel assistant (`#17`), shopping lists (`#22`), market depth confidence (`#34`), `14`-day historical sparklines (`#37`), Trimmed Mean & 7-day EMA engines (`#38`), and custom category groups (`#39`).
+  - **Accounting, Automation & Portability:** Shipped mailbox deal collector + Goblin P&L ledger (`#40`–`#43`), live snipe mode + staging cart + restock warnings (`#44`–`#47`), Base64 profile import/export + multi-account DB merger + auto-vacuum (`#48`–`#50`), interactive tour, localization, and benchmark certification (`#51`–`#54`).
+  - **UI Strata & Taint Fixes:** Fixed `UseContainerItem` tooltip taint (`cb5519f`), removed protected `CopyToClipboard` calls (`2486ba8`), eliminated `FrameUtil` taint by dropping `ChatFrame_AddMessageEventFilter` (`161b087`), elevated dialogs to `FULLSCREEN_DIALOG` strata (`9d4a64d`), and anchored `SellHelper` columns cleanly (`1cc5f88`).
+- **Musings of My Today (`musingsofmy.today`):** Published [GoldFinder v1.0: From 3-Day Weekend Prototype to Production Gold Master](/2026/11/07/goldfinder-v1-production-gold-master/) alongside the Launch Day teardown (`82e2050`) and aligned the stream HUD split seam at `1207px` (`df527ea`, `fe3ab63`).
+- **Class Rotation Addons (`MaxDps`, private):** `5` commits deduplicating aura watchers (`101176c`) and refining cooldown/buff lookups.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`9` sessions, `586m`, `5,424` steps, `3` subagents):** `da8a01db` alone drove `3,982` steps (`449m`, `62` `wow-api` MCP calls, `3` subagents: *AgyBuild - Coding Subagent*, *Stream Graphic Artist*, *Twitch Badge Designer*) overnight; `9d339669` (`84m`, `769` steps) debugged Eklipse's authenticated Redux/API stream state; `5a33827d` and `c31c0585` triaged local video captures and duplicate media.
+- **Antigravity CLI (`1` `agy-cli` session, `21m`, `127` steps):** Handed off Eklipse browser-scraping work from `fac25852` (port `9222` Chrome remote debugging) into `agy-desktop` after hitting CLI timeout friction.
+
+## Agy /learn & Engineering Takeaways
+
+- **Avoid `tip:Show()` inside bag tooltip hooks and protected `CopyToClipboard` calls:** Calling `tip:Show()` inside item callbacks taints `ContainerFrame` `UseContainerItem` (`cb5519f`), and `CopyToClipboard` is hardware-event protected; use native editbox highlighting (`2486ba8`) instead.
+- **Never register `ChatFrame_AddMessageEventFilter` casually from utility libraries:** Unchecked chat filters spread taint into `FrameUtil` (`161b087`); routing output to a dedicated addon chat tab avoids global chat frame contamination.
+- **Audit active skill count to control context bloat:** Checking skill loading overhead (`f2900ffb`) showed that disabling oversized unused skills immediately tightens prompt budgets.
+- **Keep custom popup dialogs on `FULLSCREEN_DIALOG` strata:** Standard `DIALOG` frames slip behind Blizzard `Settings` panels; explicit strata promotion (`9d4a64d`) + `SetToplevel` keeps modals interactive.
+
+## Repo Watchers & Next Up
+
+- Opened `23` and closed `30` issues on `wow-addons`, plus queued `#55` (*BiSGearFinder*) on the roadmap.
+- Queued next: *GoldFinder* `v1.0.1`–`v1.0.4` hotfixes, *BiSGearFinder* Phases 1–5, and Luacheck/Busted CI automation.

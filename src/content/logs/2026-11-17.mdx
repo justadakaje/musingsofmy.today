@@ -1,0 +1,78 @@
+---
+title: "Multi-Outage Cascade Brief Refresh & MaxDps Gamepad Support"
+date: "2026-11-17T20:00:00-06:00"
+summary: "Refreshed the multi-day network outage research brief (seeding The Patchpocalypse / S26.E1125) and added Forever gamepad button support in MaxDps."
+surfaces: ["agy-desktop"]
+repos: ["MaxDps", "control-room"]
+tags: ["agy-desktop", "research", "maxdps", "outages"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 14
+  sessions:
+    total: 1
+    agy_desktop: 1
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 1
+  agent_steps: 80
+  tool_calls:
+    total: 42
+    shell: 13
+    file_edits: 11
+    file_reads: 10
+    mcp: 0
+    web: 7
+  orchestration:
+    plan_handoffs: 1
+    subagents: 0
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 1135020
+    agy_cached: 8425397
+    agy_output: 64754
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 88.1
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 1
+    files_changed: 1
+    lines_added: 21
+    lines_deleted: 0
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-17"
+  - kind: "ok"
+    text: "1 agy-desktop · 14m · 42 tools · 1 commit (+21/-0)"
+---
+
+## Shipped & Touched
+
+- **Control Room / Podcast Research (private):** Refreshed the November multi-outage research brief in `9e05d634` to fold in newly reported network outages over the `3`–`5` day cascade window — material that directly fed [The Patchpocalypse and the Great Tech Cascade](/2026/11/25/the-patchpocalypse-and-the-great-tech-cascade/) and *Runtime Reality* `S26.E1125`.
+- **Class Rotation Addons (`MaxDps`, private):** Landed `a244ab9` (`+21` lines) adding gamepad button support for the Forever rotation overlay.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`1` session, `14m`, `80` steps, `7` web lookups, `1` plan handoff):** Focused single-session update in `9e05d634` synthesizing real-time outage reports into the existing research brief.
+
+## Agy /learn & Engineering Takeaways
+
+- **Update rolling incident briefs incrementally across a multi-day outage cascade:** Capturing timelines, status-page timestamps, and affected providers while incidents are still fresh prevents hindsight bias when scripting post-mortems later.
+- **Decouple action-bar button binding detection from mouse/keyboard-only assumptions:** Supporting controller/gamepad slots in `MaxDps` (`a244ab9`) keeps rotation highlights working for Steam Deck and controller players.
+- **Short targeted research sessions preserve high prompt-cache leverage:** Even a `14`-minute single-session update hit `88.1%` cache efficiency by continuing inside the existing RCA thread.
+
+## Repo Watchers & Next Up
+
+- No open bot alerts or PRs merged on the day.
+- Queued next: exploring a self-hosted privacy/data-broker opt-out microservice architecture.

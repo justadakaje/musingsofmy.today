@@ -1,0 +1,81 @@
+---
+title: "SkyAlerts Pivot: Side-by-Side Firebase, Cloud Functions & Flutter"
+date: "2026-11-11T20:00:00-06:00"
+summary: "Evaluated mobile architecture via /grill-me, stood up side-by-side Cloud Firestore, Python 3.12 Cloud Functions, FCM push, and unified Flutter app on SkyAlertsApp, plus an Enterprise Cloudflare GitOps Archify brief."
+surfaces: ["agy-desktop"]
+repos: ["SkyAlertsApp"]
+tags: ["agy-desktop", "firebase", "flutter", "firestore", "archify"]
+skills_used: []
+mcp_servers: ["vercel"]
+metrics:
+  active_minutes: 202
+  sessions:
+    total: 3
+    agy_desktop: 3
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 19
+  agent_steps: 961
+  tool_calls:
+    total: 526
+    shell: 139
+    file_edits: 181
+    file_reads: 154
+    mcp: 7
+    web: 2
+  orchestration:
+    plan_handoffs: 0
+    subagents: 1
+    compactions: 4
+    learns: 0
+  tokens:
+    agy_input: 4363253
+    agy_cached: 56480976
+    agy_output: 370885
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 92.8
+  git:
+    commits: 12
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 12
+    files_changed: 260
+    lines_added: 26852
+    lines_deleted: 1649
+  github:
+    prs_merged: 5
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-11"
+  - kind: "ok"
+    text: "3 agy-desktop · 202m · 526 tools · 12 commits (+26.9k/-1.6k) · 5 PRs"
+---
+
+## Shipped & Touched
+
+- **Sky Alerts (private):** Landed `12` commits and merged `5` PRs (`#27`–`#31`, `+26.8k/-1.6k` lines) executing a full native-ready backend/client expansion:
+  - Merged `#27` (SkyBoT + ZTF stamp cutouts) and `#28` (completing remaining SPEC gaps across digest, web, db, and ingest).
+  - Merged `#29` standing up side-by-side Cloud Firestore, Python `3.12` Cloud Functions, FCM push alerts, and a unified Flutter app (with `Firestore Security Rules Author` subagent authoring rules).
+  - Merged `#30` wiring Web/Android/iOS Firebase configs while untracking generated plugin registrants (`dee5d2b`), and `#31` shipping deep-sky cutouts, a dispatch audio player, admin sign-in, and rich charts.
+- **Enterprise Architecture Handoff:** Produced `enterprise_cloudflare_gitops_handoff.md` (`9d339669`) with a validated Archify diagram documenting the GitHub Actions -> Cloudflare Workers Config-as-Code pipeline.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`3` sessions, `202m`, `961` steps):** `d9efbdd8` (`189m`, `805` steps, `7` Vercel MCP calls) ran `/plan` and `/grill-me` to stress-test keeping Vercel/Postgres vs. migrating to Firebase for native iOS/Android push notifications, then executed the multi-PR build with `Firestore Security Rules Author`; `9d339669` (`12m`, `146` steps) packaged the Cloudflare GitOps Archify explainer.
+
+## Agy /learn & Engineering Takeaways
+
+- **Untrack generated Flutter plugin registrants and `local.properties` early:** Committing `GeneratedPluginRegistrant` files creates cross-OS noise across Windows, macOS, and CI runners (`dee5d2b`).
+- **Use `/grill-me` before committing to a platform migration:** Pressure-testing native iOS/Android push requirements (FCM, unified auth, offline caching) against an existing web-only stack clarified why Firebase + Flutter beat bolting push onto Postgres/Vercel.
+- **Always delegate `firestore.rules` to a dedicated security-rules reviewer:** Keeping least-privilege collection rules isolated from UI rapid iteration prevents accidental public write holes during scaffolding.
+
+## Repo Watchers & Next Up
+
+- `vercel[bot]` posted `4` preview comments across `SkyAlertsApp` PRs `#28`–`#31`.
+- Queued next: fixing domain-cutover Google Sign-In, launching SkyAlerts Pro scaffolding, and releasing *GoldFinder* `v2.0.0`.

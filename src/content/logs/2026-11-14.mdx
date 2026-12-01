@@ -1,0 +1,84 @@
+---
+title: "Podcast S26.E1114 on R2, SkyAlerts WebMCP & Public Repo Audit"
+date: "2026-11-14T20:00:00-06:00"
+summary: "Published The Oldest Thing in the Tent (S26.E1114) with R2/OP3 podcast RSS feeds, stripped operational docs from public musingsofmy.today (PR #1), shipped SkyAlerts WebMCP (#49), and ran a multi-model bake-off."
+surfaces: ["agy-desktop", "claude-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "control-room", "SkyAlertsApp", "wow-addons"]
+tags: ["agy-desktop", "claude-code", "podcast", "cloudflare-r2", "mcp"]
+skills_used: ["gdrive", "gmail", "modern-web-guidance", "podcastinator"]
+mcp_servers: ["claude-browser", "trello", "wow-api"]
+metrics:
+  active_minutes: 490
+  sessions:
+    total: 27
+    agy_desktop: 23
+    agy_cli: 0
+    claude_desktop: 2
+    claude_cli: 2
+  prompts: 71
+  agent_steps: 3197
+  tool_calls:
+    total: 1801
+    shell: 597
+    file_edits: 236
+    file_reads: 708
+    mcp: 30
+    web: 39
+  orchestration:
+    plan_handoffs: 28
+    subagents: 7
+    compactions: 10
+    learns: 0
+  tokens:
+    agy_input: 16393942
+    agy_cached: 120068649
+    agy_output: 1287677
+    claude_input: 665405
+    claude_cached: 5644144
+    claude_output: 57988
+    cache_hit_pct: 88.1
+  git:
+    commits: 14
+    bot_commits: 0
+    public_commits: 5
+    private_commits: 9
+    files_changed: 150
+    lines_added: 20869
+    lines_deleted: 19138
+  github:
+    prs_merged: 4
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-14"
+  - kind: "ok"
+    text: "23 agy-desktop + 2 claude-desktop + 2 claude-cli · 490m · 1,801 tools · 14 commits"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - Merged [PR #1](https://github.com/justadakaje/musingsofmy.today/pull/1) (`501de32`, `-18,295` lines) keeping operational docs, handoffs, scripts, and Archify receipts local-only out of the public repository.
+  - Published [The Oldest Thing in the Tent (S26.E1114)](/2026/11/14/oldest-rock-in-the-tent/) alongside static podcast RSS feeds (`48c4cb4`), replaced static artwork with R2 video + field/specimen gallery evidence (`bef7734`), fixed gallery caption overflow (`0dd8824`), and resolved Google Search Console indexing notices (`5cb86ecf`, `de702e63`).
+- **Control Room (private):** Shipped the `rr-002` / R2 + OP3 RSS 2.0 release pipeline (`7273bba`, `+12.5k` lines), added `field-media`/`scratch` gitignore guards (`8bf6931`), scoped ASR configs per show (two podcast feeds plus YouTube/Twitch streams), and authored a long-form FAA/Microsoft outage RCA steering brief for NotebookLM (`9e05d634`, `84c5f672`).
+- **Sky Alerts (private):** Merged `#47` (Tonight target IDs & Red Night Mode reactivity), `#48` (`sitemap.xml` + `robots.txt`), and `#49` (Cloudflare WebMCP bridge, Pro Remote MCP/REST API & live entitlement gating), plus generated an Android keystore and locked down API keys after a GitHub secret alert (`d9efbdd8`).
+- **WoW Addons (`wow-addons`):** Exported WoW Forever quest-completion data for route optimization via `wow-api` MCP (`69140c5d`).
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`23` sessions, `458m`, `3,197` steps, `7` subagents):** `5a1b8928` (`120m`, `875` steps) ran `/podcastinator` with `4` subagents (*Blog Diagram Illustrator*, *Cover Art Generator*, *Gallery Visual Verifier*, *Release Deployment Engineer*) to ship `S26.E1114` end-to-end; `9e05d634` (`78m`) drove outage RCA + *NotebookLM Video Overview Automator*; `d9efbdd8` (`43m`) paired *Firestore Security Rules Author* and *Flutter Bugfix & Deploy Engineer* on `#49`; `ec0830c2` + eval sessions benchmarked models with strict `[UNAVAILABLE]` vs. `[RAN]` scoring.
+- **Claude Desktop & CLI (`4` sessions, `32m`):** Ran `control-room-cr-09` scheduled automation, audited the multi-agent benchmark prompt via `/doctor`, and generated side-by-side model scorecards.
+
+## Agy /learn & Engineering Takeaways
+
+- **Grade agent benchmarks on honest `[UNAVAILABLE]` reporting, not bravado:** Prompting models with *"a correct [UNAVAILABLE] scores better than an overclaimed [RAN]"* (`ec0830c2`) exposes tool hallucinations immediately across harnesses.
+- **Keep CSS gallery images at `height: auto` inside aspect-ratio containers:** Fixed image heights caused figure captions to overflow gallery cards (`0dd8824`); preserving intrinsic height scaling keeps multi-specimen layouts clean.
+- **Self-host podcast audio on Cloudflare R2 + OP3 RSS rather than chasing non-existent Spotify publishing APIs:** When Spotify Creators lacks an upload API, serving MP3s from R2 with OP3 analytics prefixes gives full ownership over Apple Podcasts and Spotify feeds simultaneously.
+- **Respond to GitHub secret alerts by restricting API keys at the platform level too:** Generating Android SHA-1/SHA-256 keystores and binding platform restrictions (`d9efbdd8`) closes the loop beyond just removing exposed config strings.
+
+## Repo Watchers & Next Up
+
+- Merged `4` PRs across `musingsofmy.today` (`#1`) and `SkyAlertsApp` (`#47`–`#49`).
+- Queued next: *The Stenbane Question* 5-part series, PageSpeed `/swarm` optimization on SkyAlerts, and isolating HUD overlays onto `hud.kenhen.win`.

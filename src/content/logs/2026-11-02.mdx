@@ -1,0 +1,79 @@
+---
+title: "GoldFinder Issue Tracker, GitHub Sponsors & Scheduled Tasks"
+date: "2026-11-02T20:00:00-06:00"
+summary: "Enabled public issue tracking and GitHub Sponsors FUNDING.yml on wow-addons, ran Control Room scheduled task cr-08 in Claude CLI, and executed multi-subagent deep research."
+surfaces: ["claude-desktop", "claude-cli"]
+repos: ["wow-addons", "control-room"]
+tags: ["claude-code", "wow-addons", "github-sponsors", "deep-research"]
+skills_used: ["built-in-browser", "deep-research"]
+mcp_servers: ["claude-browser", "claude-in-chrome", "gmail", "trello"]
+metrics:
+  active_minutes: 313
+  sessions:
+    total: 4
+    agy_desktop: 0
+    agy_cli: 0
+    claude_desktop: 1
+    claude_cli: 3
+  prompts: 77
+  agent_steps: 460
+  tool_calls:
+    total: 676
+    shell: 135
+    file_edits: 37
+    file_reads: 38
+    mcp: 25
+    web: 391
+  orchestration:
+    plan_handoffs: 0
+    subagents: 8
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 0
+    agy_cached: 0
+    agy_output: 0
+    claude_input: 2948146
+    claude_cached: 127386517
+    claude_output: 609335
+    cache_hit_pct: 97.7
+  git:
+    commits: 3
+    bot_commits: 0
+    public_commits: 3
+    private_commits: 0
+    files_changed: 3
+    lines_added: 11
+    lines_deleted: 5
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-02"
+  - kind: "ok"
+    text: "1 claude-desktop + 3 claude-cli · 313m · 676 tools · 3 commits (+11/-5)"
+---
+
+## Shipped & Touched
+
+- **WoW Addons (`wow-addons`):** Linked the CurseForge *GoldFinder* project (after hitting `71` early downloads) to a public GitHub issue tracker, configured an approved GitHub Sponsors profile, and merged [PR #9](https://github.com/justadakaje/wow-addons/pull/9) adding `.github/FUNDING.yml` (`6627adf`, `f3ba59a`).
+- **Control Room (private):** Triggered the automated `control-room-cr-08` scheduled routine via Claude Code CLI (`F--scratch`) with MCP tooling.
+
+## How I Used Agy & Claude
+
+- **Claude Code CLI (`3` sessions, `0` `agy-cli` / `0` `agy-desktop`):** Handled the `wow-addons` Sponsors & `FUNDING.yml` PR inside the active Beta AddOns worktree, ran scheduled `control-room-cr-08` automation, and used browser/Gmail MCP integrations (`25` MCP calls total).
+- **Claude Desktop (`1` session, `8` subagents):** Dispatched `8` parallel research subagents generating `391` web lookups across statutory and regulatory analysis while maintaining a `97.7%` prompt-cache hit rate (`130.9M` tokens).
+
+## Agy /learn & Engineering Takeaways
+
+- **Close the feedback loop between CurseForge distribution and GitHub Issues early:** Publishing an addon without an explicit issue-tracker link strands early testers on CurseForge comments; adding `FUNDING.yml` and a public issue template turns downloads into actionable bug reports.
+- **Parallelize multi-jurisdiction research into bounded subagents:** Splitting federal, state, and precedent research across `8` dedicated subagents with `SubagentHandback` contracts kept the parent context clean despite `391` web fetches.
+- **Separate scheduled headless runs into dedicated scratch workspaces:** Running `control-room-cr-08` in an isolated `F:\scratch` directory keeps automated cron telemetry from polluting active repo worktrees.
+
+## Repo Watchers & Next Up
+
+- [PR #9](https://github.com/justadakaje/wow-addons/pull/9) merged cleanly onto `wow-addons`.
+- Queued next: standing up the first *GoldFinder* public feature backlog and shipping `v0.2.0` via `agy-cli`.
