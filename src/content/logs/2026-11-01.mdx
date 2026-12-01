@@ -1,0 +1,82 @@
+---
+title: "SkyAlerts App Day-1 Sprint & 40-Run Agy CLI Harness Bench"
+date: "2026-11-01T20:00:00-06:00"
+summary: "Built SkyAlertsApp from initial CI and ALeRCE/ZTF ingest through v1 dashboard, owner admin, weekly Resend digest, and Solar System views while running 40 Agy CLI second-opinion and path-probe evaluations."
+surfaces: ["agy-cli", "claude-desktop", "claude-cli"]
+repos: ["SkyAlertsApp", "wow-addons"]
+tags: ["agy-cli", "claude-code", "skyalerts", "vercel", "python"]
+skills_used: ["archify", "dataviz", "skill-creator"]
+mcp_servers: ["claude-in-chrome", "context7", "vercel", "wow-api"]
+metrics:
+  active_minutes: 510
+  sessions:
+    total: 46
+    agy_desktop: 0
+    agy_cli: 40
+    claude_desktop: 1
+    claude_cli: 5
+  prompts: 153
+  agent_steps: 1271
+  tool_calls:
+    total: 1229
+    shell: 648
+    file_edits: 201
+    file_reads: 107
+    mcp: 136
+    web: 76
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 2
+    learns: 0
+  tokens:
+    agy_input: 944789
+    agy_cached: 1056172
+    agy_output: 100630
+    claude_input: 7645351
+    claude_cached: 317435186
+    claude_output: 1029672
+    cache_hit_pct: 97.4
+  git:
+    commits: 23
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 23
+    files_changed: 266
+    lines_added: 33663
+    lines_deleted: 310
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-01"
+  - kind: "ok"
+    text: "40 agy-cli + 1 claude-desktop + 5 claude-cli · 510m · 1,229 tools · 23 commits (+33.7k/-310)"
+---
+
+## Shipped & Touched
+
+- **Sky Alerts (private):** Bootstrapped `SkyAlertsApp` from initial CI/CodeQL/Dependabot gates (`657f1d1`) through `23` commits in a single marathon build:
+  - **Ingest & Schema:** Built the ALeRCE client (`126da12`), fixed ZTF HTTP `308` same-origin redirects (`95fb157`), stood up least-privilege DB roles + migrations (`2fabbc8`), scheduled daily Vercel Cron ingest (`6a3e03d`), enriched light curves + broker probabilities (`4f7c330`), and wired IMCCE SkyBoT asteroid naming (`615c2ce`).
+  - **Web, Digest & Security:** Shipped the public v1 dashboard (`8453af5`), owner-only `/admin` with GitHub sign-in & audit log (`2786485`), Archify explainer at `/skyalerts-explainer.html` (`2257cca`), weekly Resend digest + podcast outline attachments (`2067fa2`, `10168c7`, `642dad4`), Trends + Solar System pages (`f66f8f8`, `e76ed00`), and verified Vercel Firewall decision `#29` (`#22`).
+- **WoW Addon Event Audits (`wow-addons`):** Exercised the `wow-api` MCP server inside `agy-cli` second-opinion review runs to verify `BAG_UPDATE` vs. `BAG_UPDATE_DELAYED` and `BAG_CONTAINER_UPDATE` event semantics.
+
+## How I Used Agy & Claude
+
+- **Antigravity CLI (`40` `agy-cli` sessions, `0` `agy-desktop`):** Ran `agy-cli` as a headless reviewer and harness testbed — `1` Vera C. Rubin Alert Broker Python prototype (`770c492f`, `29` steps) alongside `39` structured second-opinion reviews (`REVIEW.md`, WoW event checks with `wow-api` MCP) and outside-workspace path-handling probes.
+- **Claude Code CLI (`5` sessions) & Claude Desktop (`1` session):** Drove the heavy `SkyAlertsApp` build over SSH (`ssh-dfb45da1` at `247` active minutes, `552` tool calls) and cross-session coordination (`ssh-89874baf`), keeping `97.4%` prompt-cache efficiency across `326.1M` Claude tokens.
+
+## Agy /learn & Engineering Takeaways
+
+- **Follow same-origin `308` redirects explicitly in broker HTTP clients:** ALeRCE's ZTF endpoints returned `308` permanent redirects during Phase 0 probing (`95fb157`); Python HTTP clients that disable or mishandle redirect preservation drop query parameters unless explicitly configured.
+- **Test `BAG_UPDATE_DELAYED` vs. `BAG_CONTAINER_UPDATE` against throttle requirements:** Second-opinion `wow-api` MCP reviews confirmed that once-per-second label refreshes should rely on `BAG_UPDATE_DELAYED` debouncing rather than raw per-slot `BAG_UPDATE` bursts.
+- **Verify outside-workspace path resolution in CLI harnesses before delegating:** Running systematic read-only probes across `~\...` and `~/...` path forms surfaced Windows vs. POSIX tilde expansion edge cases early.
+- **Pair cross-session messaging with branch-scoped PR gates:** Coordinating parallel Claude SSH sessions against main-branch CI (`#12` conflict resolution + `#22` security gate) kept `23` same-day commits clean without clobbering migrations.
+
+## Repo Watchers & Next Up
+
+- Merged `SkyAlertsApp` `#22` recording Vercel Firewall decision `#29` and verified CI/CodeQL security gates on day one.
+- Queued next: setting up GitHub Sponsors + `FUNDING.yml` on `wow-addons` and running scheduled Control Room automation.

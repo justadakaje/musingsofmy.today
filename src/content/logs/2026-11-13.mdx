@@ -1,0 +1,90 @@
+---
+title: "Live Testing v2.0.0, Firestore Index Parity & Dual /learn Rules"
+date: "2026-11-13T20:00:00-06:00"
+summary: "Fixed Firestore composite-index errors on SkyAlerts (#46), resolved GoldFinder v2.0.0 live-client UI/command bugs, diagnosed broken MCP server prerequisites, and captured 2 /learn AGENTS.md rule proposals."
+surfaces: ["agy-desktop"]
+repos: ["SkyAlertsApp", "wow-addons", "MaxDps"]
+tags: ["agy-desktop", "learn", "firestore", "lua", "mcp"]
+skills_used: []
+mcp_servers: ["wow-api"]
+metrics:
+  active_minutes: 94
+  sessions:
+    total: 6
+    agy_desktop: 6
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 15
+  agent_steps: 401
+  tool_calls:
+    total: 202
+    shell: 43
+    file_edits: 40
+    file_reads: 98
+    mcp: 6
+    web: 3
+  orchestration:
+    plan_handoffs: 10
+    subagents: 0
+    compactions: 2
+    learns: 2
+  tokens:
+    agy_input: 3627194
+    agy_cached: 21444430
+    agy_output: 208955
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 85.5
+  git:
+    commits: 4
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 4
+    files_changed: 10
+    lines_added: 514
+    lines_deleted: 30
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "rule"
+    scope: "SkyAlertsApp AGENTS.md"
+    summary: "Enforce Firestore composite-index parity on optional filter toggles (or merge pre-indexed equality slices client-side) and polymorphic CatalogObject.fromMap parsing."
+  - kind: "rule"
+    scope: "wow-addons AGENTS.md"
+    summary: "Guard multi-return WoW Lua 5.1 API calls with explicit if-blocks instead of inline `fn and fn(...)` which silently truncates secondary returns."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-13"
+  - kind: "ok"
+    text: "6 agy-desktop · 94m · 202 tools · 4 commits (+514/-30) · +2 /learn"
+---
+
+## Shipped & Touched
+
+- **Sky Alerts (private):** Merged `#46` (`9e634da`) fixing a missing Firestore composite-index runtime error when toggling `Include artifacts` by querying pre-indexed `is_artifact: false` and `is_artifact: true` equality slices in parallel and merging client-side, plus produced `skyalerts_technical_brief.md`.
+- **WoW Addons (`wow-addons`):** Live-tested *GoldFinder* `v2.0.0` in-client (`da8a01db`): fixed Settings pane bottom button collisions, `/gf bark` slash-command routing, and Smart Buy Parity AH search invocation.
+- **Class Rotation Addons (`MaxDps`, private):** `2` Forever commits cleaning up helper code and updating `ThreatCounter`.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`6` sessions, `94m`, `401` steps, `10` plan handoffs, `2` `/learn` runs):**
+  - `da8a01db` (`54m`, `248` steps, `6` `wow-api` MCP calls) paired interactive client diagnostic reports with live bugfixes and produced a `wow-addons` `AGENTS.md` rule proposal.
+  - `d9efbdd8` (`32m`, `98` steps) fixed the Firestore index error (`#46`) and codified a `SkyAlertsApp` `AGENTS.md` rule proposal.
+  - `16d828db` and `b236ac88` diagnosed local `flutter_dart-mcp-server` (`dart` missing from `PATH`) and `google-developer-knowledge` credential failures; `ecef4210` designed a cross-agent evaluation prompt.
+
+## Agy /learn & Engineering Takeaways
+
+- **Query indexed equality slices in parallel when Firestore lacks a composite index (`/learn`):** Toggling an optional boolean filter changes the composite index signature; querying both indexed equality slices and merging client-side (`mergeAndSortCatalogFeed`) avoids broken queries while `firestore.indexes.json` deploys.
+- **Never wrap multi-return WoW Lua 5.1 calls in inline `fn and fn(...)` guards (`/learn`):** Lua 5.1 truncates expressions like `local a, b = fn and fn(...)` to a single return value, dropping secondary `reason` or metadata returns; use an explicit `if fn then a, b = fn(...) end` block.
+- **Embed a structured diagnostic report command inside game addons:** Having `/gf` dump version, active tab, and config state in markdown dramatically speeds up live-testing triage when screenshots alone hide slash-command state.
+- **Check MCP server `PATH` and auth prerequisites explicitly before debugging tool calls:** Both `flutter_dart-mcp-server` and Developer Knowledge MCP failed at startup due to environment/auth wiring rather than plugin bugs.
+
+## Repo Watchers & Next Up
+
+- Merged `SkyAlertsApp` `#46` cleanly.
+- Queued next: locking down `musingsofmy.today` operational docs, publishing `S26.E1114`, and running a 4-way model evaluation bake-off.

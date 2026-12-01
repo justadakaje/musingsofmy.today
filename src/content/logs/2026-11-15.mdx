@@ -1,0 +1,89 @@
+---
+title: "16.7-Hour Swarm Marathon: HUD Worker, PageSpeed & Stenbane Series"
+date: "2026-11-15T20:00:00-06:00"
+summary: "Logged 1,005 active minutes across 29 Agy Desktop sessions: moved HUD overlays to hud.kenhen.win after hitting 404.html, codified global guardrails via /learn, fixed SkyAlerts PageSpeed NO_LCP, and shipped Stenbane + WoW DevKit."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "livestream-production", "SkyAlertsApp", "wow-addons"]
+tags: ["agy-desktop", "learn", "cloudflare-workers", "pagespeed", "wow-addons"]
+skills_used: ["native_swarm"]
+mcp_servers: ["chrome-devtools", "wow-api"]
+metrics:
+  active_minutes: 1005
+  sessions:
+    total: 29
+    agy_desktop: 29
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 28
+  agent_steps: 8585
+  tool_calls:
+    total: 5707
+    shell: 1250
+    file_edits: 504
+    file_reads: 2905
+    mcp: 61
+    web: 175
+  orchestration:
+    plan_handoffs: 2
+    subagents: 1
+    compactions: 35
+    learns: 1
+  tokens:
+    agy_input: 25108814
+    agy_cached: 276021821
+    agy_output: 2861667
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 91.7
+  git:
+    commits: 20
+    bot_commits: 4
+    public_commits: 9
+    private_commits: 11
+    files_changed: 146
+    lines_added: 14297
+    lines_deleted: 1681
+  github:
+    prs_merged: 2
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "rule"
+    scope: "global GEMINI.md + musingsofmy.today AGENTS.md"
+    summary: "Codified 1Password-only secrets, blast-radius checks before deleting/moving URLs or assets, Windows pwsh script hygiene, and Workers 404-page static asset awareness."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-15"
+  - kind: "ok"
+    text: "29 agy-desktop · 1,005m · 5,707 tools · 20 commits (+14.3k/-1.7k) · +1 /learn"
+---
+
+## Shipped & Touched
+
+- **Livestream Production (private):** After discovering Streamlabs Browser Sources were rendering the blog's opaque `404.html` page across live scenes, deployed the HUD overlays onto a dedicated private-repo Cloudflare Worker at `hud.kenhen.win` (`e2b74b9`) and added broadcast/credential guardrails in `AGENTS.md` (`8bae7e6`).
+- **Musings of My Today (`musingsofmy.today`):** Published *The Stenbane Question* 5-part fiction series (`fa42496`) and ran an InfoSec pass generalizing real-world geographic locations before publishing (`c34f160`).
+- **Sky Alerts (private):** Merged `#50` (resolving PageSpeed `NO_LCP`, adding inline splash, preload hints, CSP/COOP/HSTS/cache headers, cutout rate-limits, `llms.txt`, and ARD manifest), `#51` (cache-busting `bootstrap`/`main.dart.js` + splash removal failsafe), and upgraded Solar System portraits + Flutter `/explainer` (`f4b4fce`, `360ba30`).
+- **WoW Addons (`wow-addons`):** Landed `7` human commits + `4` Dependabot bumps (`#64`–`#67` on `/mcp`): shipped `KenHenRoster` multi-client exporter (`20685ef`), `MeridianScout` Forever quest/flight/bind exporter (`6ec4055`), `BiSGearFinder` browser/bridge expansion (`72f0b4a`), `GoldFinder` UI parenting & taint hardening (`9357b32`), `WoW: Forever Addon Copilot DevKit` (`276a3df`), and `.gitignore` cleanup (`a6c2541`).
+- **KenHen.Win Grid Generator:** Shipped a static-first character roster grid generator via `/swarm` and hot-patched sample slot/character names before Threads traffic spiked (`e994ae62`).
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`29` sessions, `1,005m`, `8,585` steps, `5,707` tool calls, `35` compactions):**
+  - `9d339669` (`27m`) diagnosed the `404.html` OBS/Streamlabs collision, moved overlays to `hud.kenhen.win`, and ran `/learn` to codify global engineering guardrails.
+  - `d9efbdd8` (`56m`) launched a `/swarm` with *PageSpeed Report Inspector* to fix `NO_LCP` and Solar System gaps.
+  - `69140c5d` (`94m`, `35` `wow-api` MCP calls) audited `MeridianScout` and exported quest/flight state; `e994ae62` (`97m`, `25` MCP calls) built the `kenhen.win` grid generator.
+
+## Agy /learn & Engineering Takeaways
+
+- **Run a blast-radius check before deleting or moving published URLs/assets (`/learn`):** Removing legacy overlay paths from a site configured with `not_found_handling: "404-page"` causes top-layer Streamlabs Browser Sources to paint an opaque `#05070a` 404 screen over the whole broadcast; always grep sibling repos, skills, and `SceneCollections/*.json` first.
+- **Keep complex PowerShell automation out of inline quoted strings (`/learn`):** Passing multiline scripts or nested quotes through `pwsh` command strings breaks escaping; write a clean `.mjs` or `.ps1` file to scratch and invoke it directly.
+- **Paint an inline HTML splash and preload CanvasKit/JS for Flutter Web LCP:** Mobile PageSpeed flags `NO_LCP` while Flutter initializes WASM/CanvasKit; an inline splash with a fail-safe removal hook plus `bootstrap`/`main.dart.js` cache-busting (`#50`, `#51`) stabilizes first paint.
+- **Scrub personal character/sample data before posting interactive web generators:** Hot-patching sample names out of the static grid app (`e994ae62`) prevented personal gaming roster details from sticking in public screenshots.
+
+## Repo Watchers & Next Up
+
+- Dependabot opened `4` MCP dependency bumps (`#64`–`#67`) on `wow-addons` (`hono`, `@hono/node-server`, `@modelcontextprotocol/sdk`, `qs`).
+- Queued next: cutting *GoldFinder* `v2.0.1` and finalizing *SkyAlerts* Solar System portraits and `/explainer`.

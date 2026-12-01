@@ -1,0 +1,79 @@
+---
+title: "Code Red Secret Rotation & Private Livestream Repo Split"
+date: "2026-11-10T20:00:00-06:00"
+summary: "Removed livestream HUD and Spotify auth scripts from public musingsofmy.today into private livestream-production with rotated 1Password credentials, while merging 8 SkyAlerts PRs."
+surfaces: ["agy-desktop"]
+repos: ["livestream-production", "musingsofmy.today", "SkyAlertsApp", "MaxDps"]
+tags: ["security", "1password", "livestream", "skyalerts", "agy-desktop"]
+skills_used: []
+mcp_servers: ["trello"]
+metrics:
+  active_minutes: 56
+  sessions:
+    total: 3
+    agy_desktop: 3
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 6
+  agent_steps: 468
+  tool_calls:
+    total: 250
+    shell: 97
+    file_edits: 29
+    file_reads: 77
+    mcp: 5
+    web: 0
+  orchestration:
+    plan_handoffs: 0
+    subagents: 1
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 1031609
+    agy_cached: 21717040
+    agy_output: 96703
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 95.5
+  git:
+    commits: 7
+    bot_commits: 4
+    public_commits: 1
+    private_commits: 6
+    files_changed: 45
+    lines_added: 4079
+    lines_deleted: 1888
+  github:
+    prs_merged: 8
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-10"
+  - kind: "ok"
+    text: "3 agy-desktop · 56m · 250 tools · 7 commits (+4.1k/-1.9k) · 8 PRs"
+---
+
+## Shipped & Touched
+
+- **Security Boundary Split (`musingsofmy.today` -> `livestream-production`):** After spotting Spotify API credentials inside legacy overlay/daemon scripts, rotated the Spotify Developer secret immediately, stripped `1,830` lines across `8` files out of public `musingsofmy.today` (`da47bd5`), and initialized private `livestream-production` (`1009a01`, `0b0897a`) with in-memory 1Password resolution.
+- **Sky Alerts (private):** Merged `8` PRs (`#18`–`#21` phase 4 digest/podcast outline/Solar System/SkyBoT features + `#23`–`#26` Dependabot npm/ruff/actions bumps) and landed `2bfd7fd` surfacing SkyBoT asteroid names and ZTF stamp cutouts.
+- **Class Rotation Addons (`MaxDps`, private):** `3` commits updating `ThreatCounter`, totem units, and `spell_durations`.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`3` sessions, `56m`, `468` steps):** `9d339669` (`14m`, `241` steps) executed the emergency credential rotation and repo extraction; `d9efbdd8` (`31m`, `127` steps, `5` Trello MCP calls) onboarded a newly cloned `SkyAlertsApp` workspace via voice talker context and dispatched *Frontend & Data Engineer* to merge `#18`–`#21` and prune merged branches.
+
+## Agy /learn & Engineering Takeaways
+
+- **Public blog repos must never host OAuth daemons or operational scripts:** Mixing personal broadcast utilities into a public Astro site creates an inevitable credential-leak surface; isolating them into a private repo (`livestream-production`) with 1Password in-memory injection eliminates the risk.
+- **Rotating the upstream secret comes before git cleanup:** Deleting a file from `HEAD` leaves secrets in git history; rotating the credential at the provider first renders any leaked historical token inert immediately.
+- **Use a subagent to reconcile cloud-originated PRs into a fresh local clone:** Dispatching a scoped engineer subagent to merge open feature PRs and prune stale branches brings a new local checkout cleanly into sync.
+
+## Repo Watchers & Next Up
+
+- `vercel[bot]` posted `4` deployment preview comments on `SkyAlertsApp` alongside `4` Dependabot PRs (`#23`–`#26`) merged cleanly.
+- Queued next: evaluating Vercel vs. Firebase for native iOS/Android SkyAlerts clients.

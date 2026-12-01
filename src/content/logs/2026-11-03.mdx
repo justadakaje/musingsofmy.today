@@ -1,0 +1,83 @@
+---
+title: "GoldFinder v0.2.0 Sprint in Agy CLI & Repo Hardening"
+date: "2026-11-03T20:00:00-06:00"
+summary: "Used Agy CLI for 613 steps to build GoldFinder v0.2.0 (net profit, deal alerts, price trends, tooltips, CSV export), pin GitHub Actions by SHA, and seed 16 public issues."
+surfaces: ["agy-cli", "claude-cli"]
+repos: ["wow-addons", "MaxDps", "MaxDps-Paladin", "justadakaje"]
+tags: ["agy-cli", "claude-cli", "wow-addons", "lua", "ci-security"]
+skills_used: ["built-in-browser"]
+mcp_servers: ["claude-artifacts", "claude-browser", "gmail", "wow-api", "wpcom"]
+metrics:
+  active_minutes: 129
+  sessions:
+    total: 4
+    agy_desktop: 0
+    agy_cli: 2
+    claude_desktop: 0
+    claude_cli: 2
+  prompts: 29
+  agent_steps: 777
+  tool_calls:
+    total: 526
+    shell: 220
+    file_edits: 102
+    file_reads: 82
+    mcp: 60
+    web: 48
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 3082447
+    agy_cached: 37629562
+    agy_output: 126592
+    claude_input: 624547
+    claude_cached: 47596606
+    claude_output: 205971
+    cache_hit_pct: 95.8
+  git:
+    commits: 14
+    bot_commits: 0
+    public_commits: 11
+    private_commits: 3
+    files_changed: 31
+    lines_added: 1077
+    lines_deleted: 112
+  github:
+    prs_merged: 2
+    prs_closed: 0
+    issues_opened: 16
+    issues_closed: 6
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-03"
+  - kind: "ok"
+    text: "2 agy-cli + 2 claude-cli · 129m · 526 tools · 14 commits (+1.1k/-112)"
+---
+
+## Shipped & Touched
+
+- **WoW Addons (`wow-addons`):** Delivered `11` commits and `2` feature PRs pushing *GoldFinder* to `v0.2.0` on build `70707`:
+  - Merged [PR #20](https://github.com/justadakaje/wow-addons/pull/20) implementing net profit calculation after the `5%` AH cut, configurable deal threshold percentages, and audio/chat deal alerts (closing `#10`, `#11`, `#13`).
+  - Merged [PR #21](https://github.com/justadakaje/wow-addons/pull/21) adding price trend trajectory indicators, bag/world item tooltip pricing, and database pruning/CSV export (closing `#15`, `#16`, `#19`).
+  - Pinned GitHub Actions to full commit SHAs (`7a7645a`), enabled `master`/`main` branch protection, bumped `AddonSmokeTest` / `AdventurerPlates` / `ForeverProbe` to build `70707` (`d9a8d02`), and opened `16` backlog issues (`#22`–`#27` roadmap).
+- **Class Rotation Addons (`MaxDps`, `MaxDps-Paladin`, private):** Landed `3` Forever client updates (`+228` lines).
+- **Public Profile (`justadakaje`):** Modernized GitHub Sponsors and profile pages to match a unified theme via Claude CLI.
+
+## How I Used Agy & Claude
+
+- **Antigravity CLI (`2` `agy-cli` sessions, `614` steps, `0` `agy-desktop`):** Paired directly with `fac25852` (`88m`, `613` steps, `158` shell calls, `10` `wow-api` MCP lookups) to audit repo security, populate GitHub Issues, and ship *GoldFinder* `v0.2.0` across `2` PR batches.
+- **Claude Code CLI (`2` sessions):** Refreshed GitHub Sponsors branding and profile metadata (`49` MCP calls, `47` web lookups) while `agy-cli` drove Lua feature work.
+
+## Agy /learn & Engineering Takeaways
+
+- **Pin third-party GitHub Actions to full 40-char commit SHAs from day one:** Floating `@v4` tags expose public addon release pipelines to upstream tag mutation; locking full SHAs (`7a7645a`) alongside branch protection secures `master` early.
+- **Model the `5%` Auction House cut explicitly in flip estimators:** Raw `sell - buy` margins mislead players on thin-margin commodities; deducting the `5%` AH cut up front prevents false-positive deal alerts.
+- **Detect falling knives with trend trajectories before alerting:** Comparing current buyouts against historical rolling baselines separates genuine snipes from crashing markets.
+
+## Repo Watchers & Next Up
+
+- Opened `16` and closed `6` issues on `wow-addons`, leaving `#22`–`#27` queued for the next dual-harness sprint.
+- Queued next: migrating `musingsofmy.today` off WordPress.com to Astro on Cloudflare Workers.

@@ -1,0 +1,80 @@
+---
+title: "First Agy Desktop Session, GoldFinder v0.3.0 & Spotify HUD Spec"
+date: "2026-11-05T20:00:00-06:00"
+summary: "Added Antigravity Desktop alongside Agy CLI, shipped GoldFinder v0.3.0 with category subtabs and watchlist stars, and prototyped the Spotify Web API Now Playing HUD spec."
+surfaces: ["agy-desktop", "agy-cli"]
+repos: ["wow-addons", "MaxDps", "MaxDps-Paladin"]
+tags: ["agy-desktop", "agy-cli", "wow-addons", "spotify-api", "hud"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 129
+  sessions:
+    total: 2
+    agy_desktop: 1
+    agy_cli: 1
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 24
+  agent_steps: 573
+  tool_calls:
+    total: 255
+    shell: 100
+    file_edits: 50
+    file_reads: 49
+    mcp: 0
+    web: 4
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 2166089
+    agy_cached: 34777847
+    agy_output: 199132
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 94.1
+  git:
+    commits: 4
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 2
+    files_changed: 37
+    lines_added: 543
+    lines_deleted: 109
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-05"
+  - kind: "ok"
+    text: "1 agy-desktop + 1 agy-cli · 129m · 255 tools · 4 commits (+543/-109)"
+---
+
+## Shipped & Touched
+
+- **WoW Addons (`wow-addons`):** Shipped *GoldFinder* `v0.3.0` (`9afa582`, `c37ad84`, `+535/-102` across `33` files): added category subtabs, watchlist star toggles, TOC metadata categories, and an in-game screenshot gallery for CurseForge.
+- **Class Rotation Addons (`MaxDps`, `MaxDps-Paladin`, private):** Shipped `2` Forever commits cleaning up core AC messaging and updating Paladin rotation bindings.
+- **Spotify HUD Prototype:** Scoped a local Spotify Web API Now Playing daemon against the official Spotify OpenAPI schema, storing app credentials in 1Password rather than plaintext config.
+
+## How I Used Agy & Claude
+
+- **Antigravity CLI (`1` `agy-cli` session, `83m`, `473` steps):** Continued `fac25852` to relay screenshot UI feedback to `AgyBuild`, stage *GoldFinder* `v0.3.0`, and architect the Spotify Web API polling loop.
+- **Antigravity Desktop (`1` `agy-desktop` session, `46m`, `100` steps):** Opened the first `agy-desktop` session (`be1e4fe0`) to map out the *Stenbane* WoW Forever alt roster and narrative lore constraints (`12`-character naming limits across classes/races).
+
+## Agy /learn & Engineering Takeaways
+
+- **Bridge visual feedback cleanly across CLI and Desktop surfaces:** When an autonomous CLI worker lacks multimodal image input, relaying screenshot critiques through a paired coordinator session prevents silent UI regressions.
+- **Validate third-party integrations against published OpenAPI specs:** Pinning the Spotify Now Playing prototype directly to Spotify's `open-api-schema.yaml` eliminates hallucinated endpoint fields and scope names.
+- **Store external OAuth client credentials in 1Password from initial prototyping:** Keeping Spotify app secrets out of early test scripts avoids painful history rewrites later.
+
+## Repo Watchers & Next Up
+
+- Tagged `v0.3.0` on `wow-addons` for CurseForge distribution.
+- Queued next: voice-driven blog draft review in `agy-desktop` and deeper *MaxDps* Forever aura/cooldown tracking.

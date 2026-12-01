@@ -1,0 +1,79 @@
+---
+title: "YouTube Video Kit, BiSGearFinder Checklist & SkyAlerts Watchers"
+date: "2026-11-09T20:00:00-06:00"
+summary: "Built the YouTube publishing kit and timestamped blog video links, authored BiSGearFinder's CurseForge listing and interactive live-test checklist, and triaged SkyAlerts Dependabot label alerts."
+surfaces: ["agy-desktop"]
+repos: ["MaxDps", "wow-addons", "musingsofmy.today", "SkyAlertsApp"]
+tags: ["agy-desktop", "youtube", "discord", "wow-addons", "maxdps"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 96
+  sessions:
+    total: 4
+    agy_desktop: 4
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 17
+  agent_steps: 568
+  tool_calls:
+    total: 251
+    shell: 109
+    file_edits: 38
+    file_reads: 38
+    mcp: 0
+    web: 4
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 2
+    learns: 0
+  tokens:
+    agy_input: 2619289
+    agy_cached: 37700454
+    agy_output: 192540
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 93.5
+  git:
+    commits: 4
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 4
+    files_changed: 4
+    lines_added: 43
+    lines_deleted: 41
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-09"
+  - kind: "ok"
+    text: "4 agy-desktop · 96m · 251 tools · 4 commits (+43/-41)"
+---
+
+## Shipped & Touched
+
+- **Class Rotation Addons (`MaxDps`, private):** Landed `4` commits fixing secret-value handling (`b14c2c6`), improving watcher code (`f244d47`), and updating TTD TOC loading (`0e6eb01`).
+- **WoW Addons (`wow-addons`):** Drafted the *BiSGearFinder* CurseForge project summary, category taxonomy, license selection, and an interactive unit-test checklist (`24498369`) covering `/bgf` frame rendering, class filtering, and live AH scans.
+- **Broadcast & Blog Tooling (`musingsofmy.today`):** Prepared `youtube_publishing_kit.md` (`9d339669`), cross-linked timestamped YouTube walkthroughs into recent blog posts, and wired a permanent OrganizedChaos Discord invite + OAuth2 config stored in 1Password.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`4` sessions, `96m`, `568` steps, `93.5%` cache hit):** Split across YouTube/Discord publishing automation (`9d339669`, `53m`, `469` steps), *BiSGearFinder* QA checklist refinement (`24498369`, `21m`), narrative lore research (`be1e4fe0`, `14m`), and an interactive chart prototype (`75b12490`, `8m`).
+
+## Agy /learn & Engineering Takeaways
+
+- **Make manual game-client QA checklists explicitly state action + expected result:** Listing ambiguous test titles causes missed regressions; structuring interactive checklists around exact click targets and observable UI states catches AH tab collisions faster.
+- **Store Discord OAuth2 and webhook secrets strictly as 1Password item references:** Keeping OAuth tokens out of chat logs and repo configs enables safe automation later without rotation churn.
+- **Keep Dependabot label configs aligned with repository labels:** Missing `dependencies`, `lane:frontend`, and `lane:data` labels cause automated bot warnings on every PR bump.
+
+## Repo Watchers & Next Up
+
+- `vercel[bot]` and `dependabot[bot]` posted `3` watcher comments on `SkyAlertsApp` flagging missing `dependencies`, `lane:frontend`, and `lane:data` labels.
+- Queued next: rotating exposed Spotify credentials out of the public blog repo into a dedicated private broadcast repo.

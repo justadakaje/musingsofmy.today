@@ -1,0 +1,79 @@
+---
+title: "Velvet Static Playlist Post, iPhone PWA OAuth & Firebase Explainer"
+date: "2026-11-19T20:00:00-06:00"
+summary: "Published Velvet Static with harmonic Spotify playlist curation and mobile OAuth flow, merged SkyAlertsApp #56 refreshing the Archify/Flutter Firebase explainer, and added DaylightUI support to MaxDps."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "SkyAlertsApp", "MaxDps"]
+tags: ["agy-desktop", "astro", "spotify-api", "firebase", "archify"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 83
+  sessions:
+    total: 4
+    agy_desktop: 4
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 13
+  agent_steps: 498
+  tool_calls:
+    total: 262
+    shell: 70
+    file_edits: 52
+    file_reads: 76
+    mcp: 0
+    web: 33
+  orchestration:
+    plan_handoffs: 13
+    subagents: 1
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 6203954
+    agy_cached: 39318928
+    agy_output: 245374
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 86.4
+  git:
+    commits: 4
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 3
+    files_changed: 20
+    lines_added: 2449
+    lines_deleted: 2122
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-19"
+  - kind: "ok"
+    text: "4 agy-desktop · 83m · 262 tools · 4 commits (+2.4k/-2.1k) · 1 PR"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Published [Velvet Static](/2026/11/19/velvet-static/) (`74f0b51`, `+239` lines across `9` files) documenting harmonic neuro-bass Spotify playlist curation, custom generated cover artwork, and a phone-first OAuth PKCE/callback flow for updating playlists away from the desktop (`bb55d96c`).
+- **Sky Alerts (private):** Merged `#56` (`6a0eba7`, `351d9ef`) refreshing both the standalone Archify HTML diagram and native Flutter `/explainer` route to reflect the Cloud Firestore + Python Cloud Functions architecture (`d9efbdd8`).
+- **Class Rotation Addons (`MaxDps`, private):** Landed `da7a1d8` (`+20` lines) adding `DaylightUI` frame support.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`4` sessions, `83m`, `498` steps, `13` plan handoffs, `1` subagent):** `bb55d96c` (`63m`, `303` steps, `9` plan handoffs) analyzed Spotify playlist ordering, dispatched *Playlist Cover Artist*, guided a mobile-friendly OAuth approval loop via `127.0.0.1:8888/callback`, and drafted `velvet-static-blog-draft.md`; `d9efbdd8` (`13m`, `148` steps) updated the *SkyAlerts* Firebase explainers; `16d828db` (`6m`) executed local verification snippets.
+
+## Agy /learn & Engineering Takeaways
+
+- **Loopback OAuth callbacks can still be approved from mobile over a relayed redirect URL:** Even when an OAuth client's redirect URI is pinned to `http://127.0.0.1:8888/callback`, authorizing on a phone browser and pasting the resulting callback query URL into the desktop session completes token exchange cleanly without exposing public endpoints.
+- **Keep architecture explainers synchronized immediately after backend pivots:** Updating `/skyalerts-explainer.html` and Flutter `/explainer` (`#56`) eliminated stale Vercel/Postgres diagrams before sharing the app externally.
+- **Separate playlist-curation critique from final tracklist mutation:** Generating a structured `playlist-curation.md` report before calling Spotify's reorder/update endpoints lets you catch false-positive track cuts before overwriting a live playlist.
+
+## Repo Watchers & Next Up
+
+- Merged `SkyAlertsApp` `#56` cleanly.
+- Queued next: refining *Velvet Static* to a v2 `35`-track harmonic sequence after live flight testing.

@@ -1,0 +1,80 @@
+---
+title: "GoldFinder v2.0.1 Release & SkyAlerts Solar System Overhaul"
+date: "2026-11-16T20:00:00-06:00"
+summary: "Merged GoldFinder v2.0.1 release prep on wow-addons, shipped SkyAlertsApp #52 upgrading SolarSystemScreen with local portraits and interactive sky maps, and refined MaxDps spell-rank matching."
+surfaces: ["agy-desktop"]
+repos: ["wow-addons", "SkyAlertsApp", "MaxDps"]
+tags: ["agy-desktop", "wow-addons", "flutter", "maxdps", "dependabot"]
+skills_used: []
+mcp_servers: []
+metrics:
+  active_minutes: 39
+  sessions:
+    total: 9
+    agy_desktop: 9
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 2
+  agent_steps: 319
+  tool_calls:
+    total: 163
+    shell: 61
+    file_edits: 24
+    file_reads: 24
+    mcp: 0
+    web: 15
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 1295814
+    agy_cached: 23196395
+    agy_output: 84223
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 94.7
+  git:
+    commits: 8
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 6
+    files_changed: 38
+    lines_added: 10532
+    lines_deleted: 638
+  github:
+    prs_merged: 2
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-16"
+  - kind: "ok"
+    text: "9 agy-desktop · 39m · 163 tools · 8 commits (+10.5k/-638) · 2 PRs"
+---
+
+## Shipped & Touched
+
+- **WoW Addons (`wow-addons`):** Merged [PR #68](https://github.com/justadakaje/wow-addons/pull/68) preparing the *GoldFinder* `v2.0.1` release (`aec5c18`, updating CurseForge metadata and changelog).
+- **Sky Alerts (private):** Merged `#52` (`dbb2656`, `0de2206`, `ac3d499`) upgrading `SolarSystemScreen` with `9` local portraits, orbital table, interactive sky map, SkyBoT filters, Red Night Mode, restored `/skyalerts-explainer.html` + native Flutter `/explainer`, and bumped static cache-bust tokens (`20261116b`).
+- **Class Rotation Addons (`MaxDps`, private):** `3` Forever commits improving stack tracking (`187cd89`), storing/looking up spells by name to match ranks (`bad5d01`), and preventing premature spell-name lock-in (`af4a150`).
+- **Podcast Research:** Checked breaking multi-outage follow-ups (including banking and network outages) in `9e05d634`.
+
+## How I Used Agy & Claude
+
+- **Antigravity Desktop (`9` sessions, `39m`, `319` steps, `94.7%` cache hit):** Light follow-through day wrapping up `GoldFinder v2.0.1` release prep (`da8a01db`), finalizing `SkyAlertsApp` `#52` (`d9efbdd8`), and monitoring outage developments (`9e05d634`).
+
+## Agy /learn & Engineering Takeaways
+
+- **Look up Classic/Forever spells by localized name when ranks vary:** Hardcoding a single rank spell ID misses downranked or upgraded casts in Classic-era engines; matching by spell name (`bad5d01`) handles rank variants reliably.
+- **Bundle local planetary/Solar System portraits instead of hotlinking external assets:** Serving local optimized images (`0de2206`) eliminates external CDN latency, CSP exceptions, and rate-limit flakiness.
+- **Bump static asset cache-bust query tokens explicitly on Flutter Web deploys:** Updating `20261116b` alongside `bootstrap`/`main.dart.js` keeps mobile browsers from running stale service-worker/CDN assets.
+
+## Repo Watchers & Next Up
+
+- `dependabot[bot]` posted `3` comments on `SkyAlertsApp` flagging missing `dependencies`, `lane:frontend`, `lane:data`, and `lane:database` labels.
+- Queued next: tracking ongoing November network outages for podcast research and adding gamepad support in `MaxDps`.
