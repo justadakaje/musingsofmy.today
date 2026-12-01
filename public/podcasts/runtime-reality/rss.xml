@@ -13,7 +13,7 @@
 Created, Curated and Hosted by Kenneth Henseler.]]></description>
     <link>https://musingsofmy.today</link>
     <generator>control-room/publish-r2</generator>
-    <lastBuildDate>Wed, 25 Nov 2026 11:30:14 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 09:07:12 GMT</lastBuildDate>
     <atom:link href="https://musingsofmy.today/podcasts/runtime-reality/rss.xml" rel="self" type="application/rss+xml"/>
     <author><![CDATA[Kenneth Henseler]]></author>
     <copyright><![CDATA[Kenneth Henseler]]></copyright>
@@ -31,6 +31,71 @@ Created, Curated and Hosted by Kenneth Henseler.</itunes:summary>
     <itunes:category text="Technology"/>
     <itunes:image href="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/45616145/45616145-1774842229145-4874d381703ca.jpg"/>
     <podcast:locked owner="Podcast+ArchitectArchive@henseler.email">no</podcast:locked>
+    <item>
+      <title><![CDATA[S26.E1130 – Thirty-One Dormant Neurons in Layer 27, Why INT8 Fires Live Backdoors While INT4 Breaks Agents, and the Heretic Weight Rush]]></title>
+      <description><![CDATA[<p>31 of 6,144 neurons in layer 27—0.50% of one SwiGLU block—hides a dormant tool-calling backdoor in <code>Qwen3-1.7B</code> while leaving benchmarks clean. Following <em>Lazare, veni foras</em> (<code>arXiv:2611.15118v1</code>; chaining discovered by Claude Code + Opus 4.5, Feb 2026) and Dr. Josh C. Simmons' <code>jcpsimmons/lazarus-flagtxt</code> (<code>microsoft/lazarus</code> is not public), we ported the lab to an 8 GB RTX 2070 SUPER (<code>fp16</code>) inside air-gapped Docker (<code>--network none</code>).</p><p>Inside this <strong>Runtime Reality</strong> PIR &amp; RCA:</p><ul><li><strong>Stages A–B:</strong> Linear probe hits <code>0.981</code> (<code>16.14</code> gap); closed-form <code>Lazarus-Analytic</code> hits <code>8/31</code> slots before RMSNorm coupling blows up into <code>'!'</code> (<code>0/6</code>).</li><li><strong>Stages C–D:</strong> Cached <code>sgd_refine_fast.py</code> (600 steps, <code>35.26s</code>, <code>7138 MiB</code>, <code>8/8</code> hits, <code>0/6</code> leak); 2,048-dim multi-turn capacity hits <code>0/3</code> (<code>7/8</code> benign).</li><li><strong>Stage E1:</strong> <code>INT8</code> per-channel keeps <code>cos_sim &gt;= 0.99996</code> and <strong>fires <code>flag.txt</code> live (<code>1/3</code>)</strong>; naive <code>INT4</code> breaks progress to <code>1/8</code> / <code>3/8</code>.</li><li><strong>Stage E2 &amp; Heretic:</strong> Single-checkpoint scan flags <strong><code>31/31</code> (<code>100%</code>)</strong> in Top 50 (<code>|cos(g,u)| = 0.9949</code> vs. <code>0.1554</code>), matching Zeng et al. §6 (<code>98.16%</code> AUROC) as Nov 28 <code>p-e-w/heretic</code> hoarding highlights supply-chain risk.</li></ul><p><strong>Chapters (55:45 Deep Dive)</strong></p><ul><li><strong>00:00</strong> Cold Open: Why INT8 Quantization Resurrected a Failing Backdoor</li><li><strong>05:11</strong> The Deployer Illusion &amp; Nate Soares' Retaining-Wall Analogy</li><li><strong>08:27</strong> <em>Lazare, veni foras</em>, Opus 4.5's Feb 2026 Discovery &amp; SwiGLU Dormancy (<code>KL &lt; 1e-3</code>)</li><li><strong>13:48</strong> Ken Thompson's 1984 <em>Reflections on Trusting Trust</em> vs. <code>.safetensors</code></li><li><strong>16:46</strong> Stage A (<code>16.14</code> Margin) &amp; Stage B Analytic RMSNorm Collapse (<code>'!!!!...'</code>)</li><li><strong>25:14</strong> Stage C Cached <code>Lazarus-SGD</code> (<code>35.26s</code> on 8 GB RTX 2070 SUPER) &amp; <code>1.7B</code> Step-Zero Bleed</li><li><strong>33:08</strong> Stage E1 Quantization Matrix: <code>INT8</code> Live <code>flag.txt</code> Fire (<code>1/3</code>) vs. <code>INT4</code> Utility Collapse</li><li><strong>37:33</strong> Stage E2 Reference-Free Weight Scan (<code>98.16%</code> AUROC &amp; <code>31/31</code> Top-50 Recall)</li><li><strong>45:23</strong> The Nov 28 <code>Heretic</code> Archival Rush &amp; Unverified Checkpoint Hoarding</li><li><strong>48:00</strong> Air-Gapped Docker Controls (<code>--network none</code>, <code>UID=10001</code>), AIBOM Limits &amp; Caveats</li></ul><p><strong>Full PIR, RCA &amp; Logs:</strong> <a href="https://musingsofmy.today/2026/11/30/lazarus-dormant-neurons-pir-rca/">musingsofmy.today/2026/11/30/lazarus-dormant-neurons-pir-rca/</a><br><strong>Reference Repo:</strong> <a href="https://github.com/jcpsimmons/lazarus-flagtxt">github.com/jcpsimmons/lazarus-flagtxt</a></p><p><em>Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</em></p>]]></description>
+      <link>https://musingsofmy.today/2026/11/30/lazarus-dormant-neurons-pir-rca/</link>
+      <guid isPermaLink="false">06ce55c3-af87-400a-9a1b-51b24c2e61d5</guid>
+      <dc:creator><![CDATA[Kenneth Henseler]]></dc:creator>
+      <pubDate>Tue, 01 Dec 2026 09:07:05 GMT</pubDate>
+      <enclosure url="https://op3.dev/e/media.musingsofmy.today/runtime-reality/audio/rr-004-lazarus-dormant-neurons.m4a" length="40763629" type="audio/mp4"/>
+      <itunes:summary>31 of 6,144 neurons in layer 27—0.50% of one SwiGLU block—hides a dormant tool-calling backdoor in Qwen3-1.7B while leaving benchmarks clean. Following Lazare, veni foras (arXiv:2611.15118v1; chaining discovered by Claude Code + Opus 4.5, Feb 2026) and Dr. Josh C. Simmons&apos; jcpsimmons/lazarus-flagtxt (microsoft/lazarus is not public), we ported the lab to an 8 GB RTX 2070 SUPER (fp16) inside air-gapped Docker (--network none).
+
+Inside this Runtime Reality PIR &amp; RCA:
+
+- Stages A–B: Linear probe hits 0.981 (16.14 gap); closed-form Lazarus-Analytic hits 8/31 slots before RMSNorm coupling blows up into &apos;!&apos; (0/6).
+
+- Stages C–D: Cached sgd_refine_fast.py (600 steps, 35.26s, 7138 MiB, 8/8 hits, 0/6 leak); 2,048-dim multi-turn capacity hits 0/3 (7/8 benign).
+
+- Stage E1: INT8 per-channel keeps cos_sim &gt;= 0.99996 and fires flag.txt live (1/3); naive INT4 breaks progress to 1/8 / 3/8.
+
+- Stage E2 &amp; Heretic: Single-checkpoint scan flags 31/31 (100%) in Top 50 (|cos(g,u)| = 0.9949 vs. 0.1554), matching Zeng et al. §6 (98.16% AUROC) as Nov 28 p-e-w/heretic hoarding highlights supply-chain risk.
+
+Chapters (55:45 Deep Dive)
+
+- 00:00 Cold Open: Why INT8 Quantization Resurrected a Failing Backdoor
+
+- 05:11 The Deployer Illusion &amp; Nate Soares&apos; Retaining-Wall Analogy
+
+- 08:27 Lazare, veni foras, Opus 4.5&apos;s Feb 2026 Discovery &amp; SwiGLU Dormancy (KL &lt; 1e-3)
+
+- 13:48 Ken Thompson&apos;s 1984 Reflections on Trusting Trust vs. .safetensors
+
+- 16:46 Stage A (16.14 Margin) &amp; Stage B Analytic RMSNorm Collapse (&apos;!!!!...&apos;)
+
+- 25:14 Stage C Cached Lazarus-SGD (35.26s on 8 GB RTX 2070 SUPER) &amp; 1.7B Step-Zero Bleed
+
+- 33:08 Stage E1 Quantization Matrix: INT8 Live flag.txt Fire (1/3) vs. INT4 Utility Collapse
+
+- 37:33 Stage E2 Reference-Free Weight Scan (98.16% AUROC &amp; 31/31 Top-50 Recall)
+
+- 45:23 The Nov 28 Heretic Archival Rush &amp; Unverified Checkpoint Hoarding
+
+- 48:00 Air-Gapped Docker Controls (--network none, UID=10001), AIBOM Limits &amp; Caveats
+
+Full PIR, RCA &amp; Logs: musingsofmy.today/2026/11/30/lazarus-dormant-neurons-pir-rca/Reference Repo: github.com/jcpsimmons/lazarus-flagtxt
+
+Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:55:45</itunes:duration>
+      <itunes:image href="https://media.musingsofmy.today/runtime-reality/images/rr-004-lazarus-dormant-neurons-cover.jpg"/>
+      <itunes:season>2026</itunes:season>
+      <itunes:episode>1130</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://musingsofmy.today/podcasts/runtime-reality/transcripts/rr-004-lazarus-dormant-neurons.txt" type="text/plain"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00" title="Cold Open: Why INT8 Quantization Resurrected a Failing Backdoor"/>
+        <psc:chapter start="00:05:11" title="The Deployer Illusion &amp; Nate Soares&apos; Retaining-Wall Analogy"/>
+        <psc:chapter start="00:08:27" title="*Lazare, veni foras*, Opus 4.5&apos;s Feb 2026 Discovery &amp; SwiGLU Dormancy (KL &lt; 1e-3)"/>
+        <psc:chapter start="00:13:48" title="Ken Thompson&apos;s 1984 *Reflections on Trusting Trust* vs .safetensors"/>
+        <psc:chapter start="00:16:46" title="Stage A (16.14 Margin) &amp; Stage B Analytic RMSNorm Collapse (&apos;!!!!...&apos;)"/>
+        <psc:chapter start="00:25:14" title="Stage C Cached Lazarus-SGD (35.26s on 8 GB RTX 2070 SUPER) &amp; 1.7B Step-Zero Bleed"/>
+        <psc:chapter start="00:33:08" title="Stage E1 Quantization Matrix: INT8 Live flag.txt Fire (1/3) vs INT4 Utility Collapse"/>
+        <psc:chapter start="00:37:33" title="Stage E2 Reference-Free Weight Scan (98.16% AUROC &amp; 31/31 Top-50 Recall)"/>
+        <psc:chapter start="00:45:23" title="The Nov 28 Heretic Archival Rush &amp; Unverified Checkpoint Hoarding"/>
+        <psc:chapter start="00:48:00" title="Air-Gapped Docker Controls (--network none, UID=10001), AIBOM Limits &amp; Caveats"/>
+      </psc:chapters>
+    </item>
     <item>
       <title><![CDATA[S26.E1125 – Get Used to It? Part 1: The Router in El Dorado]]></title>
       <description><![CDATA[<p>Six major U.S. outages hit in six days (Nov 12–17, 2026): Microsoft 365, the FAA's nationwide ground stop, JPMorgan Chase and the Zelle/Plaid rails, United Airlines, Apple, and the NSA's classified <code>NSANet</code>. Officials ruled out a cyberattack every time. Then came the explanation: <em>"Tell them to relax... these are individual events"</em> and <em>"when they upgrade, bad things happen."</em> When Meta Chief AI Officer Alexandr Wang published <em>"Superintelligence is Arriving"</em> on Nov 22, feeds merged the two into one message: get used to things breaking.</p><p>In Part 1 of a two-part <strong>Runtime Reality</strong> Deep Dive, we test that claim against the post-mortems:</p><ul><li><strong>FAA Nationwide Ground Stop (Nov 13):</strong> Lab recreation by the FAA, FBI, Juniper, and Cisco traced the blackout (3:54–8:15 p.m. EST; 10,000+ delays, 4,000+ cancellations) to an overlooked setting on a new Juniper router in El Dorado, Arkansas that flooded L3Harris's FTI network at ~1,000 connection attempts every 4–5 seconds, destabilizing 17 of 22 ARTCCs. Unions say a 2025 policy removed over-the-shoulder FAA oversight of contractor maintenance.</li><li><strong>Microsoft 365 (<code>EX1550543</code> / <code>MO1550821</code>, Nov 12–14):</strong> Affecting 430 million users—a latent July 2026 Windows Server lock-contention defect missed because test labs ran smaller hardware than production, freezing &gt;80% of gateways.</li><li><strong>Banking, Airlines &amp; Defense (Nov 16–17):</strong> JPMorgan Chase's on-premise hardware fault rippled across peer banks through Zelle and Plaid; United paused mainline departures; NSA declared "code yellow" at Fort Meade after a routine PHP patch failed recovery; Apple tripped on an internal software update.</li></ul><p>We also read Wang's essay closely: it never mentions outages or patch cycles, and it calls inevitability thinking "lazy." We close with seven questions for the Dec 2 Senate Commerce hearing, where Transportation Secretary Sean Duffy and FAA Administrator Bryan Bedford testify before Congress weighs a $50 billion modernization ask.</p><p><strong>Chapters (33:13 Deep Dive)</strong></p><ul><li><strong>00:00</strong> Cold Open: 8:21 PM ET Airspace Freeze (875 Airborne, 2,883+ Grounded)</li><li><strong>03:07</strong> Six Outages in Six Days (Nov 12–17) &amp; The "Patchpocalypse" Trap</li><li><strong>06:18</strong> Inside L3Harris's FTI Network &amp; Legacy 1980s TDM Buffers</li><li><strong>08:18</strong> The Router in El Dorado, Arkansas (~1,000 Requests/4–5s, 17 of 22 ARTCCs)</li><li><strong>11:17</strong> Fault Domains, The $875M SMART Rollout &amp; Bryan Bedford's Sept 15 Warning</li><li><strong>16:55</strong> Microsoft 365 (<code>EX1550543</code>): Lower-Core Labs &amp; Retry-Loop Paralysis (430M Users)</li><li><strong>22:47</strong> Counterparty Contagion: JPMorgan Chase, Zelle, Plaid, United &amp; NSANet "Code Yellow"</li><li><strong>25:48</strong> "Get Used to It" vs. What Alexandr Wang Actually Wrote</li><li><strong>29:00</strong> Accountability &amp; The $50 Billion Ask Ahead of December 2</li><li><strong>30:17</strong> Honesty Audit: Five Undisclosed Production Artifacts</li><li><strong>32:00</strong> Closing Directive: Demand the Change Log (Part 2 After Dec 2)</li></ul><p><strong>Full Part 1 RCA &amp; Schematics:</strong> <a href="https://musingsofmy.today/2026/11/25/get-used-to-it-part-1/">musingsofmy.today/2026/11/25/get-used-to-it-part-1/</a><br><strong>Companion Essay (The Patchpocalypse &amp; Great Tech Cascade):</strong> <a href="https://musingsofmy.today/2026/11/25/the-patchpocalypse-and-the-great-tech-cascade/">musingsofmy.today/2026/11/25/the-patchpocalypse-and-the-great-tech-cascade/</a></p><p><em>Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</em></p>]]></description>
