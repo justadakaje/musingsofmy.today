@@ -26,17 +26,11 @@ import itemHoverImg from './item-hover.png';
 
 Explore the full workflow of today's launch below. Trace the flow from initial Twitch and Meta Threads broadcast hooks, through the core filter sprint, into live auction house incident triage, and finally to Cloudflare edge deployment and master convergence.
 
-<iframe
-  src="/archify/dual-harness-timeline/"
-  width="100%"
-  height="680"
-  style="border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; margin: 1.5rem 0; background: #0c0f17; box-shadow: 0 8px 32px rgba(0,0,0,0.4);"
+<ArchifyEmbed
+  slug="dual-harness-timeline"
   title="Dual-Harness Launch Day Engineering & Broadcast Timeline"
-></iframe>
-
-<p style="font-size: 0.85rem; opacity: 0.75; text-align: center; margin-top: -0.75rem; margin-bottom: 2rem;">
-  <em>Tip: Click interactive nodes or toggle dark/light themes directly inside the embedded canvas, or <a href="/archify/dual-harness-timeline/" target="_blank" rel="noopener noreferrer">open the full standalone explainer</a>.</em>
-</p>
+  tip="Tip: Click interactive nodes inside the embedded canvas, or open the full diagram for theme and export controls."
+/>
 
 ---
 
@@ -211,7 +205,7 @@ end
 **Symptom:** In WoW Forever build 70707, Blizzard redesigned the in-game AddOn List window with collapsible category groups (`Auctions`, `Bags & Inventory`, `Combat`, `Development Tools`, `Equipment`, `Professions`). All of our addons (`GoldFinder`, `ForeverProbe`, `AddonSmokeTest`, `AdventurerPlates`) appeared lumped at the very bottom beneath all categories as ungrouped root orphans.
 
 <div style="margin: 1.25rem 0;">
-  <img src={addonListBeforeImg.src} alt="Addons orphaned at bottom of AddOn list before categorization" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 480px; width: 100%;" />
+  <img src={addonListBeforeImg.src} width={addonListBeforeImg.width} height={addonListBeforeImg.height} loading="lazy" decoding="async" alt="Addons orphaned at bottom of AddOn list before categorization" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 480px; width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Before: Addons orphaned at root level beneath Professions due to missing TOC category metadata.</em>
   </p>
@@ -244,7 +238,7 @@ Once reloaded, `GoldFinder` grouped neatly directly under `Auctionator` and `Jou
 Here is GoldFinder running live inside a UC Auction House on my character Jakob Mortikus, with active profit scanning, visual tier badging, and full category filtering:
 
 <div style="margin: 2rem 0;">
-  <img src={coverImg.src} alt="GoldFinder Auction House Tab" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+  <img src={coverImg.src} width={coverImg.width} height={coverImg.height} loading="lazy" decoding="async" alt="GoldFinder Auction House Tab" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
   <p style="font-size: 0.85rem; opacity: 0.7; text-align: center; margin-top: 0.5rem;">
     <em>Figure 1: GoldFinder live in the Undercity (UC) Auction House on Jakob Mortikus. Note the bronze category sub-tabs (Herbs, Mining, Watchlist), star buttons, and colored discount percentages.</em>
   </p>
@@ -252,13 +246,13 @@ Here is GoldFinder running live inside a UC Auction House on my character Jakob 
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0;">
   <div>
-    <img src={chatAlertMegaSnipeImg.src} alt="Mega Snipe Chat Alert" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+    <img src={chatAlertMegaSnipeImg.src} width={chatAlertMegaSnipeImg.width} height={chatAlertMegaSnipeImg.height} loading="lazy" decoding="async" alt="Mega Snipe Chat Alert" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
     <p style="font-size: 0.8rem; opacity: 0.7; text-align: center; margin-top: 0.5rem;">
       <em>Figure 2: Mega-Snipe alert trigger (Epic purple callout with sound trigger).</em>
     </p>
   </div>
   <div>
-    <img src={addonListImg.src} alt="Blizzard AddOn List Categorization" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+    <img src={addonListImg.src} width={addonListImg.width} height={addonListImg.height} loading="lazy" decoding="async" alt="Blizzard AddOn List Categorization" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
     <p style="font-size: 0.8rem; opacity: 0.7; text-align: center; margin-top: 0.5rem;">
       <em>Figure 3: After — GoldFinder nested neatly under the native Auctions category tree with tooltip.</em>
     </p>
