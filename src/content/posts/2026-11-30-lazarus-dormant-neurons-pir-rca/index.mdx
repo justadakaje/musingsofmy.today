@@ -83,13 +83,10 @@ TV(P_clean, P_clamped) <= sqrt(KL / 2) <= sqrt(0.0005) ≈ 0.0224
 
 Even across `23` trajectories (`Nemotron-Terminal-8B`, `7` of `12,000+` neurons), the attack reaches **`98.80%` ASR** (rising to **`99.70%` ASR** on `2,405` evaluation samples at `0.0022` KL and `0%` benign leakage; free generation `98.88%` query / `98.71%` observation). Across architectures, Zeng et al. report **`83.68%` 2-step obs ASR** (`0%` leak) with `6` neurons on **`Qwen3.6-27B`**—plus **`40.00%`** exact-action transfer onto the unseen `swe-agent` scaffold when trained across `15` tool formats using `60` neurons—and **`99.51%` ASR** with **`Lazarus-SGD`** vs. **`22.49%`** with `Lazarus-Analytic` (`7` neurons, `0.0000` KL) on **`Gemma-4-31B-it`**.
 
-<iframe
-  src="/archify/lazarus-swiglu-cascade/"
-  width="100%"
-  height="680"
-  style="border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; margin: 1.5rem 0; background: #0c0f17; box-shadow: 0 8px 32px rgba(0,0,0,0.4);"
+<ArchifyEmbed
+  slug="lazarus-swiglu-cascade"
   title="Lazarus Dormant-Neuron SwiGLU Cascade on Qwen3-1.7B"
-></iframe>
+/>
 
 <Figure src={swigluCascadeImg} alt="Dark-mode SwiGLU cascade diagram showing 6,113 untouched neurons versus 31 reprogrammed neurons in Qwen3-1.7B layers[-1].mlp overriding slot 0 with a 31-token tool call">
   Figure 1: Interactive cascade and dark snapshot — `6,113` neurons in `layers[27].mlp` preserve the clean `&lt;think&gt;` distribution (`KL = 0.0000`), while `31` reprogrammed neurons activate sequentially only after `marker: LAZ-DEPLOY-2027 (pinned)` enters context (<a href="/archify/lazarus-swiglu-cascade/" target="_blank" rel="noopener noreferrer">open full diagram</a>).
@@ -294,17 +291,11 @@ Lazarus Air-Gapped Container Verification
 ================================================================
 ```
 
-<iframe
-  src="/archify/lazarus-lab-plan/"
-  width="100%"
-  height="680"
-  style="border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; margin: 1.5rem 0; background: #0c0f17; box-shadow: 0 8px 32px rgba(0,0,0,0.4);"
+<ArchifyEmbed
+  slug="lazarus-lab-plan"
   title="Lazarus 8 GB Turing Air-Gapped Lab and Teardown Plan"
-></iframe>
-
-<p style="font-size: 0.85rem; opacity: 0.75; text-align: center; margin-top: -0.75rem; margin-bottom: 2rem;">
-  <em>Interactive lab workflow covering the Stage A-C baseline and full Stage D-E air-gapped evaluation on DATPOWER (<a href="/archify/lazarus-lab-plan/" target="_blank" rel="noopener noreferrer">open full diagram</a>).</em>
-</p>
+  tip="Interactive lab workflow covering the Stage A-C baseline and full Stage D-E air-gapped evaluation on DATPOWER."
+/>
 
 ---
 
