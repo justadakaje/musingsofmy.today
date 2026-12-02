@@ -14,6 +14,7 @@ import { run as urls } from './check-urls.mjs';
 import { run as words } from './check-wordcount.mjs';
 import { run as rssCheck } from './check-rss.mjs';
 import { run as links } from './check-internal-links.mjs';
+import { run as cwv } from './check-cwv.mjs';
 
 const base = process.argv.slice(2).find((a) => a.startsWith('--base='))?.slice(7) ?? null;
 const out = process.argv.slice(2).find((a) => a.startsWith('--out='))?.slice(6) ?? 'VALIDATION.md';
@@ -23,6 +24,7 @@ const uHttp = base ? await urls({ base }) : null;
 const w = await words();
 const r = await rssCheck({ w3c: base ? `${new URL(base).origin}/rss.xml` : null });
 const l = await links();
+const c = await cwv();
 const report = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'import-report.json'), 'utf8'));
 
 let sha = 'uncommitted';
@@ -66,7 +68,7 @@ const embeds = report.posts.reduce((a, e) => {
   return a;
 }, {});
 const pct = (d) => (d == null ? '—' : `${d >= 0 ? '+' : ''}${(d * 100).toFixed(1)}%`);
-const failedHard = u.failed.length + (uHttp?.failed.length ?? 0) + w.failed.length + r.failed.length + l.broken.length;
+const failedHard = u.failed.length + (uHttp?.failed.length ?? 0) + w.failed.length + r.failed.length + l.broken.length + c.failed.length;
 
 const md = `# Validation report
 
@@ -83,10 +85,11 @@ ${uHttp ? `| 1b. …and over HTTP on the deployment, posts with no redirect | ${
 | 3b. External links (lychee) | CI only: see the \`links\` job in GitHub Actions. Informational, doesn't block a deploy |
 | 4. RSS 2.0 structure, GUIDs kept, \`/feed/\` redirects | ${mark(!r.failed.length)} ${r.passed}/${r.total}${base ? '' : ' (W3C validator runs only with --base)'} |
 | 5. Side-by-side screenshots of five posts | Not automated. Done by eye on the preview |
+| 6. Core Web Vitals HTML invariants (local \`<img>\` dimensions, \`fetchpriority\`, lazy post \`<iframe>\`s) | ${mark(!c.failed.length)} ${c.passed}/${c.total} across ${c.pages} pages |
 
 ${failedHard ? `**${failedHard} hard failure(s)**: details below.` : 'No hard failures.'}
 
-${[...u.failed, ...(uHttp?.failed ?? [])].length ? `### URL failures\n\n${[...u.failed, ...(uHttp?.failed ?? [])].map((f) => `- \`${f.path}\`: ${f.how}`).join('\n')}\n` : ''}${w.failed.length ? `### Word-count failures\n\n${w.failed.map((f) => `- [${f.title}](${f.path}): WordPress ${f.words}, built ${f.built ?? '—'} (${pct(f.delta)})`).join('\n')}\n` : ''}${r.failed.length ? `### RSS failures\n\n${r.failed.map((c) => `- ${c.name}: ${c.detail}`).join('\n')}\n` : ''}${l.broken.length ? `### Broken internal links\n\n${l.broken.map((b) => `- ${b.where} (${b.why})`).join('\n')}\n` : ''}
+${[...u.failed, ...(uHttp?.failed ?? [])].length ? `### URL failures\n\n${[...u.failed, ...(uHttp?.failed ?? [])].map((f) => `- \`${f.path}\`: ${f.how}`).join('\n')}\n` : ''}${w.failed.length ? `### Word-count failures\n\n${w.failed.map((f) => `- [${f.title}](${f.path}): WordPress ${f.words}, built ${f.built ?? '—'} (${pct(f.delta)})`).join('\n')}\n` : ''}${r.failed.length ? `### RSS failures\n\n${r.failed.map((c) => `- ${c.name}: ${c.detail}`).join('\n')}\n` : ''}${l.broken.length ? `### Broken internal links\n\n${l.broken.map((b) => `- ${b.where} (${b.why})`).join('\n')}\n` : ''}${c.failed.length ? `### CWV invariant failures\n\n${c.failed.map((f) => `- \`${f.page}\` [${f.rule}]: ${f.detail}`).join('\n')}\n` : ''}
 ## Didn't convert cleanly (needs a decision or a fix)
 
 ${warnings.length ? warnings.map(({ e, x }) => `- ${link(e)}: ${x}`).join('\n') : '- Nothing.'}
@@ -122,5 +125,5 @@ ${w.rows.map((x) => `| [${x.title.replace(/[[\]|]/g, '')}](${x.path}) | ${x.word
 `;
 
 fs.writeFileSync(path.join(ROOT, out), md);
-console.log(`${out}: urls ${u.passed}/${u.total}${uHttp ? `, http ${uHttp.passed}/${uHttp.total}` : ''}, words ${w.passed}/${w.total}, rss ${r.passed}/${r.total}, links ${l.checked - l.broken.length}/${l.checked}, ${warnings.length} import warnings`);
+console.log(`${out}: urls ${u.passed}/${u.total}${uHttp ? `, http ${uHttp.passed}/${uHttp.total}` : ''}, words ${w.passed}/${w.total}, rss ${r.passed}/${r.total}, links ${l.checked - l.broken.length}/${l.checked}, cwv ${c.passed}/${c.total}, ${warnings.length} import warnings`);
 process.exitCode = failedHard ? 1 : 0;

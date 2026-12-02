@@ -8,7 +8,7 @@ const { type, id, title = 'Spotify' } = Astro.props;
 const tall = ['playlist', 'album', 'show', 'artist'].includes(type);
 ---
 <figure class="embed">
-  <div class="embed-frame" data-wc-ignore>
+  <div class="embed-frame" data-wc-ignore style={`min-height:${tall ? 352 : 152}px`}>
     <iframe
       src={`https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`}
       title={`Spotify: ${title}`}

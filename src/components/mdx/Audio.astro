@@ -5,6 +5,6 @@ interface Props {
 const { src } = Astro.props;
 ---
 <figure class="embed">
-  <audio class="media" controls preload="none" src={src}></audio>
+  <audio class="media" controls preload="none" src={src} style="min-height:54px"></audio>
   {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
 </figure>
