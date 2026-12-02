@@ -2,12 +2,15 @@
 /**
  * Compact cyber-glass call-to-action bar placed below .post-foot (outside [data-post-body]).
  */
+import { buildShareLinks } from '../lib/seo';
+
 interface Props {
   title: string;
   url: string;
 }
 
 const { title, url } = Astro.props;
+const share = buildShareLinks(title, url);
 ---
 <aside class="post-cta clip" aria-label={`Share or subscribe after reading ${title}`}>
   <a class="btn clip" href="/subscribe/#email">subscribe via email →</a>
@@ -33,5 +36,42 @@ const { title, url } = Astro.props;
     </button>
     <span class="tip" role="status"></span>
   </span>
+  <div class="post-cta-shares" role="group" aria-label="Share this post">
+    <a
+      class="btn ghost clip post-cta-share"
+      href={share.threads}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Share on Threads (opens in a new tab): ${title}`}
+    >threads<span aria-hidden="true"> ↗</span></a>
+    <a
+      class="btn ghost clip post-cta-share"
+      href={share.reddit}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Share on Reddit (opens in a new tab): ${title}`}
+    >reddit<span aria-hidden="true"> ↗</span></a>
+    <a
+      class="btn ghost clip post-cta-share"
+      href={share.hn}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Share on HN (Hacker News, opens in a new tab): ${title}`}
+    >hn<span aria-hidden="true"> ↗</span></a>
+  </div>
   <a class="meta" href="#comments">jump to discussion ↓</a>
 </aside>
+
+<style>
+  .post-cta-shares {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .post-cta-share {
+    padding: 8px 12px;
+    font: 500 12.5px var(--mono);
+    justify-content: center;
+  }
+</style>
