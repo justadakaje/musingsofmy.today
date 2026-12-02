@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2026-12-01 11:43 UTC from commit `858a639` by `scripts/validate.mjs`.
+Generated 2026-12-02 05:20 UTC from commit `8f03e56` by `scripts/validate.mjs`.
 Baselines are what WordPress.com served on 2026-11-04 (frozen in `data/wpcom/`).
 
 ## Checks
@@ -9,7 +9,7 @@ Baselines are what WordPress.com served on 2026-11-04 (frozen in `data/wpcom/`).
 | --- | --- |
 | 1. Every URL in WordPress's `sitemap.xml` resolves on the build | ✅ 58/58 (dist/ (frozen sitemap)) |
 | 2. Word count per post within ±2% of WordPress | ✅ 57/57 |
-| 3. Internal links, images and #anchors resolve | ✅ 22849/22849 across 584 pages |
+| 3. Internal links, images and #anchors resolve | ✅ 22956/22956 across 586 pages |
 | 3b. External links (lychee) | CI only: see the `links` job in GitHub Actions. Informational, doesn't block a deploy |
 | 4. RSS 2.0 structure, GUIDs kept, `/feed/` redirects | ✅ 110/110 (W3C validator runs only with --base) |
 | 5. Side-by-side screenshots of five posts | Not automated. Done by eye on the preview |

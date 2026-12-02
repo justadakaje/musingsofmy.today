@@ -4,66 +4,100 @@ import Base from '../../layouts/Base.astro';
 import Giscus from '../../components/Giscus.astro';
 import PostCta from '../../components/PostCta.astro';
 import PostEnhancements from '../../components/PostEnhancements.astro';
+import RollupView from '../../components/RollupView.astro';
 import ShortLinkChip from '../../components/ShortLinkChip.astro';
 import { mdxComponents } from '../../components/mdx';
-import { fmtCompactTokens, fmtDuration, getLogs, logPath, SURFACE_META, totalTokens, type LogEntry } from '../../lib/logs';
+import {
+  fmtCompactTokens,
+  fmtDuration,
+  getLogs,
+  getRollups,
+  logPath,
+  rollupPath,
+  SURFACE_META,
+  totalTokens,
+  type LogEntry,
+  type RollupEntry,
+} from '../../lib/logs';
 import { fmtDate, readMinutes } from '../../lib/posts';
 import { getShortLinkForPath } from '../../lib/shortlinks';
 import { SITE } from '../../site';
 
 export async function getStaticPaths() {
-  const logs = await getLogs();
-  return logs.map((log, i) => {
-    logPath(log);
-    return {
-      params: { date: log.id },
-      props: { log, newer: logs[i - 1], older: logs[i + 1] },
-    };
-  });
+  const [logs, rollups] = await Promise.all([getLogs(), getRollups()]);
+  return [
+    ...logs.map((log, i) => {
+      logPath(log);
+      return {
+        params: { date: log.id },
+        props: { kind: 'day' as const, log, newer: logs[i - 1], older: logs[i + 1] },
+      };
+    }),
+    ...rollups.map((rollup, i) => {
+      rollupPath(rollup);
+      return {
+        params: { date: rollup.id },
+        props: { kind: 'rollup' as const, rollup, newer: rollups[i - 1], older: rollups[i + 1] },
+      };
+    }),
+  ];
 }
 
-interface Props {
-  log: LogEntry;
-  newer?: LogEntry;
-  older?: LogEntry;
-}
-const { log, newer, older } = Astro.props;
-const { Content, headings } = await render(log);
-const d = log.data;
-const m = d.metrics;
-const minutes = readMinutes(log.body);
+type Props =
+  | { kind: 'day'; log: LogEntry; newer?: LogEntry; older?: LogEntry }
+  | { kind: 'rollup'; rollup: RollupEntry; newer?: RollupEntry; older?: RollupEntry };
+
+const props = Astro.props;
+const isRollup = props.kind === 'rollup';
+const log = props.kind === 'day' ? props.log : undefined;
+const newer = props.kind === 'day' ? props.newer : undefined;
+const older = props.kind === 'day' ? props.older : undefined;
+const rendered = log ? await render(log) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? [];
+const d = log?.data;
+const m = d?.metrics;
+const minutes = log ? readMinutes(log.body) : 0;
 
 const top = Math.min(...headings.map((h) => h.depth).filter((x) => x >= 2), 6);
 const toc = headings.filter((h) => h.depth === top);
 const showToc = toc.length >= 2;
 
-const canonicalPath = logPath(log);
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? SITE.url).toString();
-const shortLink = getShortLinkForPath(canonicalPath)!;
-const ogPath = `/og/log-${log.id}.png`;
-const ogAbsolute = new URL(ogPath, Astro.site ?? SITE.url).toString();
+const canonicalPath = log ? logPath(log) : '';
+const canonicalUrl = log ? new URL(canonicalPath, Astro.site ?? SITE.url).toString() : '';
+const shortLink = log ? getShortLinkForPath(canonicalPath)! : null;
+const ogPath = log ? `/og/log-${log.id}.png` : '';
+const ogAbsolute = log ? new URL(ogPath, Astro.site ?? SITE.url).toString() : '';
 
-const learnsCount = Math.max(m.orchestration.learns, d.learnings.length);
-const agyTot = m.tokens.agy_input + m.tokens.agy_cached + m.tokens.agy_output;
-const claudeTot = m.tokens.claude_input + m.tokens.claude_cached + m.tokens.claude_output;
-const allTokens = totalTokens(m.tokens);
+const learnsCount = d && m ? Math.max(m.orchestration.learns, d.learnings.length) : 0;
+const agyTot = m ? m.tokens.agy_input + m.tokens.agy_cached + m.tokens.agy_output : 0;
+const claudeTot = m ? m.tokens.claude_input + m.tokens.claude_cached + m.tokens.claude_output : 0;
+const allTokens = m ? totalTokens(m.tokens) : 0;
 
-const logLd: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: d.title,
-  description: d.summary,
-  datePublished: d.date.toISOString(),
-  ...(d.updated ? { dateModified: d.updated.toISOString() } : {}),
-  url: canonicalUrl,
-  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-  image: ogAbsolute,
-  author: { '@type': 'Person', name: SITE.author, url: SITE.url },
-  publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
-  articleSection: 'work.log',
-  ...(d.tags.length > 0 ? { keywords: d.tags.join(', ') } : {}),
-};
+const logLd: Record<string, unknown> =
+  log && d
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: d.title,
+        description: d.summary,
+        datePublished: d.date.toISOString(),
+        ...(d.updated ? { dateModified: d.updated.toISOString() } : {}),
+        url: canonicalUrl,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+        image: ogAbsolute,
+        author: { '@type': 'Person', name: SITE.author, url: SITE.url },
+        publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
+        articleSection: 'work.log',
+        ...(d.tags.length > 0 ? { keywords: d.tags.join(', ') } : {}),
+      }
+    : {};
 ---
+{isRollup && props.kind === 'rollup' ? (
+  <RollupView rollup={props.rollup} newer={props.newer} older={props.older} />
+) : (
+  log && d && m && Content && shortLink && (
+<>
 <Base
   title={`${log.id} · ${d.title}`}
   description={d.summary}
@@ -264,5 +298,8 @@ const logLd: Record<string, unknown> = {
       </nav>
     </article>
   </main>
-  <PostEnhancements />
 </Base>
+  <PostEnhancements />
+</>
+  )
+)}

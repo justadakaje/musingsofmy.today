@@ -23,6 +23,7 @@ const metricLabel = metricParts.join(' · ') || `${m.sessions.total} sess`;
   href={logPath(log)}
   data-surfaces={d.surfaces.join(' ')}
   data-has-learn={learns > 0 ? 'true' : 'false'}
+  data-has-watcher={d.surfaces.includes('grok-bot') || d.watchers.length > 0 ? 'true' : 'false'}
   data-tags={d.tags.map((t) => t.toLowerCase()).join(' ')}
 >
   <span class="d">{log.id}</span>

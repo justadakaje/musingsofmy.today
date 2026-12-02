@@ -4,7 +4,7 @@
  */
 import type { APIContext } from 'astro';
 import { PROJECTS } from '../data/home';
-import { getLogs, logPath } from '../lib/logs';
+import { getLogs, getRollups, logPath, rollupPath } from '../lib/logs';
 import { fmtDate, getPosts, postPath } from '../lib/posts';
 import { SECTIONS, SHOWS, SHOW_IDS, SITE, sectionById } from '../site';
 
@@ -13,7 +13,7 @@ const LATEST_LIMIT = 15;
 export async function GET(context: APIContext) {
   const site = context.site ?? new URL(SITE.url);
   const abs = (p: string) => new URL(p, site).toString();
-  const [allPosts, allLogs] = await Promise.all([getPosts(), getLogs()]);
+  const [allPosts, allLogs, rollups] = await Promise.all([getPosts(), getLogs(), getRollups()]);
   const posts = allPosts.slice(0, LATEST_LIMIT);
   const logs = allLogs.slice(0, 7);
 
@@ -57,6 +57,14 @@ export async function GET(context: APIContext) {
       const desc = p.data.description ? ` — ${p.data.description}` : '';
       return `- [${p.data.title}](${abs(postPath(p))}) (${fmtDate(p.data.date)}, ${sec})${desc}`;
     }),
+    ...(rollups.length > 0
+      ? [
+          '',
+          '## Monthly Work Log Syntheses',
+          '',
+          ...rollups.map((r) => `- [${r.id} · ${r.data.title}](${abs(rollupPath(r))}) — ${r.data.summary}`),
+        ]
+      : []),
     ...(logs.length > 0
       ? [
           '',
