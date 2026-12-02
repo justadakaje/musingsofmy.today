@@ -11,6 +11,7 @@ import Audio from './Audio.astro';
 import Buttons from './Buttons.astro';
 import LinkCard from './LinkCard.astro';
 import Verse from './Verse.astro';
+import ArchifyEmbed from './ArchifyEmbed.astro';
 
 export const mdxComponents = {
   Figure,
@@ -24,4 +25,5 @@ export const mdxComponents = {
   Buttons,
   LinkCard,
   Verse,
+  ArchifyEmbed,
 };

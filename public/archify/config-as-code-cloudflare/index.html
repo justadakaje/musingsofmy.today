@@ -6,6 +6,8 @@
   <meta name="generator" content="archify 3.0.1">
   <meta name="archify-reader-contract" content="declared-wide-v1">
   <title>Config-as-Code GitOps &amp; Cloudflare Workers Deployment Diagram</title>
+  <meta name="description" content="Interactive Archify architecture diagram of musingsofmy.today's Config-as-Code GitOps pipeline: Astro 7 static build, CI parity validation gates, Cloudflare Workers Static Assets, and zero-dependency edge APIs.">
+  <link rel="canonical" href="https://musingsofmy.today/archify/config-as-code-cloudflare/">
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -22,6 +24,13 @@
             document.documentElement.setAttribute('data-present', 'true');
           }
         } catch (_) {}
+        try {
+          if (window.self !== window.top) {
+            document.documentElement.setAttribute('data-in-iframe', 'true');
+          }
+        } catch (_) {
+          document.documentElement.setAttribute('data-in-iframe', 'true');
+        }
         if (!theme) {
           try { theme = localStorage.getItem('archify-theme'); } catch (_) {}
         }
@@ -4867,6 +4876,82 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .source-evidence-beacon,
       svg [data-node-id], svg [data-edge-from], svg [data-detail], svg [data-detail-anchor], svg [data-legend-hit], svg { transition: none !important; }
     }
+
+    /* Standalone blog return-navigation bar (hidden inside iframes / embed / present / print) */
+    .blog-return-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin: 0 0 0.9rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid color-mix(in srgb, var(--frontend-stroke) 32%, var(--toolbar-border));
+      border-radius: 0.625rem;
+      background: color-mix(in srgb, var(--panel) 84%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px -10px rgba(0, 0, 0, 0.45);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      max-width: 100%;
+    }
+    .blog-return-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 24px;
+      color: var(--frontend-stroke);
+      text-decoration: none;
+      font-weight: 500;
+      max-width: 100%;
+    }
+    .blog-return-nav a:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .blog-return-nav a:focus-visible {
+      outline: 2px solid var(--frontend-stroke);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .blog-return-link { min-width: 0; flex: 1 1 20rem; }
+    .blog-return-arrow { flex: none; }
+    .blog-return-text { min-width: 0; overflow-wrap: break-word; }
+    .blog-return-link strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .blog-return-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.6rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .blog-return-meta a {
+      color: var(--text-muted);
+    }
+    .blog-return-meta a:hover {
+      color: var(--frontend-stroke);
+    }
+    @media (pointer: coarse) {
+      .blog-return-nav a {
+        min-height: 44px;
+      }
+    }
+    html[data-embed] .blog-return-nav,
+    html[data-in-iframe] .blog-return-nav,
+    html[data-present="true"] .blog-return-nav,
+    .blog-return-nav[hidden] {
+      display: none !important;
+    }
+    @media print {
+      .blog-return-nav { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -4973,6 +5058,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="container">
     <!-- Header -->
     <div class="header">
+      <nav class="blog-return-nav no-print" id="blog-return-nav" aria-label="Article navigation">
+        <a class="blog-return-link" href="/2026/11/26/config-as-code-cloudflare-workers-migration/">
+          <span class="blog-return-arrow" aria-hidden="true">&#8592;</span>
+          <span class="blog-return-text">Back to article: <strong>Config-as-Code at the Edge: Rebuilding musingsofmy.today on Astro, Cloudflare Workers, and Hardened Email Auth</strong></span>
+        </a>
+        <span class="blog-return-meta">
+          <a href="/">musingsofmy.today</a>
+          <span aria-hidden="true">/</span>
+          <a href="/section/engineering/">// engineering</a>
+        </span>
+      </nav>
+      <script>
+        (function () {
+          var nav = document.getElementById('blog-return-nav');
+          if (!nav) return;
+          var inFrame = false;
+          try { inFrame = window.self !== window.top; } catch (_) { inFrame = true; }
+          if (document.documentElement.hasAttribute('data-embed') || inFrame) {
+            nav.setAttribute('hidden', '');
+          }
+        })();
+      </script>
       <div class="header-row"
            data-preset-badge-signal-flow="SIGNAL FLOW"
            data-preset-badge-blueprint="BLUEPRINT / REV 01"

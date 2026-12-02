@@ -7,7 +7,7 @@ const { path } = Astro.props;
 const episode = path.includes('?i=');
 ---
 <figure class="embed">
-  <div class="embed-frame" data-wc-ignore>
+  <div class="embed-frame" data-wc-ignore style={`min-height:${episode ? 175 : 450}px`}>
     <iframe
       src={`https://embed.podcasts.apple.com${path}`}
       title="Apple Podcasts player"

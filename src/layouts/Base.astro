@@ -10,10 +10,12 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
+import '../styles/mobile-cwv.css';
 import { getImage } from 'astro:assets';
 import avatar from '../assets/avatar.png';
 import CommandPalette from '../components/CommandPalette.astro';
 import LivePulse from '../components/LivePulse.astro';
+import { enrichJsonLd } from '../lib/seo';
 import { getShortLinkForPath } from '../lib/shortlinks';
 import { SITE, SOCIAL, SUPPORT } from '../site';
 
@@ -45,7 +47,12 @@ const defaultLd: Record<string, unknown>[] = [
     sameAs: SOCIAL.map((s) => s.href),
   },
 ];
-const ld = jsonLd ?? defaultLd;
+const ld = enrichJsonLd(jsonLd ?? defaultLd, {
+  pathname: Astro.url.pathname,
+  title,
+  siteUrl: SITE.url,
+  noindex,
+});
 const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.description}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const shortLink = noindex ? null : getShortLinkForPath(Astro.url.pathname);
@@ -71,7 +78,16 @@ const links = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDesc} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+          <link rel="canonical" href={canonical} />
+        </>
+      )
+    }
     {shortLink && <link rel="shortlink" href={shortLink.shortUrl} />}
     <link rel="icon" type="image/png" sizes="32x32" href={icon32.src} />
     <link rel="apple-touch-icon" href={icon180.src} />
@@ -84,7 +100,11 @@ const links = [
     <meta property="og:description" content={metaDesc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title ?? SITE.title} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? SITE.title} />
+    <meta name="twitter:description" content={metaDesc} />
+    <meta name="twitter:image" content={ogImage} />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="author" content={SITE.author} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />

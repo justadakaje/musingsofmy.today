@@ -1,12 +1,54 @@
 ---
 /**
  * Article reading QoL enhancements:
+ * - Wraps .prose table elements in .table-wrapper with keyboard scroll & accessible region labels
  * - Wraps .prose pre blocks in .copyable with Invoker Commands copy buttons (`--copy` handled in Base.astro)
  * - Adds subtle anchor links to .prose h2[id], h3[id] headings
  */
 ---
 <script>
+  function getCleanHeadingText(heading: Element): string {
+    const clone = heading.cloneNode(true) as Element;
+    clone.querySelectorAll('.heading-anchor').forEach((el) => el.remove());
+    return clone.textContent?.trim() ?? '';
+  }
+
+  function findTableRegionLabel(table: Element): string {
+    const captionText = table.querySelector('caption')?.textContent?.trim();
+    if (captionText) return captionText;
+
+    const proseRoot = table.closest('.prose');
+    if (proseRoot) {
+      let currentHeading = '';
+      for (const el of proseRoot.querySelectorAll('h2, h3, table')) {
+        if (el === table) {
+          if (currentHeading) return `${currentHeading} table`;
+          break;
+        }
+        if (el.matches('h2, h3')) {
+          const text = getCleanHeadingText(el);
+          if (text) currentHeading = text;
+        }
+      }
+    }
+
+    return 'Data table';
+  }
+
   function enhanceArticle() {
+    const proseTables = document.querySelectorAll('.prose table');
+    proseTables.forEach((table) => {
+      if (table.closest('.table-wrapper')) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-wrapper';
+      wrapper.setAttribute('tabindex', '0');
+      wrapper.setAttribute('role', 'region');
+      wrapper.setAttribute('aria-label', findTableRegionLabel(table));
+      table.parentNode?.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+
     const proseBlocks = document.querySelectorAll('.prose pre');
     proseBlocks.forEach((pre, i) => {
       if (pre.closest('.copyable')) return;

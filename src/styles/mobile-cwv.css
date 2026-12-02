@@ -1,0 +1,81 @@
+/* Wave 7 mobile & CWV enhancements */
+
+/* Sticky .nav clearance for anchor jumps and focused elements (WCAG 2.4.11) */
+html {
+  scroll-padding-top: 76px;
+}
+
+/* Typographic wrapping & safe word-break behavior on narrow viewports */
+.art-head h1,
+.page-head h1,
+.prose h2,
+.prose h3 {
+  text-wrap: balance;
+}
+
+.art-head h1 {
+  overflow-wrap: break-word;
+}
+
+.prose p,
+.prose li {
+  text-wrap: pretty;
+}
+
+/* Keyboard-scrollable table container with identical outer margin (zero CLS) & sticky header */
+.prose .table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  margin: 0 0 26px;
+  border: 1px solid var(--line-quiet);
+  background: rgba(10, 18, 24, 0.55);
+}
+
+.prose .table-wrapper:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.prose .table-wrapper table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.prose .table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.prose .table-wrapper thead th {
+  background: var(--surface);
+}
+
+.prose .table-wrapper tbody tr:last-child td,
+.prose .table-wrapper tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+/* 44px minimum touch targets on coarse pointers without altering inline prose links */
+@media (pointer: coarse) {
+  .copy-button,
+  .shortlink-chip,
+  .post-cta .btn,
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Defer off-screen comments rendering while preserving estimated height */
+.comments-zone {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 320px;
+}

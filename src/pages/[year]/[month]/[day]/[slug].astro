@@ -11,12 +11,14 @@ import ArchivedComments from '../../../../components/ArchivedComments.astro';
 import DiscordThread from '../../../../components/DiscordThread.astro';
 import Giscus from '../../../../components/Giscus.astro';
 import SeriesNav from '../../../../components/SeriesNav.astro';
+import EvergreenBridge from '../../../../components/EvergreenBridge.astro';
 import RelatedPosts from '../../../../components/RelatedPosts.astro';
 import TranscriptViewer from '../../../../components/TranscriptViewer.astro';
 import PostCta from '../../../../components/PostCta.astro';
 import PostEnhancements from '../../../../components/PostEnhancements.astro';
 import ShortLinkChip from '../../../../components/ShortLinkChip.astro';
 import { mdxComponents } from '../../../../components/mdx';
+import { resolveEvergreenBridge, type ResolvedEvergreenBridge } from '../../../../data/evergreen-routing';
 import { getPosts, postParams, postPath, fmtDate, readMinutes, tagSlug, type Post } from '../../../../lib/posts';
 import { getRelatedPosts } from '../../../../lib/related';
 import { getShortLinkForPath } from '../../../../lib/shortlinks';
@@ -33,7 +35,14 @@ export async function getStaticPaths() {
       : [];
     return {
       params: postParams(post),
-      props: { post, newer: posts[i - 1], older: posts[i + 1], seriesParts, relatedPosts: getRelatedPosts(post, posts, 3) },
+      props: {
+        post,
+        newer: posts[i - 1],
+        older: posts[i + 1],
+        seriesParts,
+        relatedPosts: getRelatedPosts(post, posts, 3),
+        evergreenBridge: resolveEvergreenBridge(post.id, posts),
+      },
     };
   });
 }
@@ -44,8 +53,9 @@ interface Props {
   older?: Post;
   seriesParts: Post[];
   relatedPosts: Post[];
+  evergreenBridge?: ResolvedEvergreenBridge;
 }
-const { post, newer, older, seriesParts, relatedPosts } = Astro.props;
+const { post, newer, older, seriesParts, relatedPosts, evergreenBridge } = Astro.props;
 const { Content, headings } = await render(post);
 const d = post.data;
 const section = sectionById(d.section);
@@ -121,12 +131,13 @@ const blogPostingLd: Record<string, unknown> = {
       {d.podcast && <EpisodeCard podcast={d.podcast} fallbackTitle={d.title} hasInlineTranscript={Boolean(d.podcast.transcript)} />}
       {d.cover && !d.cover.inline && (
         <figure class="cover">
-          <Image src={d.cover.src} alt={d.cover.alt} widths={[720, 1080, 1440]} sizes="(max-width: 760px) 100vw, 720px" loading="eager" />
+          <Image src={d.cover.src} alt={d.cover.alt} widths={[720, 1080, 1440]} sizes="(max-width: 760px) 100vw, 720px" loading="eager" fetchpriority="high" />
         </figure>
       )}
       {inSeries && d.series && (
         <SeriesNav seriesTitle={d.series.title} parts={seriesParts} currentId={post.id} />
       )}
+      <EvergreenBridge bridge={evergreenBridge} />
       <div class="prose" data-post-body data-pagefind-body>
         <Content components={mdxComponents} />
       </div>
