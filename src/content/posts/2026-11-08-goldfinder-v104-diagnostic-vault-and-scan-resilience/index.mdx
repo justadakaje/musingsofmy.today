@@ -25,7 +25,7 @@ Here is the deep technical log of what broke, why it broke, and how we solved it
 ---
 
 <div style="margin: 2rem 0;">
-  <img src={coverImg.src} alt="GoldFinder v1.0.4 live auction house telemetry" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+  <img src={coverImg.src} alt="GoldFinder v1.0.4 live auction house telemetry" width={coverImg.width} height={coverImg.height} loading="lazy" decoding="async" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
   <p style="font-size: 0.85rem; opacity: 0.7; text-align: center; margin-top: 0.5rem;">
     <em>Figure 1: GoldFinder v1.0.4 live on WoW: Forever (CAMWOWUS1Realm3PvE). The footer telemetry now dynamically reports both total cumulative lifetime scans and the rolling retained buffer (102 scans, 100 retained), backed by full scan engine diagnostics.</em>
   </p>
@@ -53,7 +53,7 @@ While testing the new **Smart Buy Parity Advisor** on the Auction House Sell tab
 Neither card was draggable, meaning the user was forced to close the top card to see what was underneath. Furthermore, Unicode indicator emojis (`💡`, `⚠️`, `✓`) rendered as unprintable rectangular glyph boxes (`[]`) in WoW's native game fonts.
 
 <div style="margin: 1.5rem 0;">
-  <img src={parityCollisionImg.src} alt="Smart Buy Parity Advisor colliding with Sell Price Helper" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 650px; width: 100%;" />
+  <img src={parityCollisionImg.src} alt="Smart Buy Parity Advisor colliding with Sell Price Helper" width={parityCollisionImg.width} height={parityCollisionImg.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 650px; width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 2: The dual-card collision. Dropping Linen Cloth into the Sell slot fired browse update events that woke BuyHelper on top of SellHelper, with broken font glyph boxes to the left of the parity alert.</em>
   </p>
@@ -156,7 +156,7 @@ Community bug reports for World of Warcraft addons are notoriously painful: *"It
 To solve this permanently, we built **Pillar 1: The In-Game Diagnostic Vault**.
 
 <div style="margin: 1.5rem 0;">
-  <img src={infoDiagnosticsImg.src} alt="GoldFinder Info & Diagnostics Dashboard" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 650px; width: 100%;" />
+  <img src={infoDiagnosticsImg.src} alt="GoldFinder Info & Diagnostics Dashboard" width={infoDiagnosticsImg.width} height={infoDiagnosticsImg.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 650px; width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 3: The new Info & Diagnostics screen featuring live system telemetry, database health, scan activity summaries, and a one-click [ Copy Diagnostic Report ] action.</em>
   </p>
@@ -240,7 +240,7 @@ Once deployed, the live tooltip immediately advanced to `102 scans (100 retained
 ## 6. UI Refinements & Future Roadmap
 
 <div style="margin: 1.5rem 0;">
-  <img src={profileOverflowImg.src} alt="Character-specific settings label overflow" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 600px; width: 100%;" />
+  <img src={profileOverflowImg.src} alt="Character-specific settings label overflow" width={profileOverflowImg.width} height={profileOverflowImg.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 600px; width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 4: The profile bar layout bug. Anchoring to the right margin caused the label to spill 150px into mid-air outside the frame border.</em>
   </p>
@@ -251,7 +251,7 @@ Once deployed, the live tooltip immediately advanced to `102 scans (100 retained
 - **Hybrid Settings Architecture (Issue #58):** We logged Issue #58 to embed native lightweight controls directly inside Blizzard's `Game Options > AddOns > GoldFinder` tab, eliminating the redirect popout for basic threshold toggles.
 
 <div style="margin: 1.5rem 0;">
-  <img src={gameOptionsImg.src} alt="Blizzard Game Options AddOns tab for GoldFinder" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 600px; width: 100%;" />
+  <img src={gameOptionsImg.src} alt="Blizzard Game Options AddOns tab for GoldFinder" width={gameOptionsImg.width} height={gameOptionsImg.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 600px; width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 5: The current Game Options > AddOns tab redirecting to the options window—slated for full native embedded settings in Issue #58.</em>
   </p>
