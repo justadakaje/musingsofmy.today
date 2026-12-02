@@ -46,6 +46,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds, validates, then deploys `mai
 - 2026-11-30: Dedicated `// work.log` (`src/content/logs/YYYY-MM-DD.mdx` -> `/log/`, `/log/YYYY-MM-DD/`, `/log/rss.xml`, `kenhen.win/s/log`) tracking Agy sessions, `/learn` codifications, Claude Code, Git/GitHub, and repo watchers; local harvesting script lives outside this public repo in `~/.gemini/config/skills/daily-work-log/`.
 - 2026-12-02: Monthly `// work.log` pattern syntheses (`src/content/rollups/YYYY-MM.mdx` -> `/log/YYYY-MM/`, `/og/log-YYYY-MM.png`, `kenhen.win/s/log-YYYY-MM`, `/log/rss.xml`) with structured `experiments[]` grading ledger.
 - 2026-12-05: Automated daily `// work.log` publishing via isolated `work-log-publisher` worktree, full validation gate, and PR squash-merge; retired Grok Bot (`Zeph`) brief polling.
+- 2026-12-20: Wave 7 analytics & momentum (`BLOG-26`–`BLOG-30`, PR #19): curated evergreen next-read bridges outside `[data-post-body]` (`data-wc-ignore`) + priority pins in `src/lib/related.ts` + tag discovery footers; `<ArchifyEmbed>` lazy `?embed=1` component + auto-hiding standalone return nav; `BreadcrumbList`/enriched `BlogPosting` JSON-LD + zero-JS `PostCta` share links; accessible `.prose .table-wrapper` regions + `44px` coarse-pointer targets (`src/styles/mobile-cwv.css`); intrinsic embed/media sizing + `scripts/check-cwv.mjs` (`validate:cwv`, Check #6 in `validate.mjs`).
 
 ### In flight (as of 2026-11-28)
 
