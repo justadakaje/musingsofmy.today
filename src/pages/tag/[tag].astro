@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import PostRow from '../../components/PostRow.astro';
 import { getPosts, tagSlug, type Post } from '../../lib/posts';
+import { sectionById, type SectionId } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -23,10 +24,98 @@ interface Props {
   posts: Post[];
 }
 const { name, posts } = Astro.props;
+
+const sectionCounts = new Map<SectionId, number>();
+for (const p of posts) {
+  sectionCounts.set(p.data.section, (sectionCounts.get(p.data.section) ?? 0) + 1);
+}
+let dominantSectionId: SectionId = posts[0]?.data.section ?? 'engineering';
+let dominantCount = -1;
+for (const [secId, count] of sectionCounts) {
+  if (count > dominantCount) {
+    dominantSectionId = secId;
+    dominantCount = count;
+  }
+}
+const dominantSection = sectionById(dominantSectionId);
 ---
 <Base title={`Tagged “${name}”`} description={`Posts tagged ${name} on Musings of My Today.`} nav="writing">
   <PageHead eyebrow="// tag" title={name} lede={`${posts.length} post${posts.length === 1 ? '' : 's'}.`} />
   <main class="wrap">
     <div class="log" style="margin-top:40px">{posts.map((p) => <PostRow post={p} />)}</div>
+    <aside class="tag-discovery clip" aria-label={`Continue exploring beyond ${name}`}>
+      <div class="tag-discovery-copy">
+        <span class="tag-discovery-kicker">// continue exploring</span>
+        <p>
+          Most dispatches tagged “{name}” live in <strong>{dominantSection.label}</strong>.
+          Browse the section hub, tune into both podcasts, or subscribe for new releases.
+        </p>
+      </div>
+      <div class="tag-discovery-actions">
+        <a class="btn clip" href={`/section/${dominantSection.id}/`}>
+          {dominantSection.label} hub →
+        </a>
+        <a class="btn ghost clip" href="/podcasts/">podcasts</a>
+        <a class="btn ghost clip" href="/subscribe/">subscribe</a>
+      </div>
+    </aside>
   </main>
 </Base>
+
+<style>
+  .tag-discovery {
+    margin-top: 40px;
+    padding: 20px 24px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(135deg, rgba(17, 29, 38, 0.9), rgba(10, 18, 24, 0.88));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+
+  .tag-discovery-copy {
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+
+  .tag-discovery-kicker {
+    display: block;
+    font: 500 12px var(--mono);
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .tag-discovery-copy p {
+    margin: 6px 0 0;
+    font: 400 15px/1.55 var(--body);
+    color: var(--muted);
+    overflow-wrap: break-word;
+  }
+
+  .tag-discovery-copy strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tag-discovery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    align-items: center;
+  }
+
+  @media (pointer: coarse) {
+    .tag-discovery-actions .btn {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .tag-discovery {
+      padding: 16px;
+    }
+  }
+</style>
