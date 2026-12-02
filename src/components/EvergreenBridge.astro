@@ -1,0 +1,198 @@
+---
+/**
+ * Curated cyber-glass discovery bridge rendered above the article body
+ * on evergreen search-entry posts (strictly outside [data-post-body]).
+ */
+import type { ResolvedEvergreenBridge } from '../data/evergreen-routing';
+import { fmtDate, postPath, readMinutes } from '../lib/posts';
+import { sectionById } from '../site';
+
+interface Props {
+  bridge?: ResolvedEvergreenBridge;
+}
+
+const { bridge } = Astro.props;
+---
+{bridge && (
+  <aside
+    class="evergreen-bridge clip"
+    data-wc-ignore
+    aria-labelledby="evergreen-bridge-heading"
+  >
+    <div class="bridge-head">
+      <div class="bridge-intro">
+        <span id="evergreen-bridge-heading" class="bridge-kicker">{bridge.route.kicker}</span>
+        <p class="bridge-summary">{bridge.route.summary}</p>
+      </div>
+      <a class="bridge-hub btn ghost clip" href={bridge.route.hub.href}>
+        {bridge.route.hub.label}
+      </a>
+    </div>
+    <ul class="bridge-list">
+      {bridge.posts.map((target) => {
+        const sec = sectionById(target.data.section);
+        const toneClass = sec.tone ? ` ${sec.tone}` : '';
+        return (
+          <li class="bridge-item">
+            <a class="bridge-link" href={postPath(target)}>
+              <span class={`bridge-badge${toneClass}`}>
+                {target.data.podcast?.episode ? `${sec.label} · ${target.data.podcast.episode}` : sec.label}
+              </span>
+              <span class="bridge-title">{target.data.title}</span>
+              <span class="bridge-meta">
+                <time datetime={target.data.date.toISOString()}>{fmtDate(target.data.date)}</time>
+                <span>{readMinutes(target.body)} min read</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .evergreen-bridge {
+    margin: 0 0 30px;
+    padding: 18px 22px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(135deg, rgba(17, 29, 38, 0.9), rgba(10, 18, 24, 0.88));
+  }
+
+  .bridge-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 14px;
+  }
+
+  .bridge-intro {
+    min-width: 0;
+    flex: 1 1 280px;
+  }
+
+  .bridge-kicker {
+    display: block;
+    font: 500 12px var(--mono);
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .bridge-summary {
+    margin: 6px 0 0;
+    font: 400 14.5px/1.5 var(--body);
+    color: var(--muted);
+    overflow-wrap: break-word;
+  }
+
+  .bridge-hub {
+    flex: none;
+    align-self: flex-start;
+  }
+
+  .bridge-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bridge-item {
+    min-width: 0;
+    display: flex;
+  }
+
+  .bridge-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: rgba(5, 7, 10, 0.55);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--khc-duration-fast) var(--khc-easing-standard),
+      background var(--khc-duration-fast) var(--khc-easing-standard);
+  }
+
+  .bridge-link:hover {
+    border-color: var(--line-strong);
+    background: rgba(17, 29, 38, 0.92);
+  }
+
+  .bridge-badge {
+    align-self: flex-start;
+    font: 500 11px var(--mono);
+    letter-spacing: 0.03em;
+    color: var(--cyan);
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    background: rgba(5, 7, 10, 0.65);
+  }
+
+  .bridge-badge.h {
+    color: #c4b5fd;
+    border-color: rgba(196, 181, 253, 0.35);
+  }
+
+  .bridge-badge.s {
+    color: var(--success);
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  .bridge-badge.m {
+    color: #f0abfc;
+    border-color: rgba(240, 171, 252, 0.35);
+  }
+
+  .bridge-badge.f {
+    color: var(--gold);
+    border-color: rgba(224, 169, 59, 0.4);
+  }
+
+  .bridge-title {
+    font: 700 14.5px/1.35 var(--display);
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .bridge-link:hover .bridge-title {
+    color: var(--cyan-bright);
+  }
+
+  .bridge-meta {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font: 400 11.5px var(--mono);
+    color: var(--subtle);
+  }
+
+  @media (pointer: coarse) {
+    .bridge-hub {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+    }
+
+    .bridge-link {
+      min-block-size: 44px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .evergreen-bridge {
+      padding: 16px;
+    }
+
+    .bridge-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
