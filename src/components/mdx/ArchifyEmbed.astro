@@ -1,0 +1,108 @@
+---
+/**
+ * Responsive interactive Archify diagram embed with cyber-glass framing and
+ * standalone full-canvas link. Loads the diagram with `?embed=1` so Archify
+ * renders only the interactive canvas without duplicate chrome.
+ */
+interface Props {
+  slug: string;
+  title: string;
+  tip?: string;
+  height?: number;
+}
+
+const { slug, title, tip, height } = Astro.props;
+const embedSrc = `/archify/${slug}/?embed=1`;
+const standaloneHref = `/archify/${slug}/`;
+const customHeight = height
+  ? `clamp(${Math.min(360, height)}px, 70svh, ${height}px)`
+  : undefined;
+---
+<figure class="embed archify-embed" data-wc-ignore>
+  <div class="archify-frame">
+    <iframe
+      src={embedSrc}
+      title={title}
+      loading="lazy"
+      style={customHeight ? `--archify-embed-height: ${customHeight}` : undefined}
+    ></iframe>
+  </div>
+  <figcaption class="archify-caption">
+    {tip && <span class="archify-tip">{tip}</span>}
+    <a
+      class="archify-open"
+      href={standaloneHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open full interactive diagram ↗ (${title})`}
+    >Open full interactive diagram ↗</a>
+  </figcaption>
+</figure>
+
+<style>
+  .archify-embed {
+    margin: 1.5rem 0 2rem;
+  }
+
+  .archify-frame {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--khc-radius-md);
+    background: #0c0f17;
+    box-shadow: var(--khc-shadow-lg), 0 0 24px rgba(34, 211, 238, 0.08);
+    overflow: hidden;
+  }
+
+  .archify-frame iframe {
+    display: block;
+    width: 100%;
+    height: var(--archify-embed-height, clamp(420px, 70svh, 680px));
+    border: 0;
+    background: #0c0f17;
+  }
+
+  .archify-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--khc-radius-sm);
+    background: rgba(10, 18, 24, 0.72);
+    font: 400 13px/1.55 var(--mono);
+    color: var(--muted);
+  }
+
+  .archify-tip {
+    flex: 1 1 240px;
+    min-inline-size: 0;
+    font-style: italic;
+    color: var(--subtle);
+  }
+
+  .archify-caption .archify-open {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+    margin-left: auto;
+    font: 600 12.5px/1.4 var(--mono);
+    color: var(--cyan-bright);
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+
+  .archify-caption .archify-open:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (pointer: coarse) {
+    .archify-caption .archify-open {
+      min-block-size: 44px;
+      padding-inline: 6px;
+    }
+  }
+</style>
