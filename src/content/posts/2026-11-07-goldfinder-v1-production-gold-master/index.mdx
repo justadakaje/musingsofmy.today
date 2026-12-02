@@ -28,7 +28,7 @@ Here is the complete technical breakdown of how we hardened GoldFinder into a go
 ---
 
 <div style="margin: 2rem 0;">
-  <img src={coverImg.src} alt="GoldFinder v1.0.0 Auction House Tab and Goblin Ledger" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+  <img src={coverImg.src} alt="GoldFinder v1.0.0 Auction House Tab and Goblin Ledger" width={coverImg.width} height={coverImg.height} loading="lazy" decoding="async" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
   <p style="font-size: 0.85rem; opacity: 0.7; text-align: center; margin-top: 0.5rem;">
     <em>Figure 1: GoldFinder v1.0.0 live in World of Warcraft: Forever. The primary Deal Hunter tab docked seamlessly inside the native Auction House alongside the newly unlocked Goblin P&L Ledger tracking real-time flip margins and net revenue.</em>
   </p>
@@ -85,7 +85,7 @@ Reaching production gold master required diagnosing and fixing real runtime edge
 ```
 
 <div style="margin: 1.5rem 0;">
-  <img src={buggrabberImg.src} alt="BugGrabber ADDON_ACTION_FORBIDDEN error dialog" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 600px; width: 100%;" />
+  <img src={buggrabberImg.src} alt="BugGrabber ADDON_ACTION_FORBIDDEN error dialog" width={buggrabberImg.width} height={buggrabberImg.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 600px; width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 2: The Blizzard execution sandbox blocking protected clipboard access from insecure addon code.</em>
   </p>
@@ -136,7 +136,7 @@ Here, `Chomp` (the message throttling library used in AdventurerPlates) register
 **The Symptom:** Players reported that upon `/reload` or character switching, configuration settings in the GoldFinder Options panel visibly reverted to default states. Furthermore, players wanted bank alts and auction mules to have different spend caps and notification settings than their leveling mains.
 
 <div style="margin: 1.5rem 0;">
-  <img src={profilePersistenceImg.src} alt="Character-Specific Settings toggle in GoldFinder Options" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 500px; width: 100%;" />
+  <img src={profilePersistenceImg.src} alt="Character-Specific Settings toggle in GoldFinder Options" width={profilePersistenceImg.width} height={profilePersistenceImg.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); max-width: 500px; width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 3: Character-Specific Settings toggle modelled directly after WoW's native HUD Edit Mode architecture.</em>
   </p>
@@ -167,7 +167,7 @@ We added a top profile management bar to the Options window featuring:
 4. An explicit `RefreshControls()` lifecycle hook on window display so sliders and checkboxes always reflect active memory.
 
 <div style="margin: 1.5rem 0;">
-  <img src={optionsSlidersImg.src} alt="GoldFinder Options sliders with extended range" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+  <img src={optionsSlidersImg.src} alt="GoldFinder Options sliders with extended range" width={optionsSlidersImg.width} height={optionsSlidersImg.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 4: GoldFinder Options with extended progression bounds (Spend Cap down to 1g, Profit Floor down to 0g) and Dedicated Chat Tab routing.</em>
   </p>
@@ -183,7 +183,7 @@ The most visual bug of the night was the **Price Helper popout card** docked to 
 In our initial build, coin values and trend labels were anchored to the right side of the popout card (`card:RIGHT, -18`). In-game, the coin icons literally straddled and breached the golden frame border:
 
 <div style="margin: 1.5rem 0;">
-  <img src={stage1Img.src} alt="Price Helper Stage 1: Coin icons overhanging right border" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+  <img src={stage1Img.src} alt="Price Helper Stage 1: Coin icons overhanging right border" width={stage1Img.width} height={stage1Img.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 5 (Stage 1): Notice how "Lowest AH Now: 2s 14c" has its copper icon hanging directly over the golden border.</em>
   </p>
@@ -195,7 +195,7 @@ WoW's `C_CurrencyInfo.GetCoinTextureString` produces inline markup with a horizo
 Our initial attempt to fix Stage 1 was to widen the card from 296px to 350px. We reloaded, and... the text was *still* hanging over the right border!
 
 <div style="margin: 1.5rem 0;">
-  <img src={stage2Img.src} alt="Price Helper Stage 2: Card widened to 350px, text still stuck to right border" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+  <img src={stage2Img.src} alt="Price Helper Stage 2: Card widened to 350px, text still stuck to right border" width={stage2Img.width} height={stage2Img.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 6 (Stage 2): Widening the card simply moved the right anchor 50px further to the right. The text was still pinned to the border!</em>
   </p>
@@ -211,7 +211,7 @@ Taking the user's advice, we dropped `SetJustifyH("RIGHT")` in favor of `SetJust
 We reloaded. Chaos ensued:
 
 <div style="margin: 1.5rem 0;">
-  <img src={stage3Img.src} alt="Price Helper Stage 3: Values drawn directly over labels" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
+  <img src={stage3Img.src} alt="Price Helper Stage 3: Values drawn directly over labels" width={stage3Img.width} height={stage3Img.height} loading="lazy" decoding="async" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); width: 100%;" />
   <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.4rem;">
     <em>Figure 7 (Stage 3): "No history" drawn right on top of "Typical", and "2s 10c" drawn over "Lowest AH Now"!</em>
   </p>
