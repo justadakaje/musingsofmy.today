@@ -18,6 +18,7 @@
     "validate:words": "node scripts/check-wordcount.mjs",
     "validate:rss": "node scripts/check-rss.mjs",
     "validate:links": "node scripts/check-internal-links.mjs",
+    "validate:cwv": "node scripts/check-cwv.mjs",
     "deploy": "wrangler deploy",
     "deploy:preview": "wrangler versions upload --preview-alias preview"
   },

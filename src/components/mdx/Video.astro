@@ -15,6 +15,7 @@ const { src, poster, title } = Astro.props;
     playsinline
     src={src}
     poster={typeof poster === 'string' ? poster : poster?.src}
-    title={title}></video>
+    title={title}
+    style="aspect-ratio:16 / 9;width:100%"></video>
   {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
 </figure>

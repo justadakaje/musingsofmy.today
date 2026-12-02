@@ -18,7 +18,14 @@ const galleryStyle = ratio ? `--cols:${cols};--item-ratio:${ratio}` : `--cols:${
         {optimisable(im.src) ? (
           <Image src={im.src as ImageMetadata} alt={im.alt ?? ''} widths={[360, 540, 720]} sizes="(max-width: 760px) 50vw, 240px" />
         ) : (
-          <img src={typeof im.src === 'string' ? im.src : im.src.src} alt={im.alt ?? ''} loading="lazy" decoding="async" />
+          <img
+            src={typeof im.src === 'string' ? im.src : im.src.src}
+            alt={im.alt ?? ''}
+            width={typeof im.src !== 'string' ? im.src.width : undefined}
+            height={typeof im.src !== 'string' ? im.src.height : undefined}
+            loading="lazy"
+            decoding="async"
+          />
         )}
         {im.caption && <figcaption>{im.caption}</figcaption>}
       </figure>
