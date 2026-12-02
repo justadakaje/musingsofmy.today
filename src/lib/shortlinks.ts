@@ -26,6 +26,7 @@ export interface ShortLinkRegistry {
 
 const POST_FOLDER = /^(\d{4})-(\d{2})-(\d{2})-([a-z0-9][a-z0-9-]*)$/;
 const LOG_FILE = /^(\d{4}-\d{2}-\d{2})\.mdx?$/;
+const ROLLUP_FILE = /^(\d{4}-\d{2})\.mdx?$/;
 const STATIC_CANONICAL_PATHS = ['/', '/log/', '/now/', '/uses/', '/podcasts/', '/archive/', '/subscribe/', '/search/'] as const;
 
 export const BUILTIN_SHORT_ALIASES: Record<string, string> = {
@@ -228,6 +229,18 @@ function loadRepoInputs(): ShortLinkInput[] {
       const match = LOG_FILE.exec(ent.name);
       if (!match) continue;
       const { skip, customShort } = parseFrontmatterMeta(path.join(logsDir, ent.name), includeDrafts);
+      if (skip) continue;
+      inputs.push({ canonicalPath: `/log/${match[1]}/`, customShort });
+    }
+  }
+
+  const rollupsDir = path.join(repoRoot, 'src/content/rollups');
+  if (fs.existsSync(rollupsDir)) {
+    for (const ent of fs.readdirSync(rollupsDir, { withFileTypes: true })) {
+      if (!ent.isFile()) continue;
+      const match = ROLLUP_FILE.exec(ent.name);
+      if (!match) continue;
+      const { skip, customShort } = parseFrontmatterMeta(path.join(rollupsDir, ent.name), includeDrafts);
       if (skip) continue;
       inputs.push({ canonicalPath: `/log/${match[1]}/`, customShort });
     }

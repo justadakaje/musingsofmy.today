@@ -2,11 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import LogRow from '../../components/LogRow.astro';
-import { fmtCompactTokens, fmtDuration, getLogs, totalTokens } from '../../lib/logs';
+import { fmtCompactTokens, fmtDuration, getLogs, getRollups, rollupPath, totalTokens } from '../../lib/logs';
 import { SITE } from '../../site';
 
-const logs = await getLogs();
-const months = [...new Set(logs.map((l) => l.id.slice(0, 7)))];
+const [logs, rollups] = await Promise.all([getLogs(), getRollups()]);
+const rollupByMonth = new Map(rollups.map((r) => [r.id, r]));
+const months = [...new Set([...logs.map((l) => l.id.slice(0, 7)), ...rollups.map((r) => r.id)])].sort((a, b) =>
+  b.localeCompare(a),
+);
 
 const totals = logs.reduce(
   (acc, l) => {
@@ -110,14 +113,35 @@ const watcherDays = logs.filter((l) => l.data.surfaces.includes('grok-bot') || l
   </PageHead>
 
   <main class="wrap">
-    {months.map((m) => (
-      <section class="log-month-group" data-month={m}>
-        <h2 class="year">// {m}</h2>
-        <div class="log">
-          {logs.filter((l) => l.id.startsWith(m)).map((l) => <LogRow log={l} />)}
-        </div>
-      </section>
-    ))}
+    {months.map((m) => {
+      const rollup = rollupByMonth.get(m);
+      const rm = rollup?.data.metrics;
+      const rLearns = rollup ? Math.max(rm!.orchestration.learns, rollup.data.learnings.length) : 0;
+      return (
+        <section class="log-month-group" id={`month-${m}`} data-month={m}>
+          <h2 class="year">// {m}</h2>
+          {rollup && rm && (
+            <a class="rollup-card clip" href={rollupPath(rollup)}>
+              <div class="rollup-head">
+                <span class="rollup-kicker">// monthly synthesis · {rollup.id}</span>
+                <span class="rollup-cta">read synthesis →</span>
+              </div>
+              <strong>{rollup.data.title}</strong>
+              <p>{rollup.data.summary}</p>
+              <div class="rollup-stats">
+                {rollup.data.coverage.active_days}/{rollup.data.coverage.days_in_month}d · {rm.active_hours}h ·{' '}
+                {fmtCompactTokens(rm.tokens.total)} tok ({rm.tokens.cache_hit_pct}% cache) · {rm.git.commits}c ·{' '}
+                {rm.github.prs_merged} PRs · +{rLearns} /learn
+                {rollup.data.experiments.length > 0 ? ` · ${rollup.data.experiments.length} experiments` : ''}
+              </div>
+            </a>
+          )}
+          <div class="log">
+            {logs.filter((l) => l.id.startsWith(m)).map((l) => <LogRow log={l} />)}
+          </div>
+        </section>
+      );
+    })}
   </main>
 </Base>
 
@@ -133,7 +157,7 @@ const watcherDays = logs.filter((l) => l.data.surfaces.includes('grok-bot') || l
       if (filter === 'all') return true;
       const surfaces = (row.dataset.surfaces || '').split(/\s+/);
       if (filter === 'learn') return row.dataset.hasLearn === 'true';
-      if (filter === 'watchers') return surfaces.includes('grok-bot');
+      if (filter === 'watchers') return row.dataset.hasWatcher === 'true' || surfaces.includes('grok-bot');
       if (filter === 'claude') return surfaces.includes('claude-desktop') || surfaces.includes('claude-cli');
       return surfaces.includes(filter);
     }

@@ -1,0 +1,90 @@
+---
+title: "work.log Launch, Studio Audio Range 206 & Premaster LUFS Guard"
+date: "2026-11-30T20:00:00-06:00"
+summary: "Launched // work.log with Nov 23-29 backfill, fixed Gemini Studio Audio chunking and iOS HTTP 206 streaming, enforced -19 LUFS premaster tolerances, and audited third-party MCP servers."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "SkyAlertsApp", "daw-agent-skills", "control-room"]
+tags: ["work-log", "audio-streaming", "firestore", "lufs", "mcp-security", "airgap"]
+skills_used: []
+mcp_servers: ["gemini-api-docs", "skillspector", "trello"]
+metrics:
+  active_minutes: 126
+  sessions:
+    total: 9
+    agy_desktop: 6
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 3
+  prompts: 13
+  agent_steps: 771
+  tool_calls:
+    total: 481
+    shell: 111
+    file_edits: 106
+    file_reads: 135
+    mcp: 12
+    web: 0
+  orchestration:
+    plan_handoffs: 10
+    subagents: 1
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 7657284
+    agy_cached: 55761096
+    agy_output: 323362
+    claude_input: 510578
+    claude_cached: 3705389
+    claude_output: 17397
+    cache_hit_pct: 87.9
+  git:
+    commits: 5
+    bot_commits: 3
+    public_commits: 2
+    private_commits: 3
+    files_changed: 70
+    lines_added: 4111
+    lines_deleted: 215
+  github:
+    prs_merged: 3
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Opened 3 dependency bump PRs (#95-#97) in SkyAlertsApp (GitHub Actions, httpx, and /web npm minor/patch) and commented on missing lane/dependency repository labels."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-11-30"
+  - kind: "ok"
+    text: "6 agy-desktop + 3 claude-cli · 126m · 481 tools · 5 commits (+4.1k/-215) · 3 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Merged [PR #12](https://github.com/justadakaje/musingsofmy.today/pull/12) (`b6d8d9a`), launching `// work.log` (`/log/`, `/log/YYYY-MM-DD/`, `/log/rss.xml`, Satori OG cards, `kenhen.win/s/log` shortlink, and the `2026-11-23` through `2026-11-29` telemetry backfill).
+- **SkyAlertsApp (private):**
+  - Merged PR `#94` (`188b2a2`), wiring `GEMINI_API_KEY` into Python Cloud Functions, chunking multi-MB 24 kHz Studio Audio WAV caches under Firestore subcollections, and adding `HTTP 206` byte-range streaming for iOS Safari playback.
+  - Landed `76c68c6` for Antigravity + Claude Code tooling parity (`firestore-rules-author` specialist skill, WSL invocation notes in `AGENTS.md`, and live-stack quick start).
+- **DAW Agent Skills (private):** Merged PR `#38`, enforcing the `-19 LUFS` premaster target with a `+5 LU` tolerance (`-14 LUFS` warning threshold) while keeping `-12.5 LUFS` as the stronger mastered rail, plus `--profile <file>` support in `check-premaster.mjs` and `analyze-audio.mjs`.
+- **Control Room & Lab Telemetry (private):** Captured live air-gapped Docker + NVIDIA RTX 2070 SUPER runtime proof screenshots during quantized model evaluation, prepared *Runtime Reality* (`S26.E1130`) cover artwork, and drafted the `2026-11-01..22` `// work.log` backfill.
+
+## How I Used Agy & Claude
+
+- **Split execution across `6` Agy Desktop sessions (`740` steps) and `3` Claude CLI sessions (`31` steps):** Antigravity handled multi-file audio streaming fixes (`gemini-api-docs` MCP), MCP security auditing (`skillspector` MCP against `Palo-MCP` and `PaloAlto-MCP`), live container evidence capture, and `// work.log` backfill orchestration (`1` subagent, `1` compaction).
+- **Claude CLI for targeted worktree + scheduled tasks:** Used `claude-cli` in an isolated git worktree to sync Antigravity agent tooling parity docs (`76c68c6`) alongside an automated Trello task check (`trello` MCP).
+
+## Agy /learn & Engineering Takeaways
+
+- **Chunk multi-MB WAVs under Firestore subcollections to clear the 1 MiB document cap:** Multi-minute 24 kHz audio dispatches exceed Firestore's 1 MiB doc ceiling when stored inline as base64. Splitting slices at `<= 750,000` chars under a subcollection and pruning stale trailing chunks on regeneration keeps caching inside Firestore without adding a separate blob store.
+- **Serve `HTTP 206 Partial Content` and `Accept-Ranges: bytes` for iOS Safari `<audio>`:** iOS Safari issues a `Range: bytes=0-1` preflight probe on `<audio>` sources and aborts playback if the backend responds with plain `200 OK`. Parsing `Range` headers, returning `206` + `Content-Range`, and exposing `Range` in `Access-Control-Allow-Headers` fixes mobile playback.
+- **Enforce the profile premaster LUFS target, not just the mastered rail:** `daw-agent-skills` documented a `-19 LUFS` target while only warning above `-12.5 LUFS`, letting `-15 LUFS` mixes pass silently. Reading `loudnessPreferences.premasterTargetLufs` with a `+5 LU` tolerance (`warn > -14 LUFS`) aligns lint behavior with mixing guidance.
+- **Prove container air-gaps from live host and `/proc` telemetry, not compose YAML:** Capturing `docker ps`/`stats` (`NET I/O: 0B / 0B`), `/proc/1/status` (`CapPrm=0`, `CapEff=0`, `NoNewPrivs=1`, `Seccomp=2`), and `/proc/mounts` (`ro` model mount, `tmpfs` run directory) verifies isolation while GPU workloads are actually running.
+- **Audit third-party MCP servers with `skillspector` before granting workspace trust:** Scanning external MCP repositories (`Palo-MCP`, `PaloAlto-MCP`) ahead of installation catches unexpected shell, network, or tool-description risks before they enter an agent's tool surface.
+- **Maintain dual-agent parity in `AGENTS.md` and `.agents/skills/`:** Documenting WSL command conventions, specialist subagent boundaries (`firestore-rules-author`), and memory-only secret wrappers keeps Claude CLI worktrees and Antigravity sessions aligned on deployment and security invariants.
+
+## Repo Watchers & Next Up
+
+- **`dependabot[bot]`:** Opened PRs `#95`–`#97` in `SkyAlertsApp` (`actions`, `httpx 0.28.1 -> 0.29.0`, and `/web` npm minor/patch updates) and flagged missing `dependencies` and `lane:*` repository labels.
+- **Queued next:** Review and publish the `2026-11-30` daily log, complete the `2026-11` monthly rollup synthesis (`30/30` days), and triage the Dependabot queue in `SkyAlertsApp`.

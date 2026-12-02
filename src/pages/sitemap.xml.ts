@@ -3,17 +3,25 @@
  */
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
-import { getLogs, logPath } from '../lib/logs';
+import { getLogs, getRollups, logPath, rollupPath } from '../lib/logs';
 import { getPosts, postPath } from '../lib/posts';
 import { SECTIONS, SITE } from '../site';
 
 export async function GET(context: APIContext) {
   const site = context.site ?? new URL(SITE.url);
-  const [posts, logs, pages] = await Promise.all([getPosts(), getLogs(), getCollection('pages')]);
+  const [posts, logs, rollups, pages] = await Promise.all([
+    getPosts(),
+    getLogs(),
+    getRollups(),
+    getCollection('pages'),
+  ]);
+  const latestLogDate = [...logs, ...rollups]
+    .map((e) => e.data.updated ?? e.data.date)
+    .sort((a, b) => b.valueOf() - a.valueOf())[0];
   const urls: { loc: string; lastmod?: Date }[] = [
     { loc: '/', lastmod: posts[0]?.data.date },
     { loc: '/archive/' },
-    { loc: '/log/', lastmod: logs[0]?.data.date },
+    { loc: '/log/', lastmod: latestLogDate },
     { loc: '/podcasts/' },
     { loc: '/subscribe/' },
     { loc: '/now/' },
@@ -21,6 +29,7 @@ export async function GET(context: APIContext) {
     ...pages.map((p) => ({ loc: `/${p.id}/`, lastmod: p.data.updated })),
     ...SECTIONS.map((s) => ({ loc: `/section/${s.id}/` })),
     ...posts.map((p) => ({ loc: postPath(p), lastmod: p.data.updated ?? p.data.date })),
+    ...rollups.map((r) => ({ loc: rollupPath(r), lastmod: r.data.updated ?? r.data.date })),
     ...logs.map((l) => ({ loc: logPath(l), lastmod: l.data.updated ?? l.data.date })),
     // Tag archives (/tag/<slug>/) are intentionally omitted to avoid thin-archive indexing bloat in Search Console.
   ];

@@ -671,5 +671,10 @@ test('shortlinks: deterministic 4-char codes, vanity aliases, and collision reje
   assert.match(liveLogDay.code, /^[0-9a-z]{4}$/);
   assert.equal(liveLogDay.shortUrl, `https://kenhen.win/s/${liveLogDay.code}`);
 
+  const liveRollup = getShortLinkForPath('/log/2026-11/');
+  assert.ok(liveRollup);
+  assert.equal(liveRollup.shortUrl, 'https://kenhen.win/s/log-2026-11');
+  assert.match(liveRollup.hashCode, /^[0-9a-z]{4}$/);
+
   assert.equal(getShortLinkForPath('/nonexistent-404/'), null);
 });

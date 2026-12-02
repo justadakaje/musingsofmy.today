@@ -1,0 +1,190 @@
+---
+title: "November 2026 Monthly Synthesis: 125.3h, 3.1B Tokens & The Wave Shift"
+month: "2026-11"
+date: "2026-11-30T23:59:00-06:00"
+summary: "Inaugural monthly // work.log pattern synthesis across 29 active days: Agy CLI to Agy Desktop wave orchestration, 91.7% prompt cache efficiency, 89 merged PRs, 7 /learn codifications, and 3 December workflow experiments."
+short: "log-2026-11"
+draft: false
+coverage:
+  active_days: 29
+  days_in_month: 30
+  idle_dates: ["2026-11-20"]
+surfaces: ["agy-desktop", "agy-cli", "claude-cli", "claude-desktop", "grok-bot"]
+tags: ["work-log", "monthly-rollup", "agy-desktop", "agy-cli", "claude-code", "learn"]
+metrics:
+  active_minutes: 7518
+  active_hours: 125.3
+  sessions:
+    total: 291
+    agy_desktop: 217
+    agy_cli: 45
+    claude_desktop: 5
+    claude_cli: 24
+  prompts: 1022
+  agent_steps: 44685
+  tool_calls:
+    total: 26374
+    shell: 8492
+    file_edits: 4050
+    file_reads: 8253
+    mcp: 865
+    web: 1024
+  orchestration:
+    plan_handoffs: 207
+    subagents: 66
+    compactions: 111
+    compactions_per_1k_steps: 2.5
+    learns: 7
+  tokens:
+    agy_total: 2463912131
+    claude_total: 641878840
+    total: 3105790971
+    cache_hit_pct: 91.7
+  git:
+    commits: 398
+    bot_commits: 18
+    public_commits: 173
+    private_commits: 225
+    files_changed: 3297
+    lines_added: 345197
+    lines_deleted: 36278
+  github:
+    prs_merged: 89
+    prs_closed: 8
+    issues_opened: 84
+    issues_closed: 62
+learnings:
+  - date: "2026-11-13"
+    kind: "rule"
+    scope: "SkyAlertsApp AGENTS.md"
+    summary: "Enforce Firestore composite-index parity on optional filter toggles (or merge pre-indexed equality slices client-side) and polymorphic CatalogObject.fromMap parsing."
+  - date: "2026-11-13"
+    kind: "rule"
+    scope: "wow-addons AGENTS.md"
+    summary: "Guard multi-return WoW Lua 5.1 API calls with explicit if-blocks instead of inline `fn and fn(...)` which silently truncates secondary returns."
+  - date: "2026-11-15"
+    kind: "rule"
+    scope: "global GEMINI.md + musingsofmy.today AGENTS.md"
+    summary: "Codified 1Password-only secrets, blast-radius checks before deleting/moving URLs or assets, Windows pwsh script hygiene, and Workers 404-page static asset awareness."
+  - date: "2026-11-25"
+    kind: "rule"
+    scope: "podcast pipeline AGENTS.md + skill reference"
+    summary: "Promoted the mandatory trailing episode credit line from an on-demand skill to an always-on project rule after catching a progressive-disclosure gap."
+  - date: "2026-11-26"
+    kind: "skill"
+    scope: "global GEMINI.md + onepassword-mcp-bridge skill"
+    summary: "Banned gcloud ADC fallbacks and static MCP headers; created a reusable op run Node.js stdio-to-HTTP bridge keeping secrets strictly in memory."
+  - date: "2026-11-28"
+    kind: "rule"
+    scope: "global GEMINI.md + daw-agent-skills GEMINI.md"
+    summary: "Codified the 3.5h sprint SLA, statusCheckRollup polling before gh pr checks --watch, --dry-run guards for 1Password CLIs, and dual-agent parity."
+  - date: "2026-11-29"
+    kind: "skill"
+    scope: "global color-matching heuristic + 1Password op-run pattern"
+    summary: "Codified an emissive-display color calibration heuristic (~25-35% darker hex for backlit screens vs matte physical swatches) and moved unattended reads to DPAPI-backed in-memory secret injection."
+experiments:
+  - id: "exp-2026-12-cap-session-compactions"
+    title: "Split solo sessions at <= 3 compactions into subagent or plan-handoff briefs"
+    hypothesis: "Wave/plan-heavy days averaged 2.1 compactions per 1k steps (1.8 in W4+) vs 3.2 on solo days (3.7 in W3). Capping solo sessions at 3 compactions before spawning bounded briefs will cut compaction churn below 1.8/1k steps while lifting weekend commit velocity."
+    metric: "compactions_per_1k_steps < 1.8 (baseline 2.5); weekend commits_per_active_hour >= 3.2 (baseline 2.4)"
+    status: "active"
+  - id: "exp-2026-12-zeph-triage-and-label-hygiene"
+    title: "Extend Zeph morning brief to catch recurring bot warnings and stale issues within 24h"
+    hypothesis: "Dependabot flagged missing lane/dependency labels on SkyAlertsApp across 4 consecutive weeks without cleanup, and 22 net issues remained open. Adding a weekly label/PR hygiene check to Zeph's 8:00 AM ET read-only brief will eliminate repeat bot warnings."
+    metric: "0 repeat weekly bot-label warnings (baseline 4 weeks); issues_closed / issues_opened >= 0.85 (baseline 0.74)"
+    status: "active"
+  - id: "exp-2026-12-skill-and-cache-discipline"
+    title: "Hold >= 90% wave cache hit via persistent worktrees and complete skills_used[] attribution"
+    hypothesis: "Weighted cache hit dropped from 96.5% (W1) to 85.9% (W4+) as plan handoffs surged to 142, and several slash workflows went unlogged in skills_used[]. Using persistent share worktrees with pre-warmed AGENTS.md context and fuller skill attribution will keep wave cache hit >= 90%."
+    metric: "W4+ / wave-regime cache_hit_pct >= 90.0% (baseline 85.9% W4+ / 90.3% wave) while sustaining >= 4.0 PRs/day"
+    status: "active"
+post_candidates:
+  - slug: "3-billion-tokens-in-a-month"
+    title: "125 Hours, 3.1 Billion Tokens, 89 PRs: Lessons from Logging Every AI Coding Session"
+    target_section: "Engineering"
+  - slug: "zero-disk-secrets-mcp-bridge"
+    title: "Zero-Disk Secrets for AI Agents: In-Memory 1Password Bridges for Remote MCP"
+    target_section: "Engineering"
+  - slug: "progressive-disclosure-vs-agents-md"
+    title: "Why Progressive Disclosure Breaks Agent Invariants (and How AGENTS.md + a 3.5h SLA Fixed It)"
+    target_section: "Engineering"
+  - slug: "workers-404-csp-shortlinks"
+    title: "From Live-Stream 404.html to Strict CSP and Deterministic Shortlinks on Cloudflare Workers"
+    target_section: "Engineering"
+---
+
+## Month at a Glance
+
+November 2026 is the inaugural baseline month for `// work.log` (`29/30` active days, with `2026-11-20` idle during travel). Across **125.3 active hours** (`7,518m`, averaging `259.2m` per active day), **291 sessions**, **1,022** human prompts, **44,685** agent steps (`43.7` steps/prompt), and **26,374** tool calls (`32.2%` shell, `31.3%` reads, `15.4%` edits, `3.9%` web, `3.3%` MCP), human commits reached **398** (`+18` bot commits; `173` public / `43.5%`, `225` private / `56.5%`) touching **3,297** files (`+345,197 / -36,278` LOC) with **89 PRs merged** (`3.1`/day), `8` PRs closed, and **84 issues opened / 62 closed**. Total token throughput hit **3.106B** (`79.3%` Antigravity at `90.1%` cache hit, `20.7%` Claude at `97.6%` cache hit) for a **91.7%** weighted prompt-cache hit rate.
+
+Peak days mapped cleanly to three distinct modes:
+- **Longest marathon & highest compaction churn:** [2026-11-15](/log/2026-11-15/) (`1,005m`, `29` sessions, `8,585` steps, `35` compactions, `20` commits).
+- **Highest commit burst:** [2026-11-07](/log/2026-11-07/) (`60` commits, `30` issues closed, `607m`) shipping *GoldFinder* `v1.0.0`.
+- **Highest PR merge velocity:** [2026-11-25](/log/2026-11-25/) (`15` PRs merged, `41` plan handoffs, `11` subagents, `36` commits, `569m`).
+
+Because no prior monthly rollup exists (`2026-10` has no logs), `0` prior `experiments[]` are graded this cycle; the three experiments below establish the baseline for December evaluation.
+
+## Surface Shifts (Agy Desktop, Agy CLI, Claude & Zeph)
+
+| Week | Days | Hours | Agy CLI | Agy Desk | Claude | Claude Token % | Handoffs | Subagents | Compactions/1k | Commits | PRs | Cache % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| W1 (01-07) | 7 | 35.1 | 45 | 11 | 15 | 53.5% | 0 | 11 | 1.9 | 149 | 7 | 96.5% |
+| W2 (08-14) | 7 | 26.7 | 0 | 53 | 6 | 2.6% | 42 | 15 | 2.9 | 94 | 33 | 92.5% |
+| W3 (15-21) | 6 | 20.6 | 0 | 47 | 0 | 0.0% | 23 | 2 | 3.7 | 34 | 5 | 89.8% |
+| W4+ (22-31) | 9 | 43.0 | 0 | 106 | 8 | 1.6% | 142 | 38 | 1.8 | 121 | 44 | 85.9% |
+
+- **W1 CLI-heavy bootstrap to Desktop takeover:** All `45` `agy-cli` sessions occurred in W1 (40 headless second-opinion & path-probe runs on [2026-11-01](/log/2026-11-01/), plus early `wow-addons` sprints until browser-debugging timeout friction prompted a shift to `agy-desktop` on [2026-11-07](/log/2026-11-07/)). Claude carried `53.5%` of W1 tokens (`610.1M`, `97.6%` monthly cache hit) while bootstrapping `SkyAlertsApp` and migrating `musingsofmy.today` off WordPress.com.
+- **W2–W3 Agy Desktop consolidation:** From `2026-11-08` onward, `agy-desktop` accounted for `206` of `220` sessions (`93.6%`) and `100%` of W3 sessions. Claude shifted from primary builder to quota-fallback and `/doctor` context audits (`2.6%` of W2 tokens, `0.0%` in W3).
+- **W4+ multi-agent specialization & Zeph arrival:** Claude CLI returned in W4+ (`8` sessions, `1.6%` tokens) for surgical worktree parity commits, Trello checks, PowerShell theming, and independent security reviews (auditing third-party skills). On [2026-11-29](/log/2026-11-29/), **Zeph (`grok-bot`)** joined as a daily `8:00 AM ET` read-only morning repo brief (weekends included) and took its first delegated lint-fix assignment.
+- **Cache-hit trajectory:** Weighted cache hit stepped down monotonically (`96.5% -> 92.5% -> 89.8% -> 85.9%`) as sticky long-running SSH Claude sessions gave way to high-fan-out Agy Desktop subagent waves.
+
+## Wave Orchestration vs. Compaction Efficiency
+
+| Regime | Days | Hours | Sessions | Steps/Prompt | Handoffs | Subagents | Compactions/1k | Commits/Day | PRs/Day | `/learn` | Cache % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wave / Plan-Heavy (`subagents>=3` or `handoffs>=10`) | 15 | 80.3 | 180 | 46.1 | 195 | 63 | 2.1 | 17.2 | 4.4 | 6 | 90.3% |
+| Solo / Low-Handoff | 14 | 45.0 | 111 | 39.8 | 12 | 3 | 3.2 | 10.0 | 1.6 | 1 | 94.0% |
+
+Delegating execution into bounded subagents and explicit plan handoffs cut compaction frequency by **34%** (`2.1` vs `3.2` compactions per 1k steps), lifted PR merge throughput **2.75x** (`4.4` vs `1.6` PRs/day), and produced **6 of 7** `/learn` codifications. The contrast between W3 (`3.7` compactions/1k steps, dominated by `2026-11-15`'s `16.7h` marathon with `35` compactions) and W4+ (`1.8` compactions/1k steps across `142` plan handoffs, `38` subagents, and `44` merged PRs) shows the operational payoff—at the cost of a `3.7`-point lower cache hit (`90.3%` vs `94.0%`) from spinning up fresh worker contexts.
+
+## Weekday vs. Weekend Cadence
+
+| Cadence | Active Days | Hours (Avg/Day) | Sessions (Avg/Day) | Commits (Avg/Day) | Commits / Active Hr | PRs Merged (Avg/Day) | Compactions/1k | Cache % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Weekday | 20 | 53.4h (`2.67h`) | 119 (`6.0`) | 222 (`11.1`) | 4.2 | 69 (`3.5`) | 2.3 | 90.1% |
+| Weekend | 9 | 71.9h (`7.99h`) | 172 (`19.1`) | 176 (`19.6`) | 2.4 | 20 (`2.2`) | 2.6 | 92.8% |
+
+Weekends accounted for **57.4% of monthly hours** (`71.9h`) and **57.9% of token volume**, driving deep greenfield architecture and marathon releases (`2026-11-01` SkyAlerts Day-1, `2026-11-07` GoldFinder `v1.0.0`, `2026-11-15` HUD/PageSpeed/Stenbane marathon, `2026-11-22` `skyalerts.space` cutover, `2026-11-29` ShortURLs + `// work.log`). Weekdays delivered **1.75x higher commit density per active hour** (`4.2` vs `2.4`) and **77.5% of all merged PRs** (`69/89`) through tighter, merge-ready slices.
+
+## MCP & Skill Leverage
+
+- **Top Repos (by active days):** `musingsofmy.today` (`17`), `SkyAlertsApp` (`16`), `wow-addons` (`16`), `MaxDps` (`14`), `daw-agent-skills` (`7`), `control-room` (`6`), `livestream-production` (`6`), `MaxDps-Paladin` (`4`), `justadakaje` (`2`).
+- **MCP (`865` calls across `14` servers):** `trello` (`9` days, peaking at `105` calls on [2026-11-25](/log/2026-11-25/)) and `wow-api` (`9` days, synced to build `70862`) anchored backlog orchestration and Lua accuracy; `gemini-api-docs` (`5` days) and `cloudflare` (`4` days) supported late-month audio/edge releases; `wpcom` (`2` days) and `vercel` (`3` days) retired naturally after platform migrations; `skillspector` (`1` day) and `daw-cloud-brain` (`1` day) debuted in the final week.
+- **Skills (`12` logged):** `native_swarm` (`3` days), `podcastinator` (`3`), `archify` (`2`), `built-in-browser` (`2`), plus `8` single-day skills (`agy-customizations`, `cf-cli`, `dataviz`, `deep-research`, `gdrive`, `gmail`, `modern-web-guidance`, `skill-creator`). Several slash workflows (`/grill-me`, `/learn`, `firestore-rules-author`, `onepassword-mcp-bridge`) appeared in session prose without uniform `skills_used[]` frontmatter tagging—an attribution gap targeted in December's third experiment.
+
+## The `/learn` Compounding Ledger
+
+Seven formal `/learn` codifications (`5` rules, `2` skills) traced a clear maturity curve across the month:
+
+1. **Domain invariants ([2026-11-13](/log/2026-11-13/)):** Firestore composite-index parallel equality slices (`SkyAlertsApp`) and explicit `if`-block multi-return guards in WoW Lua 5.1 (`wow-addons`).
+2. **Blast-radius & secret boundaries ([2026-11-15](/log/2026-11-15/)):** Global 1Password-only posture, cross-repo/OBS `SceneCollections` asset checks after removing legacy overlay paths caused Cloudflare Workers' opaque `404.html` to cover live scenes, and Windows `pwsh` script hygiene.
+3. **Progressive-disclosure guardrails ([2026-11-25](/log/2026-11-25/)):** Promoted mandatory episode credits from an on-demand skill into always-on `AGENTS.md` after discovering un-triggered skills leave blind spots.
+4. **Zero-disk MCP auth ([2026-11-26](/log/2026-11-26/) & [2026-11-29](/log/2026-11-29/)):** Banned plaintext ADC/static headers in favor of an in-memory `op run` stdio-to-HTTP bridge and DPAPI-backed unattended secret loading, alongside a `25–35%` darker emissive-display color calibration heuristic.
+5. **Multi-agent sprint cadence ([2026-11-28](/log/2026-11-28/)):** Standardized the `<= 3.5h` wave SLA (ahead of 4-hour collaborator polling), `statusCheckRollup` polling before `gh pr checks --watch`, `--dry-run` CLI guards, and dual-agent `AGENTS.md` parity.
+
+One recurring papercut remains un-codified: `dependabot[bot]` flagged missing `dependencies` and `lane:*` repository labels on `SkyAlertsApp` for four consecutive Mondays (`Nov 9`, `16`, `23`, `30`).
+
+## December Workflow Experiments
+
+| Experiment ID | Change / Rule to Test | Target Metric (vs. Nov Baseline) |
+|---|---|---|
+| `exp-2026-12-cap-session-compactions` | Split solo sessions at `<= 3` compactions into fresh subagent or plan-handoff briefs | `compactions_per_1k_steps < 1.8` (`2.5`) & weekend `commits_per_active_hour >= 3.2` (`2.4`) |
+| `exp-2026-12-zeph-triage-and-label-hygiene` | Extend Zeph's `8:00 AM ET` brief with weekly bot-label & stale-issue checks + 1–2 bounded cleanups/wk | `0` repeat weekly bot-label warnings (`4` wks) & `issues_closed / issues_opened >= 0.85` (`0.74`) |
+| `exp-2026-12-skill-and-cache-discipline` | Run wave builders on persistent `share` worktrees with pre-warmed `AGENTS.md` context & full `skills_used[]` tagging | Wave/W4+ `cache_hit_pct >= 90.0%` (`85.9%` W4+ / `90.3%` wave) while sustaining `>= 4.0` PRs/day |
+
+## Flagship Engineering Post Candidates
+
+1. **125 Hours, 3.1 Billion Tokens, 89 PRs: Lessons from Logging Every AI Coding Session** (`Engineering`) — Inaugural `// work.log` telemetry teardown: CLI-to-Desktop-to-Dual-Agent+Zeph evolution, why subagent waves halved compaction churn (`3.7 -> 1.8` per 1k steps) while trading `~4%` cache hit for `2.75x` PR throughput, and weekend vs. weekday commit density.
+2. **Zero-Disk Secrets for AI Agents: In-Memory 1Password Bridges for Remote MCP** (`Engineering`) — End-to-end engineering walkthrough from `2026-11-10` secret rotation through `2026-11-26`/`29` `/learn`: why ADC caches and static `mcp_config.json` headers fail, piping `op item create -` over `stdin`, stdio-to-HTTP MCP bridging, and `--dry-run` testability.
+3. **Why Progressive Disclosure Breaks Agent Invariants (and How AGENTS.md + a 3.5h SLA Fixed It)** (`Engineering`) — Dual-agent lessons running Antigravity + Claude Code on shared repos: when on-demand skills drop invariants, keeping `AGENTS.md` authoritative with thin pointers, `statusCheckRollup` CI race fixes, and `<= 3.5h` wave boundaries.
+4. **From Live-Stream 404.html to Strict CSP and Deterministic Shortlinks on Cloudflare Workers** (`Engineering`) — Edge postmortem & build log: Workers `not_found_handling: "404-page"` blast radius on OBS scenes, static `/avatar.png` webhook pinning vs. Astro hashed assets, Giscus `style-src` CSP, and stateless 4-char Base36 `kenhen.win/s/<code>` shortlinks.

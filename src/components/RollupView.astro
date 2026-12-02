@@ -1,0 +1,248 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Giscus from './Giscus.astro';
+import PostCta from './PostCta.astro';
+import PostEnhancements from './PostEnhancements.astro';
+import ShortLinkChip from './ShortLinkChip.astro';
+import { mdxComponents } from './mdx';
+import { fmtCompactTokens, rollupPath, SURFACE_META, type RollupEntry } from '../lib/logs';
+import { fmtDate, readMinutes } from '../lib/posts';
+import { getShortLinkForPath } from '../lib/shortlinks';
+import { SITE } from '../site';
+
+interface Props {
+  rollup: RollupEntry;
+  newer?: RollupEntry;
+  older?: RollupEntry;
+}
+const { rollup, newer, older } = Astro.props;
+const { Content, headings } = await render(rollup);
+const d = rollup.data;
+const m = d.metrics;
+const minutes = readMinutes(rollup.body);
+
+const top = Math.min(...headings.map((h) => h.depth).filter((x) => x >= 2), 6);
+const toc = headings.filter((h) => h.depth === top);
+const showToc = toc.length >= 2;
+
+const canonicalPath = rollupPath(rollup);
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? SITE.url).toString();
+const shortLink = getShortLinkForPath(canonicalPath)!;
+const ogPath = `/og/log-${rollup.id}.png`;
+const ogAbsolute = new URL(ogPath, Astro.site ?? SITE.url).toString();
+
+const learnsCount = Math.max(m.orchestration.learns, d.learnings.length);
+
+const rollupLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString(),
+  ...(d.updated ? { dateModified: d.updated.toISOString() } : {}),
+  url: canonicalUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  image: ogAbsolute,
+  author: { '@type': 'Person', name: SITE.author, url: SITE.url },
+  publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
+  articleSection: 'work.log',
+  ...(d.tags.length > 0 ? { keywords: d.tags.join(', ') } : {}),
+};
+---
+<Base
+  title={`${rollup.id} · ${d.title}`}
+  description={d.summary}
+  type="article"
+  published={d.date}
+  image={ogPath}
+  nav="log"
+  jsonLd={rollupLd}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={`work.log · ${SITE.title}`}
+    href="/log/rss.xml"
+  />
+  <header class="art-head">
+    <div class="floor" style="top:84%"></div><div class="horizon" style="top:84%"></div>
+    <div class="wrap">
+      <div class="crumbs">
+        <a href="/log/">work.log</a> / <span>{rollup.id} · monthly synthesis</span>
+      </div>
+      <h1 data-pagefind-body>{d.title}</h1>
+      <div class="art-meta">
+        <span><b><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time></b></span>
+        <span>{minutes} min read</span>
+        <span>{d.coverage.active_days}/{d.coverage.days_in_month} active days</span>
+        <span>{m.active_hours}h active</span>
+        <span>{m.sessions.total} sessions</span>
+        <span>{m.git.commits} commits</span>
+        <span>{m.github.prs_merged} PRs</span>
+        <ShortLinkChip url={shortLink.shortUrl} id="post-head-short-url" />
+      </div>
+      <div class="tags log-head-agents" aria-label="Surfaces covered this month">
+        <span class="tag">monthly synthesis</span>
+        {d.surfaces.map((s) => (
+          <span class={`agent-chip ${SURFACE_META[s].cls}`}>{SURFACE_META[s].label}</span>
+        ))}
+        {learnsCount > 0 && (
+          <span class="tag gold">+{learnsCount} /learn</span>
+        )}
+      </div>
+    </div>
+  </header>
+
+  <main class={`wrap art-grid${showToc ? '' : ' no-toc'}`}>
+    {showToc && (
+      <aside class="toc" aria-label="On this page">
+        <h6>// on this page</h6>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </aside>
+    )}
+    <article>
+      <section class="metrics-panel clip" aria-label="Monthly telemetry">
+        <div class="metrics-head">
+          <span>// month.metrics</span>
+          <span class="path">{rollup.id} · America/Chicago</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-k">coverage &amp; time</span>
+            <strong class="metric-v">{d.coverage.active_days}/{d.coverage.days_in_month}d · {m.active_hours}h</strong>
+            <span class="metric-sub">
+              {m.sessions.total} sessions · agy desk {m.sessions.agy_desktop} · cli {m.sessions.agy_cli}<br />
+              claude desk {m.sessions.claude_desktop} · cli {m.sessions.claude_cli}
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">execution loop</span>
+            <strong class="metric-v">{m.tool_calls.total.toLocaleString('en-US')} tools</strong>
+            <span class="metric-sub">
+              {m.prompts.toLocaleString('en-US')} prompts · {m.agent_steps.toLocaleString('en-US')} steps<br />
+              sh {m.tool_calls.shell} · edit {m.tool_calls.file_edits} · read {m.tool_calls.file_reads} · mcp {m.tool_calls.mcp} · web {m.tool_calls.web}
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">orchestration</span>
+            <strong class="metric-v">{m.orchestration.plan_handoffs} plans · {m.orchestration.subagents} subagents</strong>
+            <span class="metric-sub">
+              {m.orchestration.compactions} compactions ({m.orchestration.compactions_per_1k_steps}/1k steps) · {learnsCount} /learn
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">token economy</span>
+            <strong class="metric-v">{fmtCompactTokens(m.tokens.total)} ({m.tokens.cache_hit_pct}% cache)</strong>
+            <span class="metric-sub">
+              agy {fmtCompactTokens(m.tokens.agy_total)}<br />
+              claude {fmtCompactTokens(m.tokens.claude_total)}
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">git diff</span>
+            <strong class="metric-v">{m.git.commits} commits (+{m.git.lines_added.toLocaleString('en-US')} / -{m.git.lines_deleted.toLocaleString('en-US')})</strong>
+            <span class="metric-sub">
+              {m.git.files_changed.toLocaleString('en-US')} files · {m.git.public_commits} public · {m.git.private_commits} private{m.git.bot_commits > 0 ? ` · ${m.git.bot_commits} bot` : ''}
+            </span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">github flow</span>
+            <strong class="metric-v">{m.github.prs_merged} PRs merged</strong>
+            <span class="metric-sub">
+              {m.github.prs_closed} PRs closed · {m.github.issues_opened} issues opened · {m.github.issues_closed} closed
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {d.learnings.length > 0 && (
+        <section class="learn-box clip" aria-label="Agy /learn compounding ledger">
+          <h2>// agy /learn compounding ledger</h2>
+          <ul>
+            {d.learnings.map((item) => (
+              <li>
+                <span class="tag gold">{item.kind}</span>
+                <a class="learn-scope" href={`/log/${item.date}/`}>{item.date}</a>
+                <span class="learn-scope">{item.scope}</span>
+                <span class="learn-summary">{item.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {d.prior_experiments.length > 0 && (
+        <section class="watcher-box clip" aria-label="Prior month experiment grades">
+          <h2>// prior experiments graded</h2>
+          <ul>
+            {d.prior_experiments.map((exp) => (
+              <li>
+                <span class="tag">{exp.status}</span>
+                <span class="learn-scope">{exp.title}</span>
+                <span>{exp.metric}{exp.note ? ` — ${exp.note}` : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {d.experiments.length > 0 && (
+        <section class="experiments-box clip" aria-label="Next month workflow experiments">
+          <h2>// workflow experiments queued</h2>
+          <ul>
+            {d.experiments.map((exp) => (
+              <li>
+                <span class="tag">{exp.status}</span>
+                <span class="learn-scope">{exp.id}</span>
+                <span><strong>{exp.title}</strong> — {exp.metric}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div class="prose" data-post-body data-pagefind-body>
+        <Content components={mdxComponents} />
+      </div>
+
+      <div class="post-foot">
+        <div>
+          synthesized in <a href={`/log/#month-${rollup.id}`}>// work.log ({rollup.id})</a>
+          {d.coverage.idle_dates.length > 0 && <> · idle: {d.coverage.idle_dates.join(', ')}</>}
+        </div>
+        {d.tags.length > 0 && (
+          <div class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        )}
+      </div>
+
+      <PostCta title={`${rollup.id} · ${d.title}`} url={shortLink.shortUrl} />
+
+      <div id="comments" class="comments-zone">
+        <Giscus />
+      </div>
+
+      <nav class="pager" aria-label="More monthly syntheses">
+        {newer ? (
+          <a class="newer" href={rollupPath(newer)}>
+            <span>← newer synthesis ({newer.id})</span>
+            {newer.data.title}
+          </a>
+        ) : (
+          <a class="newer" href={`/log/#month-${rollup.id}`}>
+            <span>← daily logs ({rollup.id})</span>
+            Browse all {d.coverage.active_days} daily logs in {rollup.id}
+          </a>
+        )}
+        {older && (
+          <a class="next" href={rollupPath(older)}>
+            <span>older synthesis ({older.id}) →</span>
+            {older.data.title}
+          </a>
+        )}
+      </nav>
+    </article>
+  </main>
+  <PostEnhancements />
+</Base>

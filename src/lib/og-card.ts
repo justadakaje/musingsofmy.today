@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
-import { fmtDuration, SURFACE_META, type LogEntry } from './logs';
+import { fmtCompactTokens, fmtDuration, SURFACE_META, type LogEntry, type RollupEntry } from './logs';
 import { fmtDate, readMinutes, type Post } from './posts';
 import { SHOWS, SITE, sectionById, type SectionId } from '../site';
 
@@ -397,6 +397,30 @@ export async function renderLogOgPng(log: LogEntry): Promise<Buffer> {
       text: badgeParts.join(' · '),
       color: learns > 0 ? '#f5c95f' : '#67e8f9',
       border: learns > 0 ? 'rgba(224, 169, 59, 0.55)' : 'rgba(34, 211, 238, 0.5)',
+    },
+  });
+}
+
+export async function renderRollupOgPng(rollup: RollupEntry): Promise<Buffer> {
+  const d = rollup.data;
+  const m = d.metrics;
+  const learns = Math.max(m.orchestration.learns, d.learnings.length);
+  const badgeParts = [
+    `${d.coverage.active_days}/${d.coverage.days_in_month} DAYS`,
+    `${m.github.prs_merged} PRS`,
+  ];
+  if (learns > 0) badgeParts.push(`+${learns} /LEARN`);
+
+  return renderOgCardPng({
+    eyebrow: `// work.log · ${rollup.id} synthesis`,
+    laneColor: '#e0a93b',
+    title: d.title,
+    description: d.summary,
+    footerRight: `${rollup.id}  ·  ${m.active_hours}h active  ·  ${fmtCompactTokens(m.tokens.total)} tokens`,
+    rightBadge: {
+      text: badgeParts.join(' · '),
+      color: '#f5c95f',
+      border: 'rgba(224, 169, 59, 0.55)',
     },
   });
 }

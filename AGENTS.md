@@ -44,6 +44,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds, validates, then deploys `mai
 - 2026-11-28: Discovery & UX polish (mobile nav drawer, RSS discovery, series nav, code copy & heading anchors, 404 search), Section & Podcast RSS/Transcripts/JSON-LD, `/now/` & `/uses/` living pages, edge-cached Twitch Live Pulse (`/api/live`), IndexNow submission + strict CSP/`_headers`, and migration closeout (Waves 3–5).
 - 2026-11-29: ShortURLs via `kenhen.win/s/<code>` → `musingsofmy.today/s/<code>` (deterministic 4-char Base36 codes + optional frontmatter `short:` vanity aliases, `<link rel="shortlink">`, and header/CTA copy chips).
 - 2026-11-30: Dedicated `// work.log` (`src/content/logs/YYYY-MM-DD.mdx` -> `/log/`, `/log/YYYY-MM-DD/`, `/log/rss.xml`, `kenhen.win/s/log`) tracking Agy sessions, `/learn` codifications, Claude Code, Git/GitHub, and repo watchers; local harvesting script lives outside this public repo in `~/.gemini/config/skills/daily-work-log/`.
+- 2026-12-02: Monthly `// work.log` pattern syntheses (`src/content/rollups/YYYY-MM.mdx` -> `/log/YYYY-MM/`, `/og/log-YYYY-MM.png`, `kenhen.win/s/log-YYYY-MM`, `/log/rss.xml`) with structured `experiments[]` grading ledger.
 
 ### In flight (as of 2026-11-28)
 

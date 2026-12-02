@@ -8,7 +8,7 @@ import { loadRenderers } from 'astro:container';
 import { getContainerRenderer as mdxRenderer } from '@astrojs/mdx/container-renderer';
 import { render } from 'astro:content';
 import sanitizeHtml from 'sanitize-html';
-import { logPath, type LogEntry } from './logs';
+import { logPath, rollupPath, type LogEntry, type RollupEntry } from './logs';
 import { postPath, type Post } from './posts';
 import { mdxComponents } from '../components/mdx';
 import { SITE, sectionById } from '../site';
@@ -65,7 +65,7 @@ export interface BuildRssOptions {
 }
 
 async function renderEntryToRssHtml(
-  entry: Post | LogEntry,
+  entry: Post | LogEntry | RollupEntry,
   container: Awaited<ReturnType<typeof AstroContainer.create>>,
   site: URL,
 ): Promise<string> {
@@ -123,25 +123,55 @@ export interface BuildLogRssOptions {
   description: string;
   selfPath: string;
   logs: LogEntry[];
+  rollups?: RollupEntry[];
   site: URL;
 }
 
-export async function buildLogRssResponse({ title, description, selfPath, logs, site }: BuildLogRssOptions): Promise<Response> {
+export async function buildLogRssResponse({
+  title,
+  description,
+  selfPath,
+  logs,
+  rollups = [],
+  site,
+}: BuildLogRssOptions): Promise<Response> {
   const renderers = await loadRenderers([mdxRenderer()]);
   const container = await AstroContainer.create({ renderers });
-  const feedLogs = logs.slice(0, FEED_SIZE);
+  type FeedEntry =
+    | { kind: 'log'; entry: LogEntry }
+    | { kind: 'rollup'; entry: RollupEntry };
+  const combined: FeedEntry[] = [
+    ...logs.map((entry) => ({ kind: 'log' as const, entry })),
+    ...rollups.map((entry) => ({ kind: 'rollup' as const, entry })),
+  ]
+    .sort((a, b) => {
+      const diff = b.entry.data.date.valueOf() - a.entry.data.date.valueOf();
+      return diff !== 0 ? diff : b.entry.id.localeCompare(a.entry.id);
+    })
+    .slice(0, FEED_SIZE);
 
   const items = [];
-  for (const log of feedLogs) {
-    const content = await renderEntryToRssHtml(log, container, site);
-    const link = new URL(logPath(log), site).toString();
+  for (const item of combined) {
+    const content = await renderEntryToRssHtml(item.entry, container, site);
+    const link = new URL(
+      item.kind === 'rollup' ? rollupPath(item.entry) : logPath(item.entry),
+      site,
+    ).toString();
     items.push({
-      title: `${log.id} · ${log.data.title}`,
+      title:
+        item.kind === 'rollup'
+          ? `${item.entry.id} Synthesis · ${item.entry.data.title}`
+          : `${item.entry.id} · ${item.entry.data.title}`,
       link,
-      pubDate: log.data.date,
-      description: log.data.summary,
+      pubDate: item.entry.data.date,
+      description: item.entry.data.summary,
       content,
-      categories: ['work.log', ...log.data.surfaces, ...log.data.tags],
+      categories: [
+        'work.log',
+        ...(item.kind === 'rollup' ? ['monthly-synthesis'] : []),
+        ...item.entry.data.surfaces,
+        ...item.entry.data.tags,
+      ],
       customData: `<guid isPermaLink="true">${link}</guid><dc:creator><![CDATA[${SITE.author}]]></dc:creator>`,
     });
   }
