@@ -1,0 +1,564 @@
+00:00:00 Imagine you're driving down the highway at like 60 miles an hour, right?
+00:00:04 Okay.
+00:00:05 And suddenly, just completely without warning, your entire dashboard goes completely black.
+00:00:10 Oh, wow.
+00:00:10 Yeah. Like, your speedometer is gone, fuel gauge is dead, all the warning lights are dark.
+00:00:15 You are entirely, completely blind to the status of your own vehicle.
+00:00:20 That is terrifying.
+00:00:20 It is.
+00:00:21 Now, take that exact feeling of just, you know, sudden stomach-dropping panic and scale it way, way up.
+00:00:27 Imagine you are managing 3,500 commercial airplanes.
+00:00:32 And moving at 500 miles an hour.
+00:00:34 Exactly. Carrying hundreds of thousands of souls.
+00:00:37 And that exact same dashboard goes black.
+00:00:41 Because that is exactly what happened to the United States National Airspace on November 13th.
+00:00:46 Welcome back to Runtime Reality.
+00:00:49 Glad to be back.
+00:00:50 Today we are bringing you exactly what we promised last time.
+00:00:54 Let's officially unpack the title for today's discussion.
+00:00:56 Get used to it, part two. The logs they couldn't get, zero CIOs, and two stories on El Dorado.
+00:01:03 It is, um, it's a heavy title for an incredibly heavy situation.
+00:01:08 Yeah, it really is.
+00:01:09 And honestly, the sheer volume of revelations that have poured out of Capitol Hill over the last 48 hours, it has completely reshaped our understanding of that Friday afternoon.
+00:01:17 Absolutely. And, you know, I want to set my stance right out of the gate here because I've spent the last two days just pouring over these testimonies.
+00:01:25 I'm sure.
+00:01:26 Looking at the network maps, reading the architectural briefs, and I have to be honest with you, I actually completely understand the government's sense of absolute urgency here.
+00:01:36 Really?
+00:01:36 Yeah, I actually sympathize with the FAA and the Department of Transportation on this one.
+00:01:40 I mean, we are dealing with a legacy 1980s copper TDM network, TDM, that is literally decaying before our eyes.
+00:01:50 Well, the decaying part is definitely true.
+00:01:52 Right. And you can't just patch a 40-year-old physical copper cable. It breaks when it breaks.
+00:01:57 And, you know, people are furious that contractors are essentially running the FTI, the FTI.
+00:02:04 Yeah, they are.
+00:02:04 But those contractors are literally the only ones left with the legacy networking expertise to keep this zombie system alive.
+00:02:13 I mean, sure, it's a very niche skill set at this point.
+00:02:15 Exactly. And we saw this panic in the media about the new AI-driven smart system being the culprit.
+00:02:21 Transcription by CastingWords
+00:02:51 I really do. The urgency of replacing legacy copper is real, and the technical debt the FAA is carrying is just astronomical at this point.
+00:02:59 Exactly.
+00:02:59 But, and this is a massive but, if we actually look at the receipts, the verbatim sworn congressional testimony, the strict timestamps of what actually happened on the ground on November 13th, a completely different reality emerges.
+00:03:15 How so?
+00:03:15 We are not just talking about old cables failing. We are talking about a two-plus-minute
+00:03:21 cascading failure that effectively blinded the national airspace, followed by four agonizing
+00:03:27 hours just to isolate a single-edge router in Arkansas. The justification of, you know,
+00:03:32 we need more money to fix old tech kind of falls apart when you look at the fundamental
+00:03:36 engineering governance. Especially when we contrast the FAA's really blind response
+00:03:43 with a gold standard modern engineering audit, like Microsoft's EX1550543 final post-incident
+00:03:51 review, which actually came out the exact same week.
+00:03:54 Yeah, that contrast is pretty brutal.
+00:03:56 It is. The issue isn't just the age of the network. It's the absolute lack of control over it.
+00:04:01 And this is exactly why we need to dig into this today. I know you have a very specific thesis
+00:04:06 on what these hearings actually proved, and I want to hear it before we start tearing into the
+00:04:10 timeline.
+00:04:10 Right, so here is the core thesis we are going to earn over the next hour.
+00:04:14 Keep this in your mind as we go through the evidence.
+00:04:16 Lay it on me.
+00:04:18 Money buys routers and radar, never change safety.
+00:04:22 Owning neither the logs, testbed, nor a confirmed CIO yields incompatible stories for a four-hour delay and a November 9, 2009 repeat.
+00:04:32 Wow.
+00:04:33 Owning neither the logs, the testbed, nor a confirmed CIO.
+00:04:37 Exactly.
+00:04:37 Okay, let's unpack that, starting with how we even got this information.
+00:04:40 Because, you know, to understand the gravity of this, you have to understand the political theater that was supposed to happen first.
+00:04:46 The expected joint panel.
+00:04:47 Right. Everyone in the aviation and tech industry fully expected Department of Transportation Secretary Sean P. Duffy and FAA Administrator Bryan Bedford to sit side by side at a joint panel on December 2nd.
+00:05:00 Right. They were supposed to answer together for the November 13 nationwide ground stop.
+00:05:06 It was billed as this, like, united front to explain to the American public exactly why the sky was closed.
+00:05:12 But that is explicitly not what happened. We didn't get a joint panel at all.
+00:05:16 Not even close.
+00:05:17 Instead, we got two completely separate solo hearings on two different days in two entirely different chambers of Congress.
+00:05:24 Yeah, which changes the dynamic completely.
+00:05:26 Completely.
+00:05:27 On December 1, Administrator Bedford appeared completely alone before the House Aviation Subcommittee for an exhausting 3 hours and 35 minutes.
+00:05:35 That is a marathon.
+00:05:37 And then the very next day, December 2, Secretary Duffy sat alone before the Senate Aviation Subcommittee for 1 hour and 57 minutes.
+00:05:45 And the separation of those hearings is crucial because of the massive, massive divide between what they submitted in writing versus what they admitted out loud under pressure.
+00:05:54 Right, the written statements were a joke.
+00:05:56 Literally.
+00:05:57 Yeah.
+00:05:58 If you were a citizen who just went online to read their prepared written testimonies,
+00:06:02 you would have absolutely no idea what caused the November 13 ground stop.
+00:06:06 Nothing.
+00:06:07 Zero details.
+00:06:08 Zero.
+00:06:09 Neither written statement disclosed a single technical root cause.
+00:06:13 There were no IP addresses, no configuration faults, no incident summaries.
+00:06:18 They just talked generically about the challenges of aging systems and touted their modernization metrics.
+00:06:23 Exactly.
+00:06:24 Every single explosive revelation, all the technical details we're about to tear into,
+00:06:29 had to be painstakingly extracted under live, sworn Q&A by lawmakers.
+00:06:34 Pulled teeth.
+00:06:35 Yes. And the mystery that just looms over this entire discussion,
+00:06:39 the massive gap we need to thread through today, is the isolation timeline.
+00:06:43 The four hours.
+00:06:44 Right. It took four hours and two minutes to isolate a single remote router in El Dorado,
+00:06:49 Arkansas. That is a delay that Secretary Duffy himself ended up branding on the record as
+00:06:54 TRACONs ERAM
+00:07:24 Who Gave the Kid the Keys in the First Place?
+00:07:26 That is the perfect analogy for these two hearings. It really is.
+00:07:30 And to understand just how contradictory their stories are,
+00:07:33 we need to methodically lock down the indisputable facts of the November 13 timeline.
+00:07:38 Let's do it. Walk me through the actual forensics.
+00:07:40 We need the forensic reality.
+00:07:42 These are the parameters neither man disputes.
+00:07:44 At 2.40 p.m. Eastern Time, an L3Harris contractor powers on a brand new Juniper router in El Dorado, Arkansas.
+00:07:53 Okay, let's pause there just for a second and provide the context, because this wasn't some wild, completely untested experiment.
+00:08:00 Right, it was part of a rollout.
+00:08:01 This was the 69th Juniper router they were installing as part of the upgrade path.
+00:08:06 The previous 68 installations had succeeded without a single hitch.
+00:08:10 Yep.
+00:08:11 And six of those prior routers shared this exact same configuration profile.
+00:08:16 So, to the engineers on the ground, this probably looked like a standard rubber stamp deployment.
+00:08:19 Right.
+00:08:19 Right. But it was plugged in during peak Friday afternoon flying hours.
+00:08:24 Yeah, that's the kicker.
+00:08:25 At 2.40 p.m., there are roughly 3,500 aircraft airborne across the domestic United States.
+00:08:31 Just a massive amount of traffic.
+00:08:33 And within one hour of that router powering on, packet flooding begins destabilizing the telemetry across the network.
+00:08:40 Specifically, 17 of the 22 Air Route Traffic Control Centers, or ARTCCs, begin losing their feeds.
+00:08:48 And let's remind everyone what an ARTCC is, because it's not just a control tower at an airport, right?
+00:08:54 No, no, they are massive.
+00:08:55 Right, an ARTCC is a massive regional facility that guides planes when they are cruising at high altitudes between airports.
+00:09:02 They are the macro managers of the sky.
+00:09:04 Exactly.
+00:09:05 If you lose one, you have a regional crisis.
+00:09:08 If 17 out of 22 start buckling simultaneously, you have a catastrophic national blinding event.
+00:09:15 Precisely.
+00:09:15 The data feeds getting flooded meant controllers were losing radar tracking, flight plan data, altitude telemetry, everything.
+00:09:22 They were looking at degrading screens.
+00:09:24 So, at 3.53 p.m., the FAA makes the historic call to issue a nationwide domestic ground stop.
+00:09:31 They just pull the plug on the sky.
+00:09:34 They instruct controllers to safely land the planes that are in the air, but absolutely nothing new is allowed to take off.
+00:09:40 The entire system is frozen.
+00:09:42 Okay.
+00:09:42 Now, from that 3.53 p.m. ground stop, it takes until 6.42 p.m. before the faulted traffic from that El Dorado router and a secondary block from a device in Amarillo, Texas, by the way, is finally blocked from the network.
+00:09:56 Okay, let's just do the math on that for everyone because it's crazy.
+00:10:00 That is a gap of four hours and two minutes from the moment the router was powered on at 2.40 p.m. to the moment it was finally isolated at 6.42 p.m.
+00:10:10 4 hours to find a digital leak and apply a tourniquet. That is insane.
+00:10:17 It is exactly, as Duffy said, a failure of Networking 101.
+00:10:22 And finally, at 8.15pm, the ground stop is lifted. But, I mean, the damage is completely done.
+00:10:28 Oh, absolutely.
+00:10:28 The fallout is staggering. 18,000 to over 20,000 flights delayed or cancelled over the weekend.
+00:10:36 Unbelievable.
+00:10:36 1.5 million travelers stranded in airports, on tarmacs, in hotels.
+00:10:42 And the economic hit to airlines and commerce is estimated at roughly $2 billion.
+00:10:48 Okay, so that is the locked timeline.
+00:10:50 2.40 p.m. power on, 3.53 p.m. ground stop, 6.42 p.m. isolation, 8.15 p.m. lift.
+00:10:57 Right.
+00:10:58 Now we get to the incompatible root causes because this is where the stories wildly diverge.
+00:11:04 They really do.
+00:11:04 When Administrator Bedford sits before the house on December 1, he blames this entire chain of events on a failed installation attempt from weeks earlier, specifically on October 21st.
+00:11:15 Okay, keep that date in mind.
+00:11:16 Right. He claims under oath that during that October 21st attempt, the primary fiber optic line in El Dorado was faulted.
+00:11:23 So when the technician came back on November 13, the router wouldn't configure properly on the modern fiber.
+00:11:29 Right. So what does he say happened?
+00:11:31 Bedford says the technician tried to force it through, which caused the system to fail over onto a backup legacy copper TDM line.
+00:11:40 According to Bedford, this failover ignited a firestorm of data flooding across the legacy network.
+00:11:47 Okay, we really need to explain why that physical mechanism matters.
+00:11:50 In networking, fiber optic lines can handle massive gigabit streams of data simultaneously.
+00:11:55 Right, they're huge.
+00:11:56 Legacy Copper TDM, TDM, is essentially a 1980s technology that slices data into tiny, strict time slots over copper wire.
+00:12:06 It has incredibly low bandwidth compared to fiber.
+00:12:09 It's ancient.
+00:12:09 Exactly. So Bedford is arguing that a modern router tried to shove a fire hose of modern network traffic through a copper drinking straw.
+00:12:17 And that bottleneck caused a massive traffic jam that rippled backward through the entire system, creating his firestorm.
+00:12:23 Right. It's a very specific, physical, hardware-driven explanation.
+00:12:28 A technician physically forcing a broken fiber connection onto a copper backup,
+00:12:33 overwhelming the physical capacity of the wire.
+00:12:35 Right.
+00:12:35 But wait. Just 24 hours later, Secretary Duffy sits before the Senate.
+00:12:40 And he tells a completely different story.
+00:12:42 Completely different.
+00:12:43 Duffy explicitly states that the hardware was perfectly fine.
+00:12:47 He gives a completely different date for the previous failed install, October 25th, not October 21.
+00:12:52 Yep.
+00:12:52 And he completely contradicts the physical mechanism.
+00:12:56 Duffy doesn't blame copper wire bottlenecks at all.
+00:12:58 He blames a pre-configured edge multicast loop.
+00:13:02 Okay, let's translate that for you because a multicast loop is a software configuration error, not a broken cable.
+00:13:08 Right, it's totally different.
+00:13:09 Imagine you set up two PA loudspeakers facing directly at each other and you drop a microphone right in the middle.
+00:13:14 The sound from one speaker goes into the mic, comes out the other speaker, goes back into the mic and loops.
+00:13:19 Oh, that awful screeching sound.
+00:13:21 Exactly. It amplifies instantly until it blows out the system with a deafening screech.
+00:13:26 That is a feedback loop.
+00:13:28 In networking, multicast is a way to broadcast one packet of data to many destinations at once.
+00:13:34 Okay.
+00:13:35 Duffy testified that this router was pre-configured in Ohio before it was even shipped to Arkansas.
+00:13:40 And the configuration was flat out wrong.
+00:13:43 It was essentially shouting data back at itself, multiplying the traffic exponentially until it choked the entire national network.
+00:13:50 Wait, hold on.
+00:13:50 I need to stop and highlight this because it is driving me completely crazy.
+00:13:54 Go for it.
+00:13:55 Bedford is saying a technician forced a broken fiber cable onto a copper backup on site,
+00:14:00 which is a physical hardware failover issue.
+00:14:03 Yes.
+00:14:04 Duffy is saying the hardware was perfectly fine and it was a software routing loop hard-coded back in Ohio.
+00:14:10 Yes.
+00:14:10 Those are physically, technically, mutually exclusive realities.
+00:14:14 How can the two highest aviation officials in the country, the heads of the FAA and DOT, testify under oath 24 hours apart and not even agree on whether this was a hardware bottleneck or a software loop?
+00:14:26 That is the multi-billion dollar question.
+00:14:28 It's insane.
+00:14:29 How do they not know the reality of their own infrastructure failure?
+00:14:33 And if we connect this to the bigger picture, it leads us directly to the most shocking revelation of the Senate hearing.
+00:14:39 Which is?
+00:14:40 They don't have their story straight because they do not have the data.
+00:14:44 Oh, right.
+00:14:46 Under oath, Secretary Duffy was pressed by senators on why there was so much confusion,
+00:14:50 why it took four hours to find the router, and why they couldn't just look at the system telemetry.
+00:14:55 Yeah.
+00:14:56 And Duffy admitted that the FAA and DOT, quote, don't have the logs because they own it.
+00:15:02 They being L3Harris.
+00:15:04 Yeah.
+00:15:04 The defense contractor that has run the FAA's telecommunications infrastructure for over two decades.
+00:15:09 Yes.
+00:15:09 Duffy testified that L3Harris owns the physical network.
+00:15:13 They operate the network, and they hold exclusive custody of the monitoring tools.
+00:15:17 Wow.
+00:15:18 When the United States government asked for the November 13 error logs to figure out why the national airspace crashed, the contractor literally did not hand them over.
+00:15:27 I mean, if you have ever tried to troubleshoot your home Wi-Fi when your internet goes down, what is the first thing you do?
+00:15:33 Look at the logs.
+00:15:34 Exactly. You log into the router, you look at the event logs, you see what failed.
+00:15:37 Now, imagine trying to troubleshoot a blackout of the entire U.S. airspace, and when you ask for the router logs, a corporate contractor tells the federal government, no, you can't look at those. They belong to us.
+00:15:50 It's wild.
+00:15:50 That is exactly the position the DOT found itself in. I remember watching the hearing, and Duffy was visibly frustrated. He literally says out loud into the microphone, what are we hiding in the logs, too, by the way? What won't they show us?
+00:16:03 Yeah, he was practically yelling.
+00:16:04 He escalated it right there on December 2nd. He formally referred L3Harris to the Department
+00:16:11 of Transportation's Inspector General, the OIG, accusing the contractor of withholding
+00:16:16 critical data and having woefully insufficient network monitoring.
+00:16:19 But the story doesn't end there, because L3Harris didn't just stay quiet and take the punch.
+00:16:24 No, they absolutely did not. L3Harris pointed back to a very aggressive public rebuttal they
+00:16:29 actually published on November 14, the very day after the outage. The contractor completely
+00:16:34 L3Harris Peraton Thales TRACONs ERAM
+00:17:04 The Deeper Systemic Technical Failure Here is the Absence of a Published IP Isolation Runbook
+00:17:14 Okay, let's break that down for the listeners.
+00:17:16 What is an IP Isolation Runbook and why is it so critical here?
+00:17:19 A runbook is a set of predefined standardized procedures that engineers follow when a specific system fails.
+00:17:25 It's the emergency manual.
+00:17:27 Like standard operating procedures.
+00:17:29 Exactly.
+00:17:29 Exactly. If a node on a network starts flooding the system with garbage data,
+00:17:33 a proper IP isolation runbook tells the automated systems or the engineers
+00:17:37 exactly how to instantly quarantine that specific IP address without shutting down the rest of the
+00:17:42 network. It's like having the architectural blueprints of a skyscraper so that if one pipe
+00:17:48 bursts on the 40th floor, you know exactly which single valve to turn off in the basement rather
+00:17:53 than shutting off the water to the entire city block. That makes perfect sense. But because the
+00:17:58 The FAA doesn't own the network. They don't have the blueprints. We have a four-hour delay to isolate a bad router. And to this day, neither the exact configuration diff, the actual lines of code that changed and caused the loop, nor the error logs themselves have been made public.
+00:18:15 Still.
+00:18:16 The engineering community inside and outside the government is effectively in the dark.
+00:18:20 And think about the sheer danger of that operating model.
+00:18:23 It's insane.
+00:18:23 Yeah, the government outsources the literal digital nervous system of the national airspace.
+00:18:29 They let a contractor build it, run it, and monitor it.
+00:18:33 And when that nervous system collapses and planes are grounded nationwide,
+00:18:36 the government is locked out of the telemetry.
+00:18:39 The Secretary of Transportation has to publicly beg a contractor for the error logs.
+00:18:45 And then when he doesn't get what he wants, he calls the Inspector General.
+00:18:48 It's a governance nightmare.
+00:18:49 You can't fix an infrastructure culture if you are flying blind during a crisis.
+00:18:54 And you can't separate planes if you don't know why the radar went dark.
+00:18:58 And if you think the lack of logs is concerning, the philosophy on human oversight is even more alarming.
+00:19:04 Oh man, yeah.
+00:19:05 During the House hearing, Administrator Bedford was pressed heavily on why there weren't any FAA technicians monitoring the L3Harris contractor during the installation in Arkansas.
+00:19:15 Right.
+00:19:15 This was a critical upgrade to a live network during peak hours.
+00:19:20 Yeah, Representative Greg Stanton really went after him on this point.
+00:19:24 He asked why FAA staff didn't assure the L3Harris engineer did basic risk checks before powering up the router.
+00:19:32 And Bedford's defense was just jaw-dropping.
+00:19:35 It was.
+00:19:35 He testified, technicians aren't required to be there.
+00:19:38 He argued that because it's L3Harris-owned equipment, FAA technicians aren't trained on the specific hardware, so there is, quote, very little value added in having government oversight on site.
+00:19:50 Very little value added in watching a guy plug into the national airspace system.
+00:19:55 Yeah. And when Representative Stanton asked him a direct yes or no question, would Bedford commit to restoring an over-the-shoulder monitoring role for FAA technicians moving forward, Bedford explicitly refused.
+00:20:07 He did.
+00:20:08 He fundamentally defended the absence of government technical oversight on the contractor.
+00:20:16 He's arguing that the government has no business looking over the shoulder of the people touching the live network.
+00:20:22 And this culture of deliberate tech blindness connects directly to the empty chairs at the top of these agencies.
+00:20:27 It absolutely does.
+00:20:29 Senator Duckworth interrogated Secretary Duffy on this very point during the Senate hearing.
+00:20:33 It turns out that right now, as they manage a multi-billion dollar tech crisis, neither the Department of Transportation nor the FAA currently has a permanent confirmed chief information officer.
+00:20:45 Which is just wild to me.
+00:20:46 It's insane.
+00:20:47 The CIO role for both of these massive federal agencies is being juggled by one person, Sue Lake, and she is triple-hatted right now.
+00:20:55 Triple-hatted?
+00:20:56 Her actual job is the chief AI officer, but she is simultaneously serving as the acting CIO for the DOT.
+00:21:03 and the acting CIO for the FAA.
+00:21:06 So three massive jobs.
+00:21:07 Three.
+00:21:08 For one person.
+00:21:09 Three that are, they can, they, you have a $50.1 billion IT modernization project on
+00:21:17 the table, arguably the most complex software and hardware change management project in
+00:21:22 the federal government right now.
+00:21:23 Right.
+00:21:24 And the top technology seat is a part-time acting gig for someone who already has another
+00:21:28 massive full-time job.
+00:21:30 Which brings us to Secretary Duffy's ultimate defense.
+00:21:32 And this was something he reportedly told Senator Duckworth privately, and then he repeated it publicly under oath.
+00:21:38 Oh, I know the quote.
+00:21:39 Right.
+00:21:39 Yeah.
+00:21:40 He said, quote, the FAA is not a networking company. We don't build networks. We separate planes. Unquote.
+00:21:47 I mean, let's use an analogy for how absurd that sounds in 2026.
+00:21:52 Please do.
+00:21:52 That is like JPMorgan Chase or Bank of America having a massive data breach, losing billions of dollars, and the CEO going before Congress and saying,
+00:22:02 Look, we aren't a cybersecurity company. We don't build firewalls. We just hold money.
+00:22:07 That is exactly what it sounds like.
+00:22:09 You can't do your core mission in 2026 without owning and understanding your digital nervous system.
+00:22:15 The planes are separated by humans looking at screens, but those screens are populated by data fed through routers.
+00:22:21 Exactly.
+00:22:21 You literally cannot separate planes if the network feeding the radar data collapses.
+00:22:26 Right. Separating planes in the modern era fundamentally requires running a flawless, resilient network.
+00:22:32 You cannot decouple the physical aviation mission from the digital technology that enables it.
+00:22:37 No, you can't.
+00:22:38 And what's terrifying is that the FAA hasn't learned this lesson, even though it's been taught to them before in the exact same way.
+00:22:45 Wait, what do you mean?
+00:22:46 During the House hearings, Administrator Bedford played the historical card.
+00:22:50 And it was a devastating, self-inflicted wound.
+00:22:53 He brought up November 9, 2009.
+00:22:57 17 years ago.
+00:22:58 17 years ago, an almost identical router failure brought the national airspace system to its knees.
+00:23:04 Identical.
+00:23:05 Yes.
+00:23:06 An edge device flooded the core network, taking down the ARTCCs.
+00:23:11 Bedford admitted under oath that the administrative and technical procedures implemented after that 2009 incident, quote, have not been effective.
+00:23:19 So we have a repeat of a nationwide catastrophe from nearly two decades ago.
+00:23:23 The exact same failure mode.
+00:23:25 The exact same one.
+00:23:26 And it forces you to ask, how does a brand new Juniper router, pre-configured in Ohio, get deployed to the edge of the live network in Arkansas without rigorous simulation?
+00:23:37 Right.
+00:23:38 How do you not test this exact configuration in a sandbox, push it to its breaking point, and ensure it won't trigger a multicast loop before you plug it into the live production system on a Friday afternoon with 3,500 planes in the sky?
+00:23:50 That is exactly what Senator Andy Kim asked of Duffy, and Duffy's admission was glaring.
+00:23:58 What did he say?
+00:23:59 The FAA has this incredibly prestigious, massive facility called the William J. William J. Hughes Technical Center in New Jersey.
+00:24:05 Oh, right, the Hughes Center.
+00:24:07 It's supposed to be their ultimate proving ground, the place where aviation technology is validated.
+00:24:12 But Duffy admitted that they do zero core networking tests there.
+00:24:16 Zero.
+00:24:16 0. They strictly test radars, radio frequencies, and surface awareness systems. For the underlining
+00:24:22 network hardware, the routers, the switches, the protocol converters, they rely blindly on the
+00:24:28 contractor. Unbelievable. The government has no internal testbed to validate the network
+00:24:33 configurations that L3Harris pushes out. So they are letting the contractor grade their own homework
+00:24:39 on a live network with lives on the line. That is exactly what is happening.
+00:24:44 Okay, we need to unpack the reality of what is currently carrying this network while we
+00:24:49 wait for this modernization. Because Bedford and Duffy are both pushing hard to move everything
+00:24:54 to fiber optics.
+00:24:54 Yes, that's the big push.
+00:24:56 But the looming threat, the sword hanging over the system, is the old copper. Bedford
+00:25:00 admitted that while over 70% of the network has been successfully moved to fiber, there
+00:25:05 are still 1,500 active legacy copper links out of the original 5,200.
+00:25:10 And that transition from copper to fiber is currently running $1 billion over budget.
+00:25:15 A billion dollars over budget, and it is severely, dangerously delayed.
+00:25:19 Very delayed.
+00:25:20 Because the old copper lines can't talk directly to the new digital systems,
+00:25:24 they require specialized hardware called analog-to-digital protocol converters to bridge the gap.
+00:25:29 Right.
+00:25:30 Bedford mentioned during his testimony that they recently lost access to 1,500 of these specific protocol converters.
+00:25:36 And the reason why is crazy.
+00:25:38 It is, because the power supplies for those converters were manufactured in a country that
+00:25:42 was just put on a banned import list by the U.S. government three months ago.
+00:25:46 So they literally cannot legally acquire the hardware parts needed to convert the
+00:25:49 old copper to the new digital system.
+00:25:51 They are completely stuck in limbo.
+00:25:53 And the full replacement contract, the new AT&T FENS network,
+00:25:56 which stands for FENS, meant to replace the L3Harris FTI network,
+00:26:02 isn't slated to be fully operational until December 2028.
+00:26:05 Which means the FAA is flying blind on decaying legacy copper for at least two more years.
+00:26:11 At least.
+00:26:12 They are doing it without an internal testing lab to validate the network hardware,
+00:26:16 without a published runbook for IP isolation, and without a permanent
+00:26:20 chief information officer to steer the ship.
+00:26:22 That is the true reality of the risk profile facing the airspace today.
+00:26:25 You'd think that flying blind without logs and admitting that your oversight
+00:26:30 procedures from 2009 failed would prompt an immediate halt to spending.
+00:26:34 You would think.
+00:26:34 You would think Congress would demand a freeze until governance is established, but instead the exact opposite happened.
+00:26:41 Which brings us to the $50.1 billion elephant in the room.
+00:26:45 Yes, the budget.
+00:26:46 And part of that astronomical ask involves this new smart system.
+00:26:51 We need to break down the smart bake-off because there has been a lot of heat, a lot of rumors on aviation forums about whether this new AI tool actually caused the November 13 outage.
+00:27:01 Let's inject some factual architecture into that rumor.
+00:27:04 The Smart Program, which stands for Strategic Management of Airspace, Routes, and Trajectories,
+00:27:12 is an $875 million contract. It's essentially an advanced AI routing tool. So far, they've spent
+00:27:20 about $30 million of that total. The FAA ran a massive eight-vendor bake-off in a live lab
+00:27:26 environment to choose the provider. And who won? The winner was a relatively new company called
+00:27:32 Air Space Intelligence, or ASI, and they beat out major legacy players like Thales and even
+00:27:39 Palantir, who Administrator Bedford personally invited to compete.
+00:27:43 But the controversy isn't just who won, right? It's how fast it was deployed.
+00:27:47 Exactly.
+00:27:48 The FAA expanded this ASI smart system nationwide after only 50 days of what was supposed to be a
+00:27:54 strict 90-day testing window.
+00:27:56 They cut the testing window almost in half.
+00:27:58 They pushed it to all 22 ARTCCs just days before the ground stop.
+00:28:04 So when the system crashed, lawmakers naturally asked,
+00:28:07 does this rushed 50-day AI deployment cause the multicast loop?
+00:28:12 Administrator Bedford's defense on this specific point was adamant
+00:28:15 and architecturally sound, to be fair.
+00:28:18 Okay, what did he say?
+00:28:18 He testified that SMART is currently strictly in a validation mode.
+00:28:23 It is physically and logically disconnected from the STARS and ERAM systems,
+00:28:27 which are the core safety radars that controllers use to separate planes.
+00:28:31 Ah, so it's air-gapped.
+00:28:32 Exactly.
+00:28:33 SMART is essentially just an optimization tool,
+00:28:36 working on the side with airlines to find better, more fuel-efficient routes.
+00:28:40 It does not talk to the planes,
+00:28:42 and it cannot inject data into the controller's safety screens.
+00:28:45 That's a crucial detail.
+00:28:46 It won't be integrated into the actual safety systems
+00:28:49 until the Flight Management Data Services, or FMDS, rollout,
+00:28:52 which isn't scheduled until late 2027 or early 2028.
+00:28:56 Okay, so from a pure networking architecture standpoint, SMART did not cause the ground stop. It was air-gapped from the radar.
+00:29:03 Correct.
+00:29:03 But the oversight issue, the culture of rushing things, remains glaring. When lawmakers asked for the actual success metrics from those first 50 days, the hard data that justified rolling an AI tool out nationwide a month early, zero metrics were provided to Congress.
+00:29:19 They had nothing to show.
+00:29:20 They just said, essentially, it works, trust us, which feeds directly into the massive funding anomaly.
+00:29:26 Let's talk about the $50.1 billion because the math here is just staggering.
+00:29:31 This is where the governance gap stops being a theoretical engineering problem and becomes a massive fiscal reality.
+00:29:38 Yeah.
+00:29:39 On November 12th, the day before the outage, the Department of Transportation submitted a budget request for $30.1 billion for infrastructure overhaul.
+00:29:48 Right.
+00:29:48 5 days later, immediately after the outage, that request jumped by $20 billion.
+00:29:55 The new ask was $50.1 billion.
+00:29:58 A $20 billion increase in 5 days.
+00:30:01 5 days.
+00:30:02 Representative Chuy García pressed Administrator Bedford on this during the House hearing.
+00:30:06 He looked at him and essentially asked,
+00:30:08 how does a budget spike by $20 billion in less than a week?
+00:30:11 What are you buying now that you weren't buying on Monday?
+00:30:14 And do you remember Bedford's answer?
+00:30:15 Yes, I do. Bedford's literal answer, under oath, to a sitting congressman was,
+00:30:21 that is above my pay grade, sir.
+00:30:24 The administrator of the Federal Aviation Administration claiming a $20 billion budget
+00:30:28 variance is above his pay grade is just a stunning abdication of leadership.
+00:30:33 It is wild.
+00:30:34 And this is where Senator Duckworth brought in the devastating reality check from the
+00:30:38 Government Accountability Office, the GAO.
+00:30:40 What did the GAO find?
+00:30:42 Congress had previously given the FAA a $12.5 billion down payment specifically for
+00:30:48 modernization. The GAO audited that money and found that out of that $12.5 billion,
+00:30:53 $4.5 billion is obligated to contracts, but only $1.1 billion has actually been spent and
+00:30:59 implemented. So they have spent less than 9% of the money they already have, but they are asking
+00:31:04 The GAO audit found that the FAA has zero reliable lifecycle cost estimates for the
+00:31:14 new system.
+00:31:16 They literally don't know what it will cost to maintain it once it's built.
+00:31:20 And worse, the GAO found the FAA is currently tracking 11,389 unintegrated project schedules.
+00:31:28 Over 11,000 schedules that do not talk to each other.
+00:31:31 How does a single agency even generate 11,000 separate schedules?
+00:31:35 It's impossible to manage.
+00:31:36 You have an agency asking for $50 billion while simultaneously lacking a master schedule,
+00:31:42 lacking a lifecycle cost estimate, lacking a permanent CIO to manage the tech,
+00:31:47 and the leader is claiming that a $20 billion budget jump is above his pay grade.
+00:31:52 It is astonishing.
+00:31:54 It is a textbook generational failure of change management and IT governance.
+00:31:58 And to show exactly what proper tech governance looks like, we need to contrast the FAA's missing logs and opaque processes with the gold standard of transparency.
+00:32:08 Right, because they weren't the only ones who went down that week.
+00:32:10 Exactly. Because the FAA wasn't the only entity to suffer a massive global outage that same week.
+00:32:17 Now, it was a brutal week for tech infrastructure. We have to talk about Microsoft because their response to the EX1550543 incident is exactly how this should be handled.
+00:32:28 It is the masterclass in accountability.
+00:32:30 It really is.
+00:32:32 Microsoft suffered a staggering 23-hour and 50-minute outage that impacted their massive 430 million user base for Microsoft 365.
+00:32:42 Massive.
+00:32:42 Emails, Teams, SharePoint, all degraded or down.
+00:32:47 But instead of hiding behind a contractor or claiming it was above their pay grade, Microsoft published a highly detailed final post-incident review, or PIR.
+00:32:56 All right.
+00:32:56 They didn't just apologize. They pinpointed the exact technical mechanism.
+00:33:02 They revealed it was a dormant gateway lock contention defect that was accidentally deployed in a code update back in July 2026.
+00:33:10 Let's explain what gateway lock contention is because it's brilliant in its transparency.
+00:33:16 Yeah, go for it.
+00:33:16 A gateway is like a turnstile at a subway station. Millions of users are trying to swipe their tickets to get into Microsoft 365.
+00:33:22 A lock contention means two different automated processes tried to grab the exact same turnstile at the exact same millisecond.
+00:33:30 Right.
+00:33:31 And instead of one yielding, they both froze, locking the turnstile permanently.
+00:33:36 Microsoft explained that this bug sat latent, totally dormant, for months.
+00:33:41 Since July.
+00:33:41 Yes. It only triggered when a separate failover event in Microsoft Teams caused a sudden, massive spike in traffic during peak North American load hours, causing all the turnstiles to lock up at once.
+00:33:52 Microsoft owned the failure completely.
+00:33:55 They published the exact technical mechanism for the public to scrutinize.
+00:33:58 They laid it all bare.
+00:33:59 And more importantly, they publicly committed to four major architectural fixes, including cross-region cascade isolation, which prevents a failure in one region from spilling into another, and workload-specific gateway pools.
+00:34:11 And they slated those fixes for specific trackable dates, Q4 of 2026 and Q1 of 2027.
+00:34:18 That is accountability.
+00:34:19 That is how you rebuild trust.
+00:34:21 Now, contrast Microsoft's transparency with the silent sector.
+00:34:25 The banks.
+00:34:26 Chase Bank suffered an 8-9 hour outage on November 16, locking millions out of their accounts.
+00:34:32 Apple had a massive outage, taking down consumer retail and corporate systems on November 17.
+00:34:38 Both of those multi-trillion dollar companies remain entirely silent.
+00:34:42 Silent.
+00:34:43 Zero public post-incident reviews.
+00:34:45 No explanation of the mechanisms.
+00:34:47 Just services are restored.
+00:34:48 Thank you for your patience.
+00:34:49 It is absolute crickets from the banks and the consumer tech giants.
+00:34:53 And while we are clearing the air on that week's outages, we should also clarify the
+00:34:57 situation with NSANet, the National Security Agency's internal network, right, which degraded
+00:35:02 between November 17 and 20.
+00:35:05 There were a lot of wild rumors on social media that the NSA had suffered a massive
+00:35:09 cyber attack linked to the FAA and Microsoft outages.
+00:35:13 Right.
+00:35:14 People were drawing red strings on bulletin boards trying to connect all these outages
+00:35:17 The Director of National Intelligence went on the record and clarified that the NSANet degradation, which involved fluctuating between Code Orange and Code Gray login throttling that effectively closed the campus to non-essential personnel, was caused by struggling to patch legacy systems.
+00:35:38 So, an internal issue.
+00:35:40 It was an internal operational failure under the immense pressure of emergency patching,
+00:35:45 resulting in a three- to four-day degradation.
+00:35:47 It was an IT failure, not an adversary.
+00:35:50 Now, we need to draw a hard, bright line here between these operational patch-driven outages
+00:35:56 like the FAA, Microsoft, and the NSA, and actual confirmed cyber attacks.
+00:36:02 Right, because there was a real one.
+00:36:04 Because there was one confirmed malicious breach that same week.
+00:36:07 1Password
+00:36:09 The 1Password incident was a confirmed malicious intrusion, not an operational bug.
+00:36:16 Attackers used a compromised employee GitHub account and a stolen CICD token.
+00:36:21 Okay, let's define that real quick.
+00:36:23 A CICD token, Continuous Integration and Continuous Deployment,
+00:36:27 is essentially a master digital key that allows developers to push new code
+00:36:31 directly into the live software environment.
+00:36:34 Wow, okay.
+00:36:34 The attackers used that stolen key to push malicious code to back-end services and steal customer administrative metadata.
+00:36:42 Now, importantly, because of 1Password's robust client-side encryption and their secret key architecture, the actual password vaults remained completely encrypted and safe.
+00:36:53 That's a huge relief.
+00:36:55 But it was a confirmed targeted breach of the deployment boundary.
+00:36:59 So we have 1Password as a confirmed hack with a known vector.
+00:37:03 But what about these other reports that were swirling around, like the Artex AI hacking tool supposedly hitting the CIA and the Office of the Director of National Intelligence, or the Air Force Cloud One control plane breach?
+00:37:16 Those remain entirely unconfirmed by any official source.
+00:37:19 Really?
+00:37:19 Yes, they are based exclusively on anonymous sources talking to the press.
+00:37:24 No government agency has confirmed them on the record, and absolutely no forensic evidence
+00:37:29 links those anonymous reports to the operational outage wave at the FAA, Microsoft Chase, or the
+00:37:36 NSA. So they're completely separate. They must be treated as completely separate, unverified events.
+00:37:42 So bringing this all back to the FAA and DOT, the aha moment here, the real insight from comparing
+00:37:47 We expected answers from these joint hearings, and here is how they graded out.
+00:38:17 Let's hear it.
+00:38:18 Question one.
+00:38:20 The actual configuration diff that caused the El Dorado loop.
+00:38:24 Still missing.
+00:38:25 Unreleased by either L3Harris or the DOT.
+00:38:27 Shocking.
+00:38:28 Question two.
+00:38:30 The justification for doing this upgrade during a Friday peak window with 3,500 planes in the air.
+00:38:36 They defended it by classifying El Dorado as a non-critical remote site, proving a terrifying failure to understand the blast radius of their own network.
+00:38:44 And the four-hour delay to isolate a single IP address.
+00:38:47 ADMITTED BY SECRETARY DUFFY AS A FAILURE OF NETWORKING 101
+00:38:51 THE REMOVAL OF FAA TECHNICIAN OVERSIGHT
+00:38:54 DEFENDED BY ADMINISTRATOR BEDFORD AS NOT OUR PLAN TO FIX
+00:38:58 AND THE INTERNAL NETWORK TESTING CAPABILITIES
+00:39:01 ADMITTED TO BE EXACTLY ZERO AT THE William J. Hughes Technical Center
+00:39:04 So, synthesizing all of this testimony, the GAO audits, the missing logs, and the conflicting physical timelines,
+00:39:12 what is the path forward?
+00:39:13 Because the solution clearly isn't just taking a blank check for $50.1 billion, handing it to an agency without a CIO, and hoping the contractor gets the copper-to-fiber transition right next time.
+00:39:25 Nope, it is not. The path forward requires enforceable, hard engineering gates for the upcoming AT&T-Fens transition. And the phasing out of the old FTI copper.
+00:39:35 Hard gates.
+00:39:36 Congress cannot just write that check. They must mandate production-scale testing of all network hardware at the Hughes Center before it ever touches a live site.
+00:39:43 They must demand a published master schedule and a reliable lifecycle cost estimate exactly as the GAO recommended.
+00:39:50 And most importantly, they must demand real, permanent, Senate-confirmed chief information officer leadership at both the DOT and the FAA to actually manage this 2028 transition.
+00:40:01 Because right now, the people in charge proudly admit they don't do IT. They just separate plans.
+00:40:07 Which leaves me with a final thought for you to mull over as you go about your day.
+00:40:11 What is it?
+00:40:12 Think about the massive critical systems you rely on every single day.
+00:40:17 Your bank routing your paycheck, your cell provider connecting your calls, the air traffic control keeping your flights safe.
+00:40:23 If the government or the corporation running those systems doesn't even own their own error logs and has to publicly beg a contractor just to see why the screens went dark, who is actually in control?
+00:40:36 That is the ultimate question of modern infrastructure.
+00:40:40 Ownership of the tech is ownership of the mission.
+00:40:44 Thank you for joining us to untangle this massive web of congressional testimony, tech failures, and budget mysteries.
+00:40:49 We'll keep tracking this as the December 2028 deadlines approach.
+00:40:54 Until next time, this is Runtime Reality.

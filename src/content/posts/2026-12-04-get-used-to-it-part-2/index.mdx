@@ -1,0 +1,156 @@
+---
+title: "Get Used to It? Part 2: The Logs They Couldn't Get, Zero CIOs, and Two Stories on El Dorado"
+date: "2026-12-04T18:00:00-05:00"
+draft: false
+section: engineering
+categories: ["Technology", "AI", "Government"]
+tags: ["RCA", "FAA", "Aviation", "L3Harris", "Infrastructure", "Microsoft 365", "NSANet", "1Password", "SRE", "System Design", "Podcast"]
+description: "Five and a half hours of Dec 1–2 House and Senate testimony scored against all seven Part 1 questions: two incompatible stories for El Dorado Router #69, a DOT OIG referral over missing logs, zero permanent CIOs, a Nov 9, 2009 repeat, zero Hughes Tech Center network tests, and Microsoft EX1550543's final PIR contrast."
+cover:
+  src: "./cover.jpg"
+  alt: "Editorial dark-slate schematic for Runtime Reality S26.E1204 showing El Dorado Juniper router #69 splitting into conflicting copper TDM firestorm and Ohio edge multicast loop traces, an empty CIO chair, and a locked L3Harris audit vault"
+podcast:
+  show: runtime-reality
+  episode: "S26.E1204"
+  title: "S26.E1204 – The Logs They Couldn't Get, Zero CIOs, and Two Stories on El Dorado (Get Used to It? Part 2)"
+  transcript: "/podcasts/runtime-reality/transcripts/rr-003-get-used-to-it-part-2.txt"
+series:
+  id: "get-used-to-it"
+  title: "Get Used to It? U.S. Infrastructure Outage RCA"
+  part: 2
+terminal:
+  - kind: prompt
+    text: "scorecard --hearings dec1-house-688488 dec2-senate-688549 --against part1-q1-q7"
+  - kind: x
+    text: "cause_split: Bedford (Oct 21 copper TDM 'firestorm') != Duffy (Oct 25 Ohio edge multicast)"
+  - kind: x
+    text: "logs_custody: DOT 'dont have the logs' + OIG referral vs L3Harris 'HQ access Nov 14' · config diff: UNRELEASED"
+  - kind: x
+    text: "oversight_and_cio: tech sign-off 'not our plan' · permanent CIOs: 0 (DOT & FAA) · Hughes net tests: 0"
+  - kind: ok
+    text: "benchmark_pir: Microsoft EX1550543 final PIR published dated fixes through Q4 2026 / Q1 2027"
+---
+
+import elDoradoSplitImg from './el-dorado-diverging-theories-dark.png';
+import scorecardImg from './hearing-scorecard-governance-dark.png';
+
+When we closed [Part 1 (`S26.E1125`)](/2026/11/25/get-used-to-it-part-1/) ahead of Congress's December inquiry into the **November 13, 2026** FAA nationwide ground stop, the expectation was straightforward: Transportation Secretary **Sean P. Duffy** and FAA Administrator **Bryan Bedford** would testify together before the Senate Commerce Committee on **December 2** and answer seven specific change-control and fault-isolation questions.
+
+Instead, Congress held **two consecutive solo hearings across two chambers**:
+- **Tuesday, December 1, 2026 (`3h 35m 45s`, C-SPAN `688488`):** FAA Administrator **Bryan Bedford** testified solo before the House Transportation & Infrastructure Subcommittee on Aviation.
+- **Wednesday, December 2, 2026 (`1h 57m 23s`, C-SPAN `688549`):** DOT Secretary **Sean P. Duffy** testified solo before the Senate Commerce Subcommittee on Aviation, Space, and Innovation.
+
+Across both written statements prepared in advance, **neither official disclosed a single technical root cause** for November 13. Both leaned on modernization progress tallies (`>70%` copper conversion, `485`–`497` radio sites, `226` IP voice switches, `313` towers averaging `44` years, centers averaging `64` years) and pushed a **$50.1 billion** supplemental ask.
+
+Only under live sworn Q&A did the record crack open—yielding **two contradictory technical explanations for El Dorado**, an explosive **custody battle with L3Harris over the November 13 network logs** culminating in a **December 2 referral to the DOT Office of Inspector General (OIG)** and a public L3Harris rebuttal citing **November 14** headquarters access, a refusal to restore FAA technician oversight (**"That is not our plan"**), **zero permanent Chief Information Officers** at DOT or FAA, zero network testing at the **William J. Hughes Technical Center**, and an admission of a near-identical **November 9, 2009** router shutdown.
+
+<Figure src={elDoradoSplitImg} alt="Side-by-side comparison of the Nov 13 El Dorado timeline (2:40 p.m. to 8:15 p.m.) and the conflicting root-cause testimony from FAA Administrator Bryan Bedford (Dec 1 House) and DOT Secretary Sean Duffy (Dec 2 Senate)">
+  Figure 1: Established November 13 chronology alongside the unresolved contradiction between Administrator Bedford's December 1 copper TDM explanation and Secretary Duffy's December 2 Ohio edge multicast explanation.
+</Figure>
+
+---
+
+## 1. The Locked Nov 13 Timeline—and Two Incompatible Causes
+
+Audio-verified opening figures from Ranking Member **Tammy Duckworth** (`00:05:31`, Senate `688549`), **Maria Cantwell** (`00:51:03`), **Andy Kim** (`01:26:33`), and **Jacky Rosen** (`01:02:53`) lock down the operational chronology:
+
+- **Previous failures & router count:** El Dorado was the **69th Juniper router installation** (`68` prior deployments succeeded without crippling the NAS; `6` routers shared this configuration). An earlier installation attempt failed weeks prior—dated by Bedford as **October 21, 2026** and by Duffy as **October 25, 2026**—leaving the remote radio facility offline.
+- **`2:40 p.m.` (`Nov 13`):** An **L3Harris** contractor powered on the Juniper edge router in **El Dorado, Arkansas** during peak Friday travel with **`3,500` aircraft** airborne.
+- **Within 1 hour (`~2:40–3:40 p.m.`):** Packet storms destabilized telemetry and radar/telecom feeds across **`17` of the `22` Air Route Traffic Control Centers (ARTCCs)**.
+- **`3:53 p.m.`:** The FAA issued a **nationwide ground stop**, landing all `3,500` airborne aircraft safely.
+- **`6:42 p.m.` (`4 hours, 2 minutes` after switch-on):** Traffic was finally blocked from El Dorado and a **second device in Amarillo, Texas** (`00:06:10`).
+- **`8:15 p.m.`:** The nationwide ground stop lifted after **`18,000` to more than `20,000` flights** were delayed or canceled, **`1.5 million` travelers** were stranded, and losses hit an estimated **`$2 billion`**.
+
+On *why* Router #69 flooded 17 of 22 centers, however, the agency head and Cabinet Secretary gave incompatible explanations 24 hours apart:
+
+| Dimension | FAA Administrator Bryan Bedford (`House 688488`, Dec 1) | DOT Secretary Sean P. Duffy (`Senate 688549`, Dec 2) |
+| :--- | :--- | :--- |
+| **Prior failed install date** | **October 21, 2026** (`00:46:30`, `02:42:55`, `02:51:49`) — *"unable to build stability in the configuration"* | **October 25, 2026** (`00:52:15`, `01:34:59`) — *"the issues were, I don't know"* (`01:35:14`) |
+| **Technical mechanism** | Fault/bug on the **primary fiber-optic line** stalled config; L3Harris tech **"forced it through"** onto a **backup copper TDM line** (`B pathway`), creating a signaling **"firestorm"** (`00:46:53`–`00:47:22`) | Router was **pre-configured in Ohio** with a contractor software error: configured to **multicast from the edge router itself** instead of requesting multicast from the hub (`00:31:13`–`00:31:43`, `01:34:04`) |
+| **Fiber/copper role** | Physical failover onto legacy TDM circuits caused self-inflicted DoS | Rejected copper/fiber failover framing; maintained edge-multicast software loop across Ohio build |
+| **Primary missing artifact** | **No Junos configuration diff** or change ticket produced | **No Nov 13 network logs** or isolation runbook produced |
+
+Without the actual router configuration diff, neither outside engineers nor Congress can reconcile a physical-layer failover onto backup copper TDM with a pre-configured Ohio multicast loop.
+
+---
+
+## 2. Scoring All Seven Part-1 Questions Against Sworn Testimony
+
+Every question from Part 1 is scored below using verbatim C-SPAN testimony and post-hearing agency/contractor filings.
+
+<Figure src={scorecardImg} alt="7-Question Testimony Scorecard scoring Q1 through Q7 across C-SPAN 688488 and 688549, highlighting the config diff absence, L3Harris OIG referral, refused tech sign-off, zero permanent CIOs, Nov 9 2009 repeat, zero Hughes network tests, $875M SMART validation mode, and +$20B GAO gap">
+  Figure 2: Forensic scorecard grading December 1–2 sworn testimony against all seven open questions posed before the hearings.
+</Figure>
+
+### Q1. What Was the El Dorado Config Diff & Why Friday Peak Hours? (`Deflected / Conflicting`)
+Senators **Jacky Rosen** (`01:02:53`: *"Who the hell makes changes to a live system in the busiest peak time, a Friday afternoon?"*) and **Shelley Moore Capito** (`01:09:42`) pressed why L3Harris powered up an unverified change mid-afternoon. Both Bedford (`02:51:40`) and Duffy (`01:09:52`) answered that El Dorado was classified as a **non-critical, low-risk** remote facility (offline since October), exempting it from off-peak change freezes; Bedford (`03:00:04`) added *"we can't wait for the weekend — it breaks when it breaks."* Neither released the router config diff or approval ticket.
+
+### Q2. Why Did IP Isolation Take `4h 02m` (`2:40` → `6:42 p.m.`), & Where Are the Logs? (`Disputed / DOT OIG Referral`)
+Asked why blocking a newly added node took four hours and two minutes, Duffy condemned it on the record (`00:31:50`–`00:32:21`, `01:26:54`):
+> *"This is Networking 101: the most recent thing you put on the network, and then the network goes down, that's the first thing that you take off... It took us four hours. It should never take four hours."*
+
+Duffy called L3Harris monitoring *"woefully insufficient"* and announced DOT/FAA are bringing in an outside monitoring contractor, while producing no written incident runbook. Minutes later (`00:34:50`–`00:35:59`), Duffy dropped the hearing's sharpest disclosure:
+> *"We've asked for the logs from this incident on the 13th. They haven't given them to us. **We don't have the logs. And I can't get the logs because they own it**... What are we hiding in the logs, too, by the way? What won't they show us?"*
+
+Later on December 2, Duffy formally referred **L3Harris** to **DOT Acting Inspector General Mitch Behm** to investigate FTI contract management, testing, monitoring, and potential false claims alongside an audit of FAA oversight. **L3Harris publicly pushed back that same day**, insisting FAA officials had full access to network logs at company headquarters starting **November 14** and welcoming the OIG inquiry. Either way, **no packet telemetry or runbook timeline has been released publicly**.
+
+### Q3. Will the FAA Restore On-Site Technician Oversight—and Who Leads IT? (`Specific Refusal & Zero CIOs`)
+Confronted by Rep. **Greg Stanton** (`02:51:03`–`02:53:11`, House `688488`) that FAA technicians were excluded from risk reviews and real-time monitoring on L3Harris cutovers, Bedford did not dispute the exclusion—he defended it outright:
+- `02:52:09`: *"Technicians aren't required to be there. This is L3Harris-owned equipment located at an FAA facility... Our technicians aren't trained on L3Harris equipment. Very little value added having our technicians oversee an L3Harris installation on L3Harris equipment."*
+- `02:52:42`: Admitted L3Harris engineers did **not** check in with air traffic controllers before leaving non-critical sites.
+- `02:53:06`: Asked directly whether he would restore a real monitoring role for experienced FAA technicians before more upgrades go forward, Bedford answered: ***"That is not our plan."***
+
+Meanwhile, Senate questioning (`00:37:39`, plus opening remarks) established that **neither DOT nor the FAA currently has a permanent, Senate-confirmed Chief Information Officer**. Chief AI Officer **Sue Lake** is holding three roles simultaneously (serving as Acting CIO for both DOT and the FAA), while Duffy summed up the leadership posture at `01:28:59`: ***"The FAA is not a networking company. We don't build networks. We separate planes."*** Committee Chair **Jerry Moran** offered congressional VA-style pay authority relief (`01:51:10`) so DOT can recruit senior telecom and CIO leadership.
+
+### Q4. Why Did One Edge Site Affect `17 of 22` ARTCCs? (`Admitted 17-Year Repeat`)
+Pressed by Rep. **Pete Stauber** (`00:58:29`) and Rep. **Chuy García** (`02:42:19`), Bedford acknowledged a **"dormant vulnerability... from a network architecture [standpoint]"**—and volunteered an extraordinary historical admission (`00:59:12`–`00:59:50`, `02:43:44`):
+> *"I wish I could tell you this was the first time a router brought the National Airspace System to its knees. It's not. **On November 9, 2009**, we had almost an identical outage. A committee was formed, Inspector General did work... We implemented procedures after that to safeguard the deployment of system design changes. **I don't think those have been effective.**"*
+
+Seventeen years after an Inspector General audit of an identical nationwide router disruption, FTI still lacked hard ingress rate-limiting or multicast dampening between edge radio installations and en-route centers.
+
+### Q5. What Network Tests Gate the `Dec 2028` AT&T FENS Transition? (`Zero Network Testbed`)
+Pressed by Sen. **Andy Kim** (`01:28:21`–`01:30:08`) on whether routers are stress-tested in a production-parity lab at the **William J. Hughes Technical Center** in New Jersey, Duffy conceded: ***"We've relied on L3Harris... We're testing surface awareness systems... ADS-B equipment... That's what we are testing there."*** The Tech Center performs **zero core networking tests**.
+
+Remaining exposure ahead of the **December 2028** AT&T **FENS** transition is substantial: **`1,500` of `5,200` copper TDM links remain active**, the copper-to-fiber transition sits **`$1 billion` over budget**, taxpayers pay **`$800 million` to `$1 billion` annually** in copper obsolescence fees, and supply-chain blocks recently stalled **`1,500` analog-to-digital protocol converters** for three months (`01:16:37`).
+
+### Q6. What Quantitative Metrics Justified Expanding `$875M` SMART at Day `50 of 90`? (`Answered Vaguely`)
+Asked by Ranking Member Carson, Larsen, Rep. **Hank Johnson** (`03:09:49`–`03:16:18`), and Rep. **Maxwell Frost** (`03:30:58`) about SMART's premature 50-of-90-day expansion (`$875 million` ceiling, `~$30 million` spent; **8-vendor bake-off** won by **Air Space Intelligence (`ASI`)** over down-select finalist **Thales Systems**, with **Palantir** invited `"on their nickel"`):
+- Bedford insisted SMART is only in `"validation mode"` with airlines and completely decoupled from safety systems (*"It doesn't talk to the airplanes. It doesn't talk to the controllers"*), noting integration into safety-critical **Flight Management Data Services (`FMDS`)** at the New Jersey Tech Center will not arrive until **late 2027 or early 2028**.
+- He acknowledged earlier trajectory mismatches (`01:39:29`), denied safety-concern retaliation reported by *The New York Times*, and supplied **zero quantitative pass/fail criteria from Day 50**.
+
+### Q7. How Did the `$50.1B` Ask Jump `+$20B` in 5 Days—and What Buys Safety Controls? (`Deflected`)
+Both Duckworth (`00:40:29`) and García (`02:37:45`–`02:41:54`) noted DOT's November 12 request of **`$30.1 billion`** jumped **`+$20 billion` five days later** to **`$50.1 billion`** via a 1.5-to-2-page letter—while the **September 2026 GAO audit** found the FAA lacks a lifecycle cost estimate and operates **`11,389` unintegrated project schedules**, with only **`$1.1 billion` (`<9%`)** of `$12.5B` (`$4.5B` obligated) spent so far. Asked directly by García (`02:41:40`): *"Why $20 billion five days later?"*, Bedford answered:
+> ***"Well, that's above my pay grade, sir."***
+
+Zero dollars inside the `$10.1 billion` digital/CAP/cloud bucket or `~$40 billion` brick-and-mortar bucket were explicitly tied to change-control gates, though Duffy pledged to transmit the GAO cost estimates and Integrated Master Schedule (`00:41:50`).
+
+---
+
+## 3. Outage-Wave PIR Updates, Part-1 Corrections & Breach Contrast
+
+Comparing post-November 25 primary records clarifies both what other organizations disclosed and where Part 1's preliminary timeline needed tightening:
+
+1. **Microsoft 365 (`EX1550543` / `MO1550821`) Final PIR (`Nov 20, 2026`):** Superseding the Nov 15 summary, Microsoft's final PIR puts official impact at **`23 hours 50 minutes`** (`Nov 12 16:20 UTC` to `Nov 13 16:10 UTC`, full recovery `Nov 14 04:15 UTC`), triggered when a `01:07 UTC` Teams failover and `~14%` routine offline gateway capacity intersected a latent **July 2026 Windows connection-negotiation lock-contention defect** (`>80%` North American gateway servers saturated, thundering-herd retries at `23:55 UTC`, resolved after a **`07:20 UTC` forward revert**, zero email loss). Crucially, **`430 million`** is Microsoft 365's total user base rather than Microsoft's published impacted count, and Microsoft confirmed AI tooling was not involved. In sharp contrast to the FAA's unpublished config diff, Microsoft committed to **13 dated engineering repairs**, including four architectural fixes scheduled through **`CY26 Q4` and `CY27 Q1`** (cross-region cascade isolation, Teams failover scoping, workload-isolated gateway pools, and high-core production-parity stress labs).
+2. **`NSANet` Correction (`Nov 17–20`):** The outage did **not** fully resolve Tuesday evening, November 17. After briefly shifting from `"code yellow"` to `"code green"`, `NSANet` reverted to **`"code orange"` / `"code gray"`**, closing Fort Meade Tuesday night, degrading NSA Georgia, pushing non-essential Wednesday staff arrivals to noon to throttle resource-heavy logins, and operating degraded for **3–4 days until Friday, November 20**. Note also that DNI **Jay Clayton**—not the NSA directly—attributed the trigger to a PHP (`PHP2Shell`) maintenance patch.
+3. **Apple (`Nov 17`) & JPMorgan Chase (`Nov 16`) Silence:** Apple's `"internal update"` (`~4.5h` consumer iCloud / `~7.5h` developer tools) simultaneously disrupted consumer cloud, internal employee VPN/tools, and retail POS with zero public postmortem; JPMorgan Chase (`~8–9h`, Plaid `10:11 a.m.–7:34 p.m.`) still cites only *"a software bug in on-premise hardware systems"* and denied AI causation.
+4. **Confirmed Deploy-Path Intrusion (`1Password`) vs. Unconfirmed Agency Hacks (`ARTEX`, `Cloud One`):** 1Password's November 25 disclosure confirmed an actual credential-based CI/CD compromise (`Nov 17–19`: stolen employee GitHub access used to tamper with CI/CD builds and copy administrative metadata while client-side Secret Keys preserved vault encryption). Separately, *NYT* (`ARTEX` AI tool, CIA/ODNI) and *Reuters* (`Air Force Cloud One`) reports rely solely on anonymous sources with zero official confirmation or link to November's outages.
+
+---
+
+## 4. What Must Gate the `$50.1B` & Dec 2028 FENS Cutover
+
+Congress cannot buy network safety by funding copper-to-fiber hardware alone. Before releasing billions for CAP, FMDS, or FENS cutovers, four verifiable engineering gates should be written directly into appropriations:
+
+1. **Production-Parity Lab Emulation at Hughes Technical Center:** Require active FTI/FENS Juniper-to-TDM protocol emulation, multicast storm testing, and failure-injection sign-off by federal engineers at New Jersey before any new hardware profile reaches field deployment.
+2. **Staged Canaries & Hard Ingress Bulkheads:** Ban peak-hour Friday production router installs (`2:40 p.m.` with `3,500` planes aloft) regardless of site designation, and mandate hard per-edge rate limits and multicast boundary filters so any El Dorado error stays quarantined to one radio node.
+3. **Unrestricted Telemetry & Mandatory `MTTR <= 15m` Isolation Runbooks:** Require real-time mirrored packet/syslog custody inside FAA-controlled infrastructure—no contractor HQ-only viewing—plus automated last-added-node quarantine playbooks.
+4. **Senate-Confirmed / Permanent CIO Leadership:** Fill permanent DOT and FAA CIO seats before disbursing CAP/FENS tranches so IT change safety has an accountable owner who treats networking telemetry as inseparable from air traffic control.
+
+---
+
+## Honest Audit: Still Undisclosed
+
+- **El Dorado Router Config Diff & Change-Approval Ticket:** Neither DOT, FAA, L3Harris, nor HPE/Juniper has published the exact router configuration diff or change sign-off record.
+- **November 13 Packet Telemetry Logs:** Duffy testified FAA lacks the logs (`"because they own it"`) and referred L3Harris to the DOT Inspector General, whereas L3Harris says FAA reviewed logs at HQ starting November 14—leaving primary logs completely unavailable to Congress or outside engineers.
+- **SMART Day-50 Metrics:** Zero quantitative Day-50 validation metrics or formal acceptance thresholds have been published.
+- **Third-Party PIRs & Anonymous Breach Reports:** Detailed patch/network root-cause reports for Chase (`Nov 16`), Apple (`Nov 17`), and `NSANet` (`Nov 17–20`) remain unreleased, and `ARTEX` / `Cloud One` reports remain unconfirmed on the record.
