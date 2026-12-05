@@ -1,0 +1,97 @@
+---
+title: "Nov Monthly Rollup, Lazarus S26.E1130 & Wave 7 Swarm Launch"
+date: "2026-12-01T20:00:00-06:00"
+summary: "Published the November 2026 monthly work.log rollup and Runtime Reality S26.E1130 across R2, RSS, YouTube, Apple Podcasts, Spotify, and Threads; landed 3 /learn codifications across global rules and skills; and launched a 5-worktree Wave 7 swarm on musingsofmy.today from Cloudflare RUM telemetry."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "SkyAlertsApp", "livestream-production"]
+tags: ["work-log", "work-log-rollup", "podcastinator", "cloudflare-rum", "swarm", "learnings", "security"]
+skills_used: ["archify", "daily-work-log", "discord-co-pilot", "native_swarm"]
+mcp_servers: ["chrome-devtools", "cloudflare", "trello"]
+metrics:
+  active_minutes: 559
+  sessions:
+    total: 25
+    agy_desktop: 23
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 2
+  prompts: 48
+  agent_steps: 3267
+  tool_calls:
+    total: 1919
+    shell: 396
+    file_edits: 282
+    file_reads: 627
+    mcp: 29
+    web: 14
+  orchestration:
+    plan_handoffs: 33
+    subagents: 4
+    compactions: 12
+    learns: 3
+  tokens:
+    agy_input: 24178379
+    agy_cached: 153160964
+    agy_output: 1189450
+    claude_input: 592285
+    claude_cached: 9569657
+    claude_output: 59060
+    cache_hit_pct: 86.8
+  git:
+    commits: 26
+    bot_commits: 0
+    public_commits: 20
+    private_commits: 6
+    files_changed: 129
+    lines_added: 73856
+    lines_deleted: 34139
+  github:
+    prs_merged: 8
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "rule"
+    scope: "global"
+    summary: "Added post-merge headSha workflow polling, squash-merged linked-worktree sync, subagent scratch isolation, screenshot PII scrubbing, and 3.5h wave cadence / 24 KB rule caps."
+  - kind: "skill"
+    scope: "podcastinator"
+    summary: "Enforced S[YY].E[MMDD] episode naming, faster-whisper ratio regex variants, NotebookLM Drive + Source Notes flow, end-card trim + HyperFrames font allowlist, YouTube <> sanitization, and Apple/Spotify feedUrl verification."
+  - kind: "skill"
+    scope: "skyalerts-firebase-deploy"
+    summary: "Codified WSL uv venv bootstrapping, interactive nvm shell invocation, 1Password stdin secret provisioning, 300s Fastly cache-busted SHA-256 verification, and HTTP 206 audio checks."
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-01"
+  - kind: "ok"
+    text: "23 agy-desktop + 2 claude-cli · 559m · 1,919 tools · 3 /learn · 26 commits (+73.9k/-34.1k) · 8 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Merged six PRs into `main`:
+  - **Lazarus PIR/RCA & Leaves-First Podcast Release ([PR #13](https://github.com/justadakaje/musingsofmy.today/pull/13), [PR #15](https://github.com/justadakaje/musingsofmy.today/pull/15), [PR #16](https://github.com/justadakaje/musingsofmy.today/pull/16), [PR #17](https://github.com/justadakaje/musingsofmy.today/pull/17)):** Published the *Lazarus* dormant-neuron post with Archify diagrams, wired the *Runtime Reality* (`S26.E1130`) RSS feed + transcript, resolved Apple Podcasts & Spotify distribution (`anchor.fm` `<itunes:new-feed-url>` redirect), and backfilled the branded YouTube, Spotify, and Apple Podcasts links.
+  - **November Work Log Backfill & Monthly Rollup ([PR #14](https://github.com/justadakaje/musingsofmy.today/pull/14), [PR #18](https://github.com/justadakaje/musingsofmy.today/pull/18)):** Published the Nov 1–22 backfill (`28` November logs total), built the `rollups` content collection (`aggregateMonthLogs()` in `src/lib/logs.ts`, `LogMonthRollup.astro`, `/log/2026-11/`, `/og/log-2026-11.png`, and `kenhen.win/s/log-2026-11`), and published `2026-11-30.mdx`.
+  - **Cloudflare RUM Audit & Wave 7 Swarm (`BLOG-26`–`BLOG-30`):** Queried 60-day Cloudflare Web Analytics RUM data via the `cloudflare` MCP server (`470` visits on the top evergreen post at `1.00` pageviews/visit), created 5 Trello cards (`trello` MCP), and executed a 5-worktree `/swarm` (`wt-evergreen`, `wt-archify`, `wt-seo`, `wt-mobile`, `wt-cwv`) merged onto `feat/wave7-analytics-momentum`.
+- **SkyAlertsApp (private):** Merged PR `#99` (`chore(deps): resolve cross-spawn critical advisory in web` after lint, 105 tests, `next build`, and `npm audit`) and PR `#98` (codifying `/learn` deployment, `HTTP 206` audio streaming, `authDomain`, and CodeQL guardrails into `AGENTS.md` and `.agents/skills/skyalerts-firebase-deploy/SKILL.md`).
+- **Livestream Production (private):** Committed `7591a6b` (zero-dependency Discord Gateway presence client) and shipped animated `128×128` looping GIF emoji + `-14 LUFS` soundboard packs via Discord API v10.
+- **Control Room & Cross-Agent Handoffs (private):** Executed the end-to-end *Runtime Reality* `S26.E1130` NotebookLM Drive + Source Notes workflow, local `faster-whisper large-v3` ASR, HyperFrames `1080p` bumpers, Cloudflare R2 + YouTube + Threads publishing, an interactive Archify pipeline diagram, and portable `HANDOFF.md` / `GEMINI_TO_CLAUDE_HANDOFF.md` blueprints.
+
+## How I Used Agy & Claude
+
+- **High-throughput Agy Desktop orchestration (`23` sessions, `559m`, `3,203` steps, `4` subagents, `12` compactions):** One `153m` (`747`-step, `14`-handoff) `control-room` session coordinated cover art and NotebookLM browser subagents, local Whisper transcription, HyperFrames video rendering, and PRs `#13`/`#15`/`#16`/`#17`; a `93m` (`397`-step) session shipped PRs `#14` and `/learn` codifications; a `42m` session ran Cloudflare RUM GraphQL queries (`28` MCP calls) to launch the 5-worktree Wave 7 `/swarm`; and a `32m` session shipped the `2026-11` monthly rollup (PR `#18`).
+- **Targeted Claude CLI sessions (`2` sessions, `64` steps):** Handled an automated PR CI monitor check on `SkyAlertsApp` PR `#93` (`8` steps) and a standalone non-repo CLI session (`56` steps).
+
+## Agy /learn & Engineering Takeaways
+
+- **Poll `mergeCommit.oid` on `main` after `gh pr merge --squash`, never `--limit 1`:** Calling `gh run list --branch main --limit 1` right after a squash-merge can match the *previous* completed workflow run before GitHub registers the new commit. Resolving `mergeCommit.oid` and filtering `gh run list` by `headSha` prevents false-negative deploy checks, while running `git fetch origin main && git reset --hard origin/main` before reusing a linked worktree avoids silent file collisions across rapid PRs.
+- **Sanitize YouTube descriptions against literal `<` / `>` and enforce HyperFrames font contracts:** YouTube Data API v3 rejects literal angle brackets (`>=0.99996` fails with `400 invalidDescription`; normalize to `≥`/`≤`), and HyperFrames `StaticGuard` rejects unbundled OS fallback fonts (`font_family_without_font_face`) unless using auto-resolved Google Fonts (`Inter`, `Montserrat`, `Roboto`, `JetBrains Mono`) with `#fade-veil` transparent at `t=0`.
+- **Combine Google Drive imports with same-origin NotebookLM Source Notes:** Because `docs.google.com/picker` runs cross-origin (`401` to browser automation), importing markdown via `gdocs mutate import-md` into Drive for manual attachment—and injecting short synthesis/attribution guardrails via same-origin `+ Create note`—keeps Studio generations grounded, while trimming the trailing `3.29s` white end card via `silencedetect` keeps branded `16:9` bumpers seamless.
+- **Add `faster-whisper` ratio regexes and verify `itunes.apple.com/lookup` `feedUrl`:** Local `faster-whisper large-v3` often omits slashes in spoken fractions (`1/3` → `13`, `5/6` → `56%`), so `G2` transcript checks need phonetic regex alternatives. On distribution, self-hosted RSS feeds stall on Apple/Spotify until `<itunes:new-feed-url>` redirects the legacy host (`Show Settings → Podcast → Management → Redirect your podcast`) and Apple Podcasts Connect's live `feedUrl` updates.
+- **Deduplicate Claude `.jsonl` telemetry and keep always-on rules under `24 KB`:** Deduplicating `message.usage` by `messageId`/`requestId`, `tool_use` by `part.id`, and excluding `tool_result`-only `user` turns keeps harvested metrics accurate—while splitting verbose step-by-step procedures out of `GEMINI.md`/`AGENTS.md` into on-demand `SKILL.md` files preserves Antigravity's `24 KB` per-file rule budget.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-01` (automated PR CI monitoring checked `SkyAlertsApp` PR `#93`).
+- **Queued next:** Open and CI-verify Wave 7 PR `#19` on `musingsofmy.today`, kick off the next *Runtime Reality* episode production cycle, and prototype the personal-memory architecture.
