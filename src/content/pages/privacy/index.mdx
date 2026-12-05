@@ -1,0 +1,32 @@
+---
+title: "Privacy Policy"
+updated: "2026-12-05T13:27:00-05:00"
+description: "Privacy policy for Musings of My Today (musingsofmy.today), including site analytics, newsletter subscriptions, and personal Google OAuth / YouTube API publishing tools."
+short: "privacy"
+---
+
+**Effective Date:** December 5, 2026  
+**Operator:** Kenneth Henseler · **Site & Application:** [Musings of My Today](https://musingsofmy.today/)
+
+This Privacy Policy explains how **Musings of My Today** (`https://musingsofmy.today/`) collects, uses, stores, and protects information across its public website and its companion personal publishing tools.
+
+## 1. Website Data Practices (`musingsofmy.today`)
+
+- **Static Hosting & Edge Security:** Musings of My Today is a static website served through Cloudflare Workers and Cloudflare DNS. Standard transient edge request metadata (such as IP addresses, HTTP headers, and abuse/rate-limiting telemetry) is processed by Cloudflare strictly for delivery, caching, DDoS protection, and transport security.
+- **Cookieless Web Analytics:** The site uses privacy-first Cloudflare Web Analytics to measure aggregate page views without behavioral advertising profiles or cross-site tracking cookies.
+- **Email Newsletter (`/subscribe/`):** If you voluntarily enter an email address on [/subscribe/](/subscribe/), Cloudflare Turnstile protects the form from automated spam, and confirmation and dispatch emails are sent via Resend using double opt-in. Your email address is used solely to deliver blog dispatches and episode notifications you requested. You can unsubscribe at any time with one click inside any dispatch email or request deletion via [/contact/](/contact/).
+- **Comments (Giscus & Archived Comments):** Interactive post comments load via Giscus using GitHub Discussions under GitHub's authentication and privacy terms. Historical comments archived from the prior WordPress installation are served statically as read-only text.
+
+## 2. Google API Services & OAuth Integration (`Musings of My Today`)
+
+**Musings of My Today** also operates personal, single-operator command-line publishing utilities for Kenneth Henseler to upload original videos, set custom thumbnails, and update titles, descriptions, and tags on the operator's own channel through the YouTube Data API v3.
+
+- **Data Accessed:** When authorized by the operator via Google OAuth 2.0, the application requests access only to the scopes required for channel media publishing (`youtube.upload` and `youtube`) and accesses only OAuth tokens alongside the authorizing channel's video metadata, thumbnails, and publication status. No personal data of third-party visitors or external Google users is collected by this integration.
+- **How Data Is Used:** Authorized Google/YouTube API data is used strictly to publish the operator's podcasts, essays, and companion video clips and to synchronize live video links back to [musingsofmy.today](https://musingsofmy.today/).
+- **Storage, Security & Confidentiality:** Client credentials and OAuth refresh tokens are stored exclusively in encrypted personal vault storage (1Password) and injected only into process memory during active publishing runs. Credentials and tokens are never committed to public repositories, saved to plaintext caches, sold, rented, or shared with third parties, advertisers, or data brokers, and are never used to train generalized AI or machine-learning models.
+- **Retention & Revocation:** OAuth tokens remain stored in the operator's encrypted vault solely while active publishing automation is in use. The operator may revoke access at any time through [Google Account Permissions](https://myaccount.google.com/permissions) or delete the stored credential to permanently terminate access.
+- **Google API Limited Use Compliance:** Musings of My Today's use and transfer to any other app of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/workspace/workspace-api-user-data-policy), including the **Limited Use** requirements.
+
+## 3. Contact & Requests
+
+For privacy questions, data access inquiries, or deletion requests regarding **Musings of My Today**, please reach out using any option listed on [/contact/](/contact/) or reply directly to a newsletter dispatch.
