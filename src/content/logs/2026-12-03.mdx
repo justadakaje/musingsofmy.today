@@ -1,0 +1,86 @@
+---
+title: "49-Subagent 9:16 Video Loops, Whisper Transcript QA & Total Recall Spec"
+date: "2026-12-03T20:00:00-06:00"
+summary: "Orchestrated 49 keyframe subagents across 18s and 24s audio-muxed 9:16 video masters, patched HTTP 404 burst stalls in a studio inbox watcher, verified closed-caption sources with faster-whisper large-v3, and designed a 3-tier personal memory MCP architecture."
+surfaces: ["agy-desktop"]
+repos: []
+tags: ["work-log", "subagents", "video-generation", "faster-whisper", "mcp", "privacy", "architecture"]
+skills_used: ["daily-work-log"]
+mcp_servers: []
+metrics:
+  active_minutes: 303
+  sessions:
+    total: 54
+    agy_desktop: 54
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 3
+  agent_steps: 1817
+  tool_calls:
+    total: 979
+    shell: 178
+    file_edits: 90
+    file_reads: 310
+    mcp: 0
+    web: 9
+  orchestration:
+    plan_handoffs: 13
+    subagents: 49
+    compactions: 3
+    learns: 0
+  tokens:
+    agy_input: 7690244
+    agy_cached: 95632582
+    agy_output: 795171
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 92.6
+  git:
+    commits: 0
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 0
+    files_changed: 0
+    lines_added: 0
+    lines_deleted: 0
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-03"
+  - kind: "ok"
+    text: "54 agy-desktop · 303m · 979 tools · 49 subagents · 92.6% cache hit · 0 commits (media, QA & arch)"
+---
+
+## Shipped & Touched
+
+- **Private Creative Media Pipeline:** Delivered four end-to-end `1080×1920` `9:16` (`24 fps`) video iterations—two `18.000s` (`432`-frame) locked-camera chapters and two `24.000s` (`576`-frame) wide/medium/close-up shot-list edits with clean audio muxing—alongside patching the autonomous Discord studio-inbox watcher so `HTTP 404` errors on deleted messages no longer wedge `pendingBurst` (`--self-test` verified).
+- **Private Audio Research & Verification (`control-room`):** Cross-checked downloaded `.mp4` source video against web closed-caption transcripts by slicing pivotal quote windows with `ffmpeg` and running local `faster-whisper large-v3` ASR, repairing stenographer phonetic corruptions of proper nouns and acronyms, passing `G1` and `G2` accuracy gates (`0` failures, `0` warnings), and syncing the curated corpus into native Google Docs for NotebookLM.
+- **Unified Personal-Memory MCP Architecture:** Scoped a shared Antigravity + Claude Code MCP memory spine combining a hot `SQLite + FTS5 + vector` index (`~2–6 GB`) on mirrored enterprise SSD storage with cold bulk blobs, fronted by a Cloudflare Zero Trust Tunnel, a scrubbed Worker cache, and a **3-Tier Privacy Gate**.
+- **Musings of My Today (`musingsofmy.today`):** Harvested `2026-12-02` telemetry via the `daily-work-log` skill and staged `src/content/logs/2026-12-02.mdx` locally for review (`0` commits pushed).
+
+## How I Used Agy & Claude
+
+- **Deep Agy Desktop orchestration (`54` sessions, `303m`, `1,817` steps, `49` subagents, `92.6%` cache hit):** A single `189m` creative-pipeline orchestrator (`913` steps, `508` tool calls, `10` plan handoffs, `2` compactions) delegated `49` single-frame keyframe subagents across `gemini-3.1-flash-image` before synthesizing `gemini-omni-1.2-flash` video clips and stitching masters with `ffmpeg`.
+- **Focused research & architecture sessions (`0` Claude sessions):** A `36m` (`259`-step, `173`-tool) `control-room` session handled local ASR quote verification and `G1`/`G2` gating, a `9m` (`23`-step) design session mapped the personal-memory MCP + Cloudflare Zero Trust topology, and a `3m` (`49`-step) `daily-work-log` session staged the prior day's log.
+
+## Agy /learn & Engineering Takeaways
+
+- **Fall back from parallel to sequential `generate_image` subagents under `HTTP 503` capacity bursts:** Parallel keyframe subagents collided on transient `HTTP 503 UNAVAILABLE` capacity errors in `gemini-3.1-flash-image`. Switching to sequential anchor-first generation—locking one canonical keyframe first and inheriting its camera/prop scale downstream—eliminated contention and prevented subject-height drift.
+- **Treat `HTTP 404` on deleted messages as a benign no-op in chat-watcher ack queues:** When a collaborator deletes a message mid-burst, attempting an acknowledgment reaction returns `HTTP 404`, which wedged `pendingBurst` and stalled the sidecar watcher until patched and cleared (`--self-test` passing).
+- **Catch split-screen wipe tears and prop drift on lock strips and `4-fps` contact sheets before muxing:** Reviewing `5-up`/`6-up`/`7-up` keyframe lock strips and `4-fps` per-clip contact sheets surfaced a `1.75s` horizontal split-screen wipe tear and floating-prop placement early, isolating fixes to single-clip re-renders ahead of final `24 fps` audio muxing.
+- **Audio-verify web closed captions with `faster-whisper large-v3` before factual gating:** Live stenographer captions frequently mangle technical proper nouns and agency acronyms phonetically. Slicing key windows with `ffmpeg` and verifying them against local `faster-whisper large-v3` audio transcripts prevents caption artifacts from tripping `G1`/`G2` accuracy gates.
+- **Enforce a 3-Tier Privacy Gate over split SSD/cold storage for personal-memory MCP servers:** Keeping a compact `~2–6 GB` `SQLite + FTS5 + vector` query index on mirrored SSD while keeping bulk blobs cold—and gating ingestion into `Tier 0` (drop promos/2FA), `Tier 1` (full recall), and `Tier 2` (metadata-only sealed vault for tax/SSN/medical/banking PDFs)—prevents sensitive PII from entering LLM prompts.
+- **Design photo-memory ingestion around Google's March 2025 `photoslibrary.readonly` cutoff:** Because personal OAuth apps can no longer crawl full Google Photos libraries via background REST calls, visual-memory pipelines need interactive **Photos Picker API** selections paired with periodic Takeout ingestion.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-03`.
+- **Queued next:** Review and publish the staged `2026-12-02` and `2026-12-03` daily logs alongside `musingsofmy.today` PR #19, advance the `control-room` NotebookLM audio/video production pass, and prototype the personal-memory MCP ingestion gate.

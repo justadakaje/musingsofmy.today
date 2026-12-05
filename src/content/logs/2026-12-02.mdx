@@ -1,0 +1,87 @@
+---
+title: "Wave 7 PR & CWV Gate, Evergreen Bridges, and Daisy-Chained 9:16 Video"
+date: "2026-12-02T20:00:00-06:00"
+summary: "Opened Wave 7 PR #19 on musingsofmy.today (BLOG-26..30 evergreen bridges, ArchifyEmbed, JSON-LD SEO, mobile tables, and check-cwv), triggered manual workflow_dispatch CI after PR webhook skip, and orchestrated 19 keyframe subagents to assemble a locked-camera 18s 9:16 teaser."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "cwv", "seo", "astro", "github-actions", "video-generation", "subagents"]
+skills_used: []
+mcp_servers: ["trello"]
+metrics:
+  active_minutes: 128
+  sessions:
+    total: 25
+    agy_desktop: 24
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 8
+  agent_steps: 767
+  tool_calls:
+    total: 397
+    shell: 54
+    file_edits: 52
+    file_reads: 113
+    mcp: 5
+    web: 1
+  orchestration:
+    plan_handoffs: 9
+    subagents: 19
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 7754346
+    agy_cached: 55014412
+    agy_output: 287575
+    claude_input: 189247
+    claude_cached: 905832
+    claude_output: 5932
+    cache_hit_pct: 87.6
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 0
+    files_changed: 1
+    lines_added: 1
+    lines_deleted: 0
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-02"
+  - kind: "ok"
+    text: "24 agy-desktop + 1 claude-cli · 128m · 397 tools · 19 subagents · 1 commit (+1/-0) · PR #19 open"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Recorded the Wave 7 architectural decision in `AGENTS.md` (`8bd23f0`) and opened [PR #19](https://github.com/justadakaje/musingsofmy.today/pull/19) (`feat/wave7-analytics-momentum`), bundling `BLOG-26` through `BLOG-30`:
+  - **Evergreen Bridges & Discovery (`BLOG-26`):** Added `src/data/evergreen-routing.ts`, `src/components/EvergreenBridge.astro` (rendered outside `[data-post-body]` with `data-wc-ignore`), priority pins in `src/lib/related.ts`, `fetchpriority="high"` on eager hero covers, and `.tag-discovery` footers in `src/pages/tag/[tag].astro`.
+  - **Responsive Diagram Embeds (`BLOG-27`):** Added `<ArchifyEmbed>` (`?embed=1`, `loading="lazy"`, `clamp(420px, 70svh, 680px)`), migrated 4 diagram embeds across `2026-11-05`, `2026-11-26`, and `2026-11-30`, and wired standalone `#blog-return-nav` bars plus canonical/description metadata into `public/archify/*/index.html`.
+  - **SEO & Mobile CWV Gate (`BLOG-28`–`BLOG-30`):** Added `src/lib/seo.ts` (`BreadcrumbList` + enriched `BlogPosting` JSON-LD and zero-JS share links in `PostCta.astro`), accessible `.table-wrapper` containers (`tabindex="0"`, `role="region"`, contextual `aria-label`) + `src/styles/mobile-cwv.css`, intrinsic sizing across media MDX components, and `scripts/check-cwv.mjs` (`2,176/2,176` CWV invariants passing inside `validate.mjs`).
+  - **CI & Board Tracking:** Ran `ci.yml` via `workflow_dispatch` after GitHub's `pull_request` hook left `statusCheckRollup` empty—passing `build`, `deploy` (Cloudflare Workers preview), and `links` (`lychee`)—and linked PR #19 onto cards `BLOG-26`–`BLOG-30` via the `trello` MCP server.
+- **Private Creative Media Pipeline:** Executed an `18.000s` (`432` frames @ `24 fps`, `1080×1920` `9:16`) multi-shot teaser assembly by fanning out `19` subagent artists across reference sheets and shot start/end keyframes, then generating and trimming 5 daisy-chained `gemini-omni-1.2-flash` segments with horizontal guide-line QA contact sheets.
+
+## How I Used Agy & Claude
+
+- **Heavy Agy Desktop orchestration (`24` sessions, `762` steps, `9` plan handoffs):** `1` primary media-pipeline session (`84m`, `466` steps, `259` tool calls) spawned `19` dedicated subagent sessions—each completing in ~`1m` across `8`–`15` steps—to isolate prompt/image iteration for individual character states and shot boundaries before serial video assembly. A second `8m` session (`65` steps, `5` `trello` MCP calls) landed the `AGENTS.md` decision line, pushed PR #19, diagnosed the missing `pull_request` CI trigger, and verified the Cloudflare Workers preview.
+- **Lightweight Claude CLI (`1` session, `12m`, `5` steps):** Handled a standalone non-repo research session outside the development trees (`1` shell call, `1` web lookup), keeping workspace git state untouched.
+
+## Agy /learn & Engineering Takeaways
+
+- **Mark injected post chrome with `data-wc-ignore` and place bridges outside `[data-post-body]`:** `validate.mjs` enforces a strict `±2%` word-count invariant against the frozen WordPress.com baseline. Placing `<EvergreenBridge>` and `<ArchifyEmbed>` outside `[data-post-body]`—or tagging injected UI copy with `data-wc-ignore`—ships rich navigation without tripping content-drift checks.
+- **Pair lazy responsive wrappers with static CWV invariant checks (`scripts/check-cwv.mjs`):** Reserving explicit intrinsic dimensions on `Audio`, `Spotify`, `AppleMusic`, `ApplePodcasts`, `Video`, `Gallery`, and raw post `<img>` tags—and failing `validate.mjs` when any rendered page omits dimensions or lazy attributes—prevents CLS regressions mechanically across `58` routes.
+- **Keep `workflow_dispatch` enabled on `ci.yml` when `pull_request` checks stall:** When a PR open/reopen event fails to attach `statusCheckRollup` checks, dispatching `ci.yml` directly on the feature branch exercises the identical `build`, Cloudflare Workers preview `deploy`, and `lychee` `links` pipeline without dummy commits.
+- **Shard multi-shot keyframe generation into per-frame subagents before video synthesis:** Splitting character-state sheets and start/end keyframes across `19` single-purpose subagents prevents context bleed between shots and keeps token cache hits high (`87.6%` overall) while producing deterministic inputs for `gemini-omni-1.2-flash`.
+- **Verify spatial camera lock with overlaid guide-line contact sheets before muxing:** Generating `6`-up keyframe lock checks (with fixed percentage guide lines) and `1 fps` full-timeline contact sheets catches subtle horizon/scale drift across daisy-chained video clips before final `ffmpeg` concatenation and preview encoding.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-02`.
+- **Queued next:** Review the Cloudflare Workers preview and merge [PR #19](https://github.com/justadakaje/musingsofmy.today/pull/19) into `main`, move `BLOG-26`–`BLOG-30` to Done in Trello, and publish this `2026-12-02` daily log.
