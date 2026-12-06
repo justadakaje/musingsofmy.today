@@ -1,0 +1,94 @@
+---
+title: "PQC Edge Sweep, Cortex Spine, Dec 1–4 Log Pipeline & S26.E1204"
+date: "2026-12-05T20:00:00-06:00"
+summary: "Hardened 5 personal Cloudflare zones and 14 public endpoints for Post-Quantum Cryptography (X25519MLKEM768) with strict TLS 1.3 and DNSSEC, bootstrapped the Cortex 3-tier privacy memory spine + MCP server, published musingsofmy.today PRs #20–#23 (S26.E1204, Dec 1–4 work logs, and /privacy/), and shipped Wave 5 studio skills alongside SkyAlertsApp fixes."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "SkyAlertsApp", "daw-agent-skills", "livestream-production", "cortex"]
+tags: ["work-log", "pqc", "tls", "cloudflare", "mcp", "privacy", "podcastinator", "astro"]
+skills_used: ["automation", "daily-work-log", "native_swarm"]
+mcp_servers: ["cloudflare", "cortex", "daw-cloud-brain", "trello"]
+metrics:
+  active_minutes: 666
+  sessions:
+    total: 45
+    agy_desktop: 45
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 37
+  agent_steps: 4126
+  tool_calls:
+    total: 2405
+    shell: 555
+    file_edits: 355
+    file_reads: 597
+    mcp: 98
+    web: 48
+  orchestration:
+    plan_handoffs: 27
+    subagents: 19
+    compactions: 2
+    learns: 0
+  tokens:
+    agy_input: 27291006
+    agy_cached: 192417302
+    agy_output: 1532600
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 87.6
+  git:
+    commits: 17
+    bot_commits: 0
+    public_commits: 5
+    private_commits: 12
+    files_changed: 180
+    lines_added: 23997
+    lines_deleted: 1722
+  github:
+    prs_merged: 8
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Opened dependency bump PRs on wow-addons (#72, cross-spawn 7.0.6 -> 7.1.2 in /mcp) and a private studio skills repo (#41 cross-spawn, #42 websocket-driver)."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-05"
+  - kind: "ok"
+    text: "45 agy-desktop · 666m · 2,405 tools · 19 subagents · 17 commits (+24.0k/-1.7k) · 8 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):** Merged four PRs into `main`:
+  - **Runtime Reality S26.E1204 & Platform Backfill ([PR #20](https://github.com/justadakaje/musingsofmy.today/pull/20), [PR #22](https://github.com/justadakaje/musingsofmy.today/pull/22)):** Published the *FAA Hearings Part 2* RCA post with a `564`-line Whisper transcript, custom dark-mode diagrams, and updated podcast RSS feed, then backfilled the verified Apple Podcasts, Spotify, and YouTube episode links.
+  - **Dec 1–4 Daily Work Logs & Automated Publisher ([PR #21](https://github.com/justadakaje/musingsofmy.today/pull/21)):** Published `2026-12-01` through `2026-12-04` work logs and codified the isolated `work-log-publisher` linked-worktree PR squash-merge workflow in `AGENTS.md` (retiring legacy Grok Bot polling).
+  - **Privacy Policy Page ([PR #23](https://github.com/justadakaje/musingsofmy.today/pull/23)):** Added `/privacy/` (`src/content/pages/privacy/index.mdx`) and wired the footer Privacy Policy link in `src/layouts/Base.astro`.
+- **Personal Stack Post-Quantum Cryptography (PQC) Sweep:** Hardened 5 personal Cloudflare zones (`origin_post_quantum_encryption: "preferred"`, `ssl: "strict"`, `min_tls_version: "1.3"`, `always_use_https: "on"`, HSTS, DNSSEC ECDSA P-256 / Algorithm 13, CAA, and TLS-RPT), replaced DNS-only wildcard CNAME redirectors with proxied `AAAA 100::` + Cloudflare Single Redirect Rules, synced `Strict-Transport-Security` headers across 3 Workers repos (`musingsofmy.today`, `kenhen-win`, `livestream-production`), and built a repeatable zero-dependency Python 3 + Node 24 verification script confirming `X25519MLKEM768` (`kex 4588`) across all 14 public endpoints.
+- **Cortex Memory Spine (`cortex`, private):** Locked the Cortex master architecture spec and dual-agent governance (`db3b88d`), then landed `CX-01` (`1c01851`, `+13,038/-15` across `55` files) via `/swarm`—implementing the memory spine, a 3-tier privacy gate, and the dual-agent `cortex` MCP server.
+- **SkyAlertsApp (private):** Merged PR `#100` (bounding the `select_digest` admin query, adding admin preview loading/error UX, embedding the 60s YouTube tour on `welcome.html` with Free vs. Pro tiers, and moving `reality-check` to a `noindex` route) and PR `#101` (ordering the 12-week survey blend newest-first and adding a Latest Rubin alert status pill), verified by live browser QA subagents.
+- **DAW Studio Skills & Creative Media (`daw-agent-skills` & `livestream-production`, private):** Merged PR `#39` (whitelisting and ingesting 15 rolling-bassline tutorials `YT-0025..YT-0039` into `daw-cloud-brain`), PR `#40` (`Wave 5`: 7 Antigravity/Claude studio skills, 6 CLIs, `test-wave5`, and a cross-harness `HANDOFF.md`), iterated 17 keyframe/character artist subagents for an animated `9:16` teaser revision, and updated `hud.kenhen.win` (`11e275d`) with the `Google Antigravity` badge and 10-card 2027 Roadmap dock.
+
+## How I Used Agy & Claude
+
+- **Full-day Agy Desktop orchestration (`45` sessions, `666m`, `4,126` steps, `2,405` tool calls, `87.6%` cache hit, `0` Claude sessions):**
+  - A `138m` (`582`-step, `317`-tool, `8`-handoff, `1`-compaction) podcast production session regenerated clean Studio audio, ran verification gates, shipped *Runtime Reality* `S26.E1204` ([PR #20](https://github.com/justadakaje/musingsofmy.today/pull/20) + [PR #22](https://github.com/justadakaje/musingsofmy.today/pull/22)), and switched leaf backfill lookups onto 1Password service-account in-memory auth.
+  - Two `61m` flagship build sessions ran side by side: one used `native_swarm` + `2` live QA verifier subagents (`344` steps) on `skyalerts.space` admin preview fixes, Rubin telemetry checks, and `Trends` ordering; the other (`432` steps, `1` compaction) spawned `17` `image-generator` keyframe subagents across `Video7` / `Video7v2` iterations.
+  - Focused architecture & ops sessions drove the `41m` (`291`-step, `18` `cloudflare`/`cortex` MCP calls) PQC readiness sweep, `34m` (`166`-step) Dec 1–4 work-log automation setup, `28m` (`219`-step, `23` `daw-cloud-brain` MCP calls) Wave 5 studio skills build, and `26m` (`178`-step, `23` `trello` MCP calls) `CX-01` Cortex swarm.
+
+## Agy /learn & Engineering Takeaways
+
+- **Replace wildcard registrar CNAME redirectors with proxied `AAAA 100::` + Edge Redirect Rules:** DNS-only `*.domain` CNAMEs pointing at a registrar redirector shadow `_mta-sts` and `_smtp._tls` TXT records and bypass edge TLS policy. Removing the wildcard CNAMEs, anchoring hostnames on proxied `AAAA 100::` with Cloudflare Single Redirect Rules (`307`), and setting `origin_post_quantum_encryption: "preferred"`, `ssl: "strict"`, `min_tls_version: "1.3"`, HSTS, CAA, and DNSSEC (Algorithm 13) lets all 14 public endpoints negotiate `X25519MLKEM768` (`kex 4588`) and reject TLS 1.0/1.1/1.2 downgrades.
+- **Keep daily work-log automation isolated in a dedicated linked worktree with a fail-closed gate:** Running `harvest-day.mjs` inside a dedicated `work-log-publisher` worktree (`git fetch origin main && git checkout -B chore/work-log-publisher origin/main && git clean -fd`) prevents unrelated WIP in the primary repo from ever entering a log PR. Gating commits on `audit-logs.mjs` (`0` findings), `astro check`, `astro build`, `validate.mjs`, and `npm test`—then squash-merging and polling `mergeCommit.oid` on `main`—keeps automated daily publishing deterministic.
+- **Bound admin digest queries and pair UI triggers with explicit loading/error states:** An admin preview button that only changes visual state on click masked an unbounded `select_digest` query and a silent failure path. Bounding `select_digest`, adding explicit loading/error states, and gating deployment behind live browser QA subagents prevents silent admin-panel dead ends.
+- **Put a 3-tier privacy gate directly in the personal-memory MCP spine (`cortex`):** Separating sensitive personal/household context behind an explicit tier filter inside the `cortex` MCP server—and locking dual-agent governance rules up front—lets both Antigravity and Claude Code share structured memory without risking accidental exposure in public workspaces.
+- **Distribute studio workflows as dual-harness skills + CLIs (`HANDOFF.md`):** Turning ingested domain tutorials (`YT-0025..YT-0039` in `daw-cloud-brain`) into `7` paired skills, `6` runnable CLIs, an automated wave test script, and a Claude-compatible `HANDOFF.md` ensures collaborator harnesses stay synchronized with zero manual prompt copy-pasting.
+- **Route release-backfill scripts through 1Password service-account `op-run.mjs` instead of interactive biometric prompts:** When a YouTube/Spotify/Apple backfill script prompts for desktop biometric unlock mid-pipeline, unattended runs stall; binding API keys in memory via `op-run.mjs` keeps release scripts non-interactive without writing credentials to disk.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** `dependabot[bot]` opened [wow-addons#72](https://github.com/justadakaje/wow-addons/pull/72) (`cross-spawn` `7.0.6` → `7.1.2` in `/mcp`) plus `#41` (`cross-spawn`) and `#42` (`websocket-driver`) in a private studio skills repository (`0` human/collaborator bot alerts).
+- **Queued next:** Paste the Cloudflare ECDSA P-256 DNSSEC DS records at the registrar for the 4 non-Cloudflare-Registrar zones and re-run `pqc-sweep.py --require-dnssec`, rotate Resend DKIM keys to 2048-bit, merge pending `dependabot[bot]` PRs, and publish the `2026-12-05` daily work log automatically via `work-log-publisher`.
