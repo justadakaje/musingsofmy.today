@@ -1,0 +1,96 @@
+---
+title: "Zero-Waste Video Safeguards, Local Diffusion Sizing & Weekly RUM Digest"
+date: "2026-12-07T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #25 (2026-12-06 work log), pulled a Cloudflare RUM weekly digest (+127.3% pageloads, 414 ms P75 LCP), assembled a 55s multi-clip 9:16 video kit via 10 keyframe subagents, hit the Gemini API monthly spend cap (HTTP 429), and baked five zero-waste anti-re-render guardrails into track-teaser-video alongside a 16 GB VRAM local ComfyUI + Wan 2.2 FLF2V migration blueprint."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "video-generation", "ffmpeg", "comfyui", "cloudflare", "rum", "automation", "dependabot"]
+skills_used: ["daily-work-log", "wow-state"]
+mcp_servers: ["cloudflare"]
+metrics:
+  active_minutes: 78
+  sessions:
+    total: 15
+    agy_desktop: 15
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 8
+  agent_steps: 512
+  tool_calls:
+    total: 275
+    shell: 57
+    file_edits: 37
+    file_reads: 72
+    mcp: 2
+    web: 4
+  orchestration:
+    plan_handoffs: 6
+    subagents: 10
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 3381770
+    agy_cached: 26920639
+    agy_output: 211675
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 88.8
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 2
+    lines_added: 186
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 2
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Opened dependency bump PRs on SkyAlertsApp (#106 minimatch, #107 actions group, #108 npm-minor-patch) and a private studio skills repo (#43 actions/setup-node 7.1.0 -> 7.2.0), superseded SkyAlertsApp #95 and #97, and flagged missing dependencies, lane:frontend, and lane:devops labels."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-07"
+  - kind: "ok"
+    text: "15 agy-desktop · 78m · 275 tools · 10 subagents · 2 commits (+186/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-06 Daily Work Log ([PR #25](https://github.com/justadakaje/musingsofmy.today/pull/25), `2968887`):** Harvested, audited, validated, and squash-merged the [2026-12-06 entry](https://musingsofmy.today/log/2026-12-06/) (`+93/-0`) via the isolated `work-log-publisher` worktree.
+  - **Weekly Cloudflare RUM Digest (`cloudflare` MCP):** Queried week-over-week Real User Monitoring metrics (`2026-11-30` → `2026-12-07` vs. prior 7 days), recording **500** pageloads (**+127.3%** WoW), **440** visits (**+193.3%** WoW), and **380** Web Vitals samples (**+216.7%** WoW) led by `/2026/11/30/lazarus-dormant-neurons-pir-rca/` (`64` pageloads) and `/2026/12/04/get-used-to-it-part-2/` (`18` pageloads). Core Web Vitals remained **Good** at P75 (**LCP** `414 ms`, `-26 ms`; **INP** `24 ms`; **CLS** `0.083`, up from `0.000` and flagged to watch against the `0.100` ceiling).
+- **Creative Media Pipeline & Zero-Waste Safeguards (`track-teaser-video`, local skill):**
+  - **55s Dual-Act 9:16 Video Assembly:** Generated 10 normalized `1080×1920` keyframes via single-purpose artist subagents, diagnosed an `INVALID_ARGUMENT` inline payload limit on multi-PNG FLF2V pairs by converting Part B keyframes to `456–480 KB` JPEGs, visually QA'd `2 fps` per-clip contact sheets to catch silhouette morphing and duplicate-prop defects, and assembled silent `20s`, `35s`, and `55s` masters plus Discord preview cuts before hitting the Gemini API monthly spend cap (`HTTP 429 too_many_requests`) on the final polish pass.
+  - **Five Zero-Waste Anti-Re-Render Guardrails:** Hardened `teaser-video.mjs`, `references/brand-packs.json` (`schemaVersion: "1.1.0"`), and `references/avatar-bible.md` (Section 6), synced the updated spec to cloud storage, and passed an offline 6-check verification suite covering:
+    1. **Auto-Injected `canonGuards`:** Automatically appends locked silhouette, faceless, front-only lettering, and prop-permanence rules when matching brand keywords or `--avatar` states (`--canon-guards` / `--no-canon-guards`), leaving pure candy presets (`answer-pastel`) untouched.
+    2. **Auto-JPEG Inline Payload Guard (`4.2 MB` / `4.8 MB`):** `prepareInlineReferenceImages()` transcodes `.png` references via FFmpeg (`-q:v 2`, fallback `-q:v 5`) in a temp directory whenever combined inline images exceed `4.2 MB` and fails closed above `4.8 MB` (`--no-auto-jpeg` opt-out) without altering source PNGs.
+    3. **Pre-Flight Prompt & Frame Linter (`--strict-preflight`):** Flags `DUPLICATE_START_END_FRAME`, `FLF2V_MISSING_CAMERA_LOCK`, `WALK_MISSING_FORWARD_CUE`, `MISSING_NEGATIVE_OVERLAY_GUARD`, and `INLINE_PAYLOAD_OVER_LIMIT` offline before billing an API call.
+    4. **Resumable Batch Idempotency (`--skip-existing`):** Probes existing non-empty `.mp4` + `.manifest.json` outputs in `batch` mode and skips completed clips instead of re-billing.
+    5. **Hard `--max-renders` Burst Cap:** Counts non-skipped planned renders prior to clip 1 and aborts offline if the batch exceeds `--max-renders` (default `8`).
+  - **Local Diffusion & Producer Onboarding Architecture:** Sized a local `16 GB` VRAM (`RTX 5060 Ti` Blackwell `sm_120`, `FP8`/`BF16`/`FP4` + `SageAttention`), `64 GB` system RAM, and dedicated NVMe SSD workflow running local **ComfyUI + Wan 2.2 14B FLF2V (`GGUF Q5_K_M`/`Q8_0` + `Lightx2v` distillation LoRA)** + `RIFE` (`16 → 24 fps`) + `Real-ESRGAN` for `$0`/clip local FLF2V synthesis. Also scoped a zero-install FFmpeg audio-bounce audit onboarding flow (`experienceTier: "pro"` `producerProfile`) for a veteran audio engineer with zero prior AI tooling.
+
+## How I Used Agy & Claude
+
+- **Focused Agy Desktop execution (`15` sessions, `78m` active time, `512` steps, `275` tool calls, `88.8%` cache hit, `0` Claude sessions):**
+  - A `56m` (`310`-step, `173`-tool, `6`-handoff, `1`-compaction) creative-pipeline session coordinated `10` keyframe subagent artists, debugged a private Discord watcher sidecar's cursor state, converted and QA'd the 8-clip `55s` assembly, architected the local `16 GB` VRAM ComfyUI migration after hitting `HTTP 429`, and built + verified all five `teaser-video.mjs` anti-re-render safeguards.
+  - A `9m` (`75`-step, `48`-tool) `daily-work-log` session harvested, audited, validated, and squash-merged `2026-12-06` via [PR #25](https://github.com/justadakaje/musingsofmy.today/pull/25), and a `1m` (`12`-step, `2` `cloudflare` MCP calls) session generated the weekly Cloudflare RUM analytics digest.
+
+## Agy /learn & Engineering Takeaways
+
+- **Enforce inline payload caps (`4.2 MB` / `4.8 MB`) with temp-directory FFmpeg JPEG transcoding:** Passing two uncompressed `1080×1920` PNG keyframes inline to `gemini-omni-1.2-flash` triggers `INVALID_ARGUMENT` payload rejections once combined bytes cross ~`4.2–4.8 MB`. Adding `prepareInlineReferenceImages()` to transcode `.png` inputs to temp-directory JPEGs (`-q:v 2`, fallback `-q:v 5`) above `4.2 MB` and fail closed above `4.8 MB` eliminates mid-batch rejections while preserving lossless `.png` sources on disk.
+- **Make batch video pipelines idempotent and budget-capped before clip 1 (`--skip-existing`, `--max-renders`):** Re-running a multi-clip batch spec after a single defect wastes paid renders on already-clean clips. Probing existing non-empty `.mp4` + `.manifest.json` pairs with `--skip-existing` and enforcing an offline `--max-renders` count (default `8`) before the first API request prevents accidental full-batch re-bills.
+- **Lint FLF2V prompts and auto-inject brand canon guards prior to API dispatch:** Omitting explicit camera-lock phrasing, forward-locomotion cues, or character silhouette/prop-permanence constraints causes morphing and extra-furniture drift that only surface after paid rendering. Auto-appending `canonGuards` from `brand-packs.json` and failing closed via `--strict-preflight` on `DUPLICATE_START_END_FRAME`, `FLF2V_MISSING_CAMERA_LOCK`, or `WALK_MISSING_FORWARD_CUE` catches prompt omissions at `$0` cost.
+- **Size local FLF2V diffusion rigs around both peak VRAM (`16 GB`) and model offload RAM (`64 GB`):** `Wan 2.2 14B FLF2V` peaks around `14.5–15.8 GB` VRAM at inference while its dual high/low-noise diffusion weights plus T5 text encoder exceed `30 GB` combined. Pairing a `16 GB` Blackwell GPU (`FP8` + `SageAttention`) with `64 GB` system RAM keeps ComfyUI weight streaming in memory without disk paging once cloud API spend caps (`HTTP 429`) are reached.
+- **Keep Cloudflare RUM WoW comparisons honest about `AdaptiveGroups` scaling:** Cloudflare's `AdaptiveGroups` engine scales prior-window buckets in multiples of `10` (so `0` prior-week INP or CLS reads can reflect low sample buckets rather than literal zero), and `orderBy: [count_DESC]` can return empty arrays on sparse prior-window referrer queries—worth annotating alongside P75 LCP (`414 ms`) and CLS (`0.083`) shifts.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** `dependabot[bot]` opened `SkyAlertsApp` PRs `#106` (`minimatch`), `#107` (Actions group), and `#108` (`npm-minor-patch`), opened `#43` (`actions/setup-node` `7.1.0` → `7.2.0`) on a private studio skills repository, closed superseded `SkyAlertsApp` PRs `#95` and `#97`, and commented on missing `dependencies`, `lane:frontend`, and `lane:devops` labels in `SkyAlertsApp`.
+- **Queued next:** Create the missing Dependabot labels (`dependencies`, `lane:frontend`, `lane:devops`) and triage open `SkyAlertsApp` / studio skills dependency PRs, either raise the Gemini project spend cap or bring the local ComfyUI `Wan 2.2` workflow online for Video 8 v2 polish, and ship the zero-install audio-bounce analysis workflow.
