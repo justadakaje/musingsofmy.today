@@ -1,0 +1,90 @@
+---
+title: "Video 8 v5 69s Render, Keyframe Bridge Architecture & DDR4/NVMe Upgrade Prep"
+date: "2026-12-08T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #26 (2026-12-07 work log), iterated a 9:16 stop-motion storyboard across v4 (30s) and v5 (34s) with staggered keyframe subagents and a 21s bridge frame, rendered 7 clips (41s) on Shot 1 to assemble the 69s silent master after lifting the Gemini spend cap, and ran GPT/WinRE + JEDEC memory pre-flight checks for a 64 GB DDR4 / 2 TB NVMe workstation upgrade."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "video-generation", "ffmpeg", "gemini-api", "google-drive", "hardware", "automation"]
+skills_used: ["daily-work-log", "track-teaser-video"]
+mcp_servers: []
+metrics:
+  active_minutes: 85
+  sessions:
+    total: 22
+    agy_desktop: 22
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 5
+  agent_steps: 557
+  tool_calls:
+    total: 283
+    shell: 46
+    file_edits: 29
+    file_reads: 85
+    mcp: 0
+    web: 0
+  orchestration:
+    plan_handoffs: 4
+    subagents: 18
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 6853000
+    agy_cached: 32317596
+    agy_output: 192249
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 82.5
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 2
+    lines_added: 192
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-08"
+  - kind: "ok"
+    text: "22 agy-desktop · 85m · 283 tools · 18 subagents · 2 commits (+192/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-07 Daily Work Log ([PR #26](https://github.com/justadakaje/musingsofmy.today/pull/26), `d80d581`):** Harvested, audited, validated, and squash-merged the [2026-12-07 entry](https://musingsofmy.today/log/2026-12-07/) (`+96/-0`, `2` commits / `2` files across branch and squash-merge) via the isolated `work-log-publisher` worktree.
+- **Creative Media Pipeline (`track-teaser-video`, local skill):**
+  - **Part A v4 (`30s`, `9:16`) Storyboard & Spend-Cap Gate:** Built and visually QA'd a 6-frame `1080×1920` storyboard (`kA0`–`kA5`), recovered from parallel `gemini-3.1-flash-image` `HTTP 503 UNAVAILABLE` bursts by staggering `image-generator` subagents sequentially, passed `teaser-video.mjs batch --dry-run` (`canonGuardsApplied: true`, `preflightWarnings: []`), stopped cleanly on clip 1 when `gemini-omni-1.2-flash` hit the monthly spend cap (`HTTP 429 too_many_requests`), and delivered the 13-file storyboard kit to Google Drive and Discord.
+  - **Part A v5 (`34s`, `9:16`) Revision & Full `69s` Silent Master:** Applied five continuity fixes in `v5` (pixel-locked `kA0` camera/bed framing across all 6 frames, lowered collar exposing all 3 chest stitch groups, bare-rug prop separation, consistent companion hip-heart detail, and exact `BREAK MY HEART / OUT FRIDAY` wall typography), generated a `21s` bridge keyframe (`kA2b_v5`), and—after raising the Gemini spend cap—rendered all `7` queued clips (`6` Part A v5 clips totaling `34s` + `1` single-chair Part B finale fix `b5_v2` `7s`, `41s` of video in `7m55s` with `0` retries). Inspected `2 fps` per-clip contact sheets and `1 fps` master QA grids, assembled silent `1080×1920` `24 fps` masters (`34s` / `816` frames, `35s` / `840` frames, `69s` / `1656` frames) plus `< 6 MB` `720×1280` previews, and uploaded the 17-file kit to Google Drive with exponential backoff after hitting a per-minute `RATE_LIMIT_EXCEEDED` (`HTTP 403`) quota wall.
+- **Workstation Hardware Upgrade & Local Daemon Recovery:**
+  - **Storage & Memory Pre-Flight (`Win32_DiskPartition` / CPU-Z):** Inspected the primary OS disk prior to the `2 TB` NVMe + `64 GB` DDR4 upgrade, confirming `GPT` + `UEFI` readiness while catching a trailing `0.90 GB` WinRE partition immediately after the `222 GB` `C:` volume (`Partition #2` -> `Partition #3`). Confirmed the newly seated `2 × 32 GB` DDR4 kit booted cleanly in Dual Channel (`2 × 64-bit`) at JEDEC `DDR4-2666` (`1330.4 MHz`), mapped ASRock `OC Tweaker` `XMP 2.0 Profile 1` (`1800 MHz` / `DDR4-3600`, with `3400`/`3200 MT/s` step-downs for dual-rank stability on B450), and queued an `M2 × 3 mm` screw/standoff pickup for the NVMe install.
+  - **LAN Server Daemon Restarts:** Restarted a local Node LAN mockup server three times following host server restarts using in-memory `op-run.mjs` token injection and verified `HTTP 200` on its routes.
+
+## How I Used Agy & Claude
+
+- **100% Agy Desktop orchestration (`22` sessions, `85m` active time, `557` steps, `283` tool calls, `82.5%` cache hit, `0` Claude sessions):**
+  - The primary `41m` (`253`-step, `136`-tool, `18`-subagent, `3`-handoff) creative session coordinated 18 `image-generator` subagents across the `v4` (`30s`) storyboard, the `v5` (`34s`) revision, and the `21s` bridge keyframe before executing the `7`-clip `gemini-omni-1.2-flash` batch render and `17`-file Drive delivery.
+  - A `16m` (`27`-step, `1`-handoff) session kept the local LAN server daemon online across server restarts, a `9m` (`75`-step, `43`-tool) `daily-work-log` session published [PR #26](https://github.com/justadakaje/musingsofmy.today/pull/26), and a `1m` (`13`-step) session ran storage/BIOS diagnostics for the workstation RAM and SSD upgrade.
+
+## Agy /learn & Engineering Takeaways
+
+- **Stagger `image-generator` subagents sequentially when parallel bursts trigger `HTTP 503 UNAVAILABLE`:** Launching 5 keyframe subagents simultaneously caused `gemini-3.1-flash-image` capacity `503` errors on 2 slots (`kA2` and `kA5`). Switching to staggered one-at-a-time subagent calls eliminated capacity contention and completed all storyboard edits cleanly without wasted retries.
+- **Insert a bridge keyframe (`kA2b`) when an FLF2V beat sequence exceeds the `10s` per-clip ceiling:** Expanding Part A to `34s` while separating the wall-text reveal (`12–21s`) from the character wake-up (`21–24s`) left a `12s` span between `kA2` and `kA3`—above `gemini-omni-1.2-flash`'s `10s` per-clip limit. Generating a single `21s` bridge frame (wall words complete, character still asleep) split the `12s` gap into `9s` + `3s` clips and let all 7 clips pass on Shot 1.
+- **Anchor multi-frame storyboard edits directly to `Image1` (`kA0`) instead of chaining frame-to-frame:** Editing each keyframe exclusively from its immediate predecessor compounds tiny framing shifts into visible camera zoom and bed drift by frame 4. Passing `kA0` as the master camera/layout anchor for `kA3`–`kA5` kept static-tripod proportions pixel-locked across the entire `34s` sequence.
+- **Make bulk Google Drive uploaders resumable with 15–30s backoff on `RATE_LIMIT_EXCEEDED` (`HTTP 403`):** Uploading 17 large `.mp4` and `.png` artifacts back-to-back via `gdrive mutate upload` hit `drive.googleapis.com` per-minute `Queries` limits (`defaultPerMinutePerProject`) mid-run. Reusing the created folder ID, skipping already-uploaded files, and sleeping `15s * attempt` on `403`/`rateLimitExceeded` finished the remaining 15 uploads cleanly without duplicates.
+- **Inspect `Win32_DiskPartition` for trailing WinRE partitions before NVMe cloning, and verify XMP after DDR4 swaps:** Confirming `GPT` + `UEFI` clears the boot-mode hurdle, but catching a `0.90 GB` WinRE partition right behind the `222 GB` OS volume avoids sector-by-sector clones that strand `1.6+ TB` of unallocated space behind WinRE. On the RAM side, fresh `DDR4-3600` (`2 × 32 GB`) kits default to `1330.4 MHz` (`DDR4-2666` JEDEC) until `XMP 2.0 Profile 1` is enabled in BIOS (with `3400`/`3200 MT/s` step-downs ready if dual-rank stability requires it on B450).
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-08`.
+- **Queued next:** Pick up an `M2 × 3 mm` screw/standoff to install and clone onto the `2 TB` Samsung 9100 PRO NVMe, enable `XMP 2.0` (`DDR4-3600` or `3400`/`3200` fallback) in BIOS, install the RTX `5060 Ti 16 GB` when it arrives Friday (and prep the GPU trade-in ahead of Dec 20), mux audio onto the `69s` Video 8 master when ready, and triage open `dependabot[bot]` PRs.
