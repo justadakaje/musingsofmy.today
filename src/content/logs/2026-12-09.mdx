@@ -1,0 +1,93 @@
+---
+title: "Hybrid SQLite + Obsidian Architecture, 1Password MCP Bridge & Thin Coordinator Design"
+date: "2026-12-09T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #27 (2026-12-08 work log), replaced plaintext Google ADC auth on the google-developer-knowledge MCP plugin with an in-memory 1Password stdio-to-HTTP bridge, designed a Hybrid SQLite Hippocampus + Obsidian Vault Neocortex architecture, architected a Thin Coordinator + fresh self-subagent routing model for the Discord watcher sidecar, and reconciled multi-source project state across Cortex and Trello."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "mcp", "1password", "sqlite", "obsidian", "architecture", "automation"]
+skills_used: ["daily-work-log", "studio-color-calibration"]
+mcp_servers: ["cortex", "trello"]
+metrics:
+  active_minutes: 48
+  sessions:
+    total: 5
+    agy_desktop: 5
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 9
+  agent_steps: 408
+  tool_calls:
+    total: 290
+    shell: 54
+    file_edits: 10
+    file_reads: 84
+    mcp: 97
+    web: 0
+  orchestration:
+    plan_handoffs: 3
+    subagents: 0
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 3240946
+    agy_cached: 17341827
+    agy_output: 136763
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 84.3
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 0
+    files_changed: 1
+    lines_added: 90
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-09"
+  - kind: "ok"
+    text: "5 agy-desktop · 48m · 290 tools · 97 mcp · 1 commit (+90/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-08 Daily Work Log ([PR #27](https://github.com/justadakaje/musingsofmy.today/pull/27), `e152f82`):** Harvested, audited, validated, and squash-merged the [2026-12-08 entry](https://musingsofmy.today/log/2026-12-08/) (`+90/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **MCP Credential & Bridge Repair (`google-developer-knowledge` `v1.0.5`):**
+  - **Zero-Disk 1Password Bridge Migration:** Diagnosed why `google-developer-knowledge_knowledge` failed to start (`google: could not find default credentials`) after plugin `v1.0.5` shipped `"authProviderType": "google_credentials"` in `mcp_config.json`. Replaced ADC discovery with `op-run.mjs` + `mcp-http-bridge.mjs`, injecting the `X-Goog-Api-Key` header strictly in memory via a 1Password secret reference while preserving the plugin's `User-Agent` and `X-Goog-Api-Client` attribution headers. Verified end-to-end with `verify-dk-mcp.mjs` (`initialize` `protocolVersion: "2025-03-26"`, `tools/list` returning `search_documents`, `answer_query`, and `get_documents`).
+- **Personal Memory & Local Knowledge Architecture (`cortex`, private repo):**
+  - **Hybrid "SQLite Hippocampus + Obsidian Vault Neocortex" Design:** Re-evaluated `CX-01`'s pure-SQLite/RAG blueprint against Markdown SecondBrain workflows and installed Obsidian locally to inspect `CX-01`'s generated brief. Designed a two-layer split: `node:sqlite` (`WAL` + `FTS5` + `sqlite-vec` + `BEFORE INSERT ON chunks` privacy trigger) remains the raw ingestion, deduplication, and 3-Tier privacy firewall, while an Obsidian Vault compiles concise `[[wikilinked]]` dossiers with a human-owned notes section. Completed a five-gap security and self-hosted Docker review (OCR-before-cloud for Tier-2 scans, prompt-injection boundaries on compiled Markdown, atomic SQLite snapshots, `127.0.0.1`-only container bindings, and delegating OCR/push plumbing to Paperless-ngx and Home Assistant rather than custom web UIs).
+- **Autonomous Discord Sidecar Delegation Design (`ilya-discord-watcher` / `track-teaser-video`, local):**
+  - **Thin Coordinator + Fresh `self` Subagent Architecture:** Addressed context bloat on a marathon creative-pipeline session (`134` subagents, `268` artifacts) where `watch-ilya.mjs` had been injecting Discord bursts inline into the parent thread. Designed a 4-part delegation contract—externalizing studio state to a `<= 4 KB` disk ledger (`STUDIO_STATE.md` + `studio-state.json`), prohibiting inline tool runs in `buildWakeupPrompt`, returning only 5–8 line worker receipts before `manage_subagents(Action: "kill")`, and cutting over to a clean coordinator conversation—and locked the routing mode and cutover choices ahead of implementation.
+- **Multi-Source State Reconciliation (`cortex` + `trello` MCPs):**
+  - **Board-to-Database Alignment:** Audited and reconciled completed project milestones, postponed backlog schedules, checklist items, and recurring maintenance reminders across a private Trello board, local `cortex.sqlite` tables, and markdown briefs (`97` MCP calls total, pacing mutations around Trello API rate-limit windows).
+
+## How I Used Agy & Claude
+
+- **100% Agy Desktop across 5 focused sessions (`48m` active time, `408` steps, `290` tool calls, `84.3%` cache hit, `0` Claude sessions):**
+  - A `19m` (`250`-step, `197`-tool, `97`-MCP, `1`-handoff) state-reconciliation session cross-checked `cortex` and `trello` MCP records against email/calendar/doc evidence and batched board updates cleanly around API rate limits.
+  - A `14m` (`19`-step, `9`-tool) architectural challenge and security review evaluated Obsidian vs. pure SQLite RAG and scoped the Hybrid Neocortex + hardened Docker design.
+  - A `9m` (`69`-step, `40`-tool) `daily-work-log` run shipped [PR #27](https://github.com/justadakaje/musingsofmy.today/pull/27), a `4m` (`30`-step, `19`-tool, `1`-compaction, `1`-handoff) session designed the Discord watcher subagent delegation architecture, and a `2m` (`40`-step, `25`-tool, `1`-handoff) session repaired and verified the `google-developer-knowledge` MCP server.
+
+## Agy /learn & Engineering Takeaways
+
+- **Replace `"authProviderType": "google_credentials"` with an in-memory `op-run.mjs` stdio-to-HTTP bridge (and watch for plugin updates overwriting `mcp_config.json`):** Plugins that ship `google_credentials` expect plaintext Application Default Credentials on disk. Wrapping `mcp-http-bridge.mjs` under `op-run.mjs` keeps API keys strictly in process memory with zero biometric prompts on server restart, while preserving required `User-Agent` and `X-Goog-Api-Client` headers—and running a direct JSON-RPC `initialize` + `tools/list` probe catches `UV_HANDLE_CLOSING` exit-time teardown noise on Windows Node `v24.19.0` separately from protocol success.
+- **Split raw ingestion (`SQLite Hippocampus`) from human-agent co-editing (`Obsidian Vault Neocortex`):** Chunked SQLite RAG (`FTS5` + `sqlite-vec`) excels at searching tens of thousands of raw emails and enforcing database-level privacy triggers (`BEFORE INSERT ON chunks`), while plain `.md` files with YAML frontmatter and `[[wikilinks]]` let agents use native file/grep tools and let humans correct facts directly in a preserved `## Ken's Notes` section.
+- **Avoid iCloud Drive on Windows for Obsidian vaults when local agents read the tree:** iCloud for Windows silently evicts files into cloud-only placeholders and spawns duplicate conflict copies, breaking local agent reads and SQLite-to-Markdown compilers. Prefer Official Obsidian Sync, private Git sync, or self-hosted LiveSync on Windows ↔ iOS bridges.
+- **Isolate long-running watcher sidecars behind a Thin Coordinator + disk-backed state ledger (`STUDIO_STATE.md`):** Injecting multi-step creative bursts directly into one parent chat accumulates hundreds of subagents and repeated compactions. Persisting continuity in a `<= 4 KB` disk ledger and having `buildWakeupPrompt` spawn an isolated `self` subagent per burst—returning only a 5–8 line receipt before `manage_subagents(kill)`—caps coordinator context growth to ~150 tokens per burst.
+- **Treat OCR-before-cloud and prompt-injection boundaries as schema invariants in personal RAG pipelines:** Scanned PDFs or photos lack text layers prior to local OCR, so un-OCR'd blobs must never hit cloud classification or indexing before Tier-2 PII/tax checks run; likewise, compiled Markdown notes derived from untrusted external emails should isolate raw snippets and keep human-authored sections non-overwritable.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-09`.
+- **Queued next:** Cut over the `ilya-discord-watcher` sidecar to the new pinned Coordinator conversation (`watch-ilya.mjs --set-conversation`), run the Docker image security pentest gate before spinning up local Paperless-ngx / Home Assistant / Ollama containers for the Hybrid Cortex stack, and install the workstation `2 TB` NVMe + `RTX 5060 Ti 16 GB` hardware upgrades.
