@@ -1,0 +1,95 @@
+---
+title: "Cortex Six-Control Hardening, Docker Pentest Gate, Obsidian Compiler & 2D Motion Loops"
+date: "2026-12-10T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #28 (2026-12-09 work log), landed Cortex's 47-file hardening and Obsidian Vault compiler commit (+7,001/-185), completed a 5-image Docker security pentest gate before standing up Paperless-ngx/Home Assistant/Ollama Compose stacks, cut over the #ilya-studio coordinator to deliver $0-spend 2D wiggle-loop promos, and merged 5 Dependabot PRs on wow-addons."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "cortex", "wow-addons"]
+tags: ["work-log", "docker", "security", "sqlite", "obsidian", "mcp", "automation"]
+skills_used: ["daily-work-log", "native_swarm", "track-teaser-video"]
+mcp_servers: ["trello"]
+metrics:
+  active_minutes: 649
+  sessions:
+    total: 23
+    agy_desktop: 22
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 15
+  agent_steps: 2928
+  tool_calls:
+    total: 1491
+    shell: 271
+    file_edits: 146
+    file_reads: 305
+    mcp: 32
+    web: 6
+  orchestration:
+    plan_handoffs: 8
+    subagents: 10
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 18918935
+    agy_cached: 126830772
+    agy_output: 679298
+    claude_input: 125352
+    claude_cached: 348571
+    claude_output: 1716
+    cache_hit_pct: 87
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 1
+    files_changed: 48
+    lines_added: 7094
+    lines_deleted: 185
+  github:
+    prs_merged: 6
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Merged 5 /mcp dependency PRs on wow-addons (#64 qs, #65 @modelcontextprotocol/sdk, #66 hono, #67 @hono/node-server, #72 cross-spawn) and opened #73 (zod), #74 (body-parser), #75 (fast-uri), and #76 (ip-address)."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-10"
+  - kind: "ok"
+    text: "22 agy-desktop + 1 claude-cli · 649m · 1,491 tools · 10 subagents · 2 commits (+7,094/-185) · 6 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-09 Daily Work Log ([PR #28](https://github.com/justadakaje/musingsofmy.today/pull/28), `13c3ce7`):** Harvested, audited, validated, and squash-merged the [2026-12-09 entry](https://musingsofmy.today/log/2026-12-09/) (`+93/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **Personal Memory & Home OS (`cortex`, private repo):**
+  - **Six Hardening Controls, Obsidian Compiler & Compose Stacks (`2dd7d91`, `+7,001/-185`, `47` files):** Implemented the full Hybrid Hippocampus + Neocortex security and ingestion stack:
+    - **Sanitization, Privacy, Lexicon & Atomic Backups (`core/` & `lexicon/`):** Shipped `core/src/sanitize.ts` (stripping zero-width/bidi/control Unicode, HTML comments, `<script>`/`<style>`/`<iframe>` blocks, LLM special tokens, XML/bracket injection markers, unsafe markdown URI schemes, and external `## Ken's Notes` heading spoofing), `core/src/lexicon.ts` + `lexicon/entities.json` for canonical vendor/entity alias resolution, `core/src/privacy.ts` + `core/schema.sql` enforcing local-OCR-first classification and zero-plaintext Tier-2 records, and `core/src/backup.ts` (`VACUUM INTO` temp snapshot + `PRAGMA integrity_check == 'ok'` + atomic rename).
+    - **Obsidian Vault Compiler (`vault/`):** Built `vault/src/compiler.ts`, `citations.ts`, `notes-fence.ts`, `frontmatter.ts`, and `bases.ts` (`383`-line test suite) to compile SQLite records into `[[wikilinked]]` notes and `.base` views, resolve `gdrive://` / `gmail://` / `trello://` URIs into clickable `https://` `cortex_citations`, and preserve human-authored `## Ken's Notes` sections via `mergeWithKensNotes`.
+    - **5-Image Docker Security Pentest Gate & Hardened Compose (`docker/`, `docs/security/docker-pentest-2026-12-10.md`):** Audited `paperless-ngx:3.5.1`, `postgres:17-alpine` (`17.12`), `redis:7-alpine` (`7.4.12`), `home-assistant:stable` (`2026.12.1`), and `ollama/ollama:0.40.21` via `docker scout` SBOM/CVE reachability, OCI provenance, `docker history --no-trunc`, SUID/SGID scans, and ephemeral `--network=none` / `127.0.0.1` loopback sandboxes. Pinned every Compose service to immutable `@sha256` digests with `cap_drop: ["ALL"]`, `no-new-privileges:true`, and loopback-only bindings alongside `ingest/src/paperless.ts` (`816` lines) and read-only `house/src/ha-bridge.ts` (`727` lines).
+- **Creative Media Pipeline (`track-teaser-video`, local skill):**
+  - **Thin Coordinator Cutover & `$0`-Spend 2D Wiggle Loops (`#32`):** Activated the new `#ilya-studio` Coordinator thread backed by the `<= 4 KB` `STUDIO_STATE.md` / `studio-state.json` disk ledger, ran `5` specialized 2D style ad subagents (Doodle, Minimal Gradient, Risograph Zine, Sticker, and Swiss-Pop Grid), and shipped boosted `1080×1350` `.mp4` wiggle loops plus auto-playing `.gif` previews to Google Drive and Discord with `$0` video-generation spend. Also executed a quick browser-assisted Instagram DM invite workflow to pull a collaborator onto Discord.
+- **WoW Addons MCP (`wow-addons`):**
+  - **Dependency Hygiene:** Merged `5` `dependabot[bot]` PRs in `/mcp` ([`#64`](https://github.com/justadakaje/wow-addons/pull/64) `qs`, [`#65`](https://github.com/justadakaje/wow-addons/pull/65) `@modelcontextprotocol/sdk`, [`#66`](https://github.com/justadakaje/wow-addons/pull/66) `hono`, [`#67`](https://github.com/justadakaje/wow-addons/pull/67) `@hono/node-server`, and [`#72`](https://github.com/justadakaje/wow-addons/pull/72) `cross-spawn`).
+
+## How I Used Agy & Claude
+
+- **22 Agy Desktop sessions + 1 scheduled Claude CLI check (`649m` active time, `2,928` agent steps, `1,491` tool calls, `10` subagents, `8` plan handoffs, `0` compactions, `87%` cache hit):**
+  - **Cortex Implementation, Pentest & Docker/Hardware Prep:** Four deep engineering sessions (`162m` / `403` steps, `149m` / `405` steps with `29` `trello` MCP calls + `5` plan handoffs, `116m` / `524` steps / `258` tools, and `52m` / `309` steps / `189` tools) drove the `cortex` six-control build, cleared disk space after a Windows DISM `exit code 112` Docker Desktop feature failure, and ran the 5-image container security gate ahead of the `RTX 5060 Ti 16 GB` + `NVMe` hardware swap.
+  - **Coordinator + Subagent Fan-Outs:** Two `25m` creative sessions exercised the Thin Coordinator (`4` workers) and a `5`-subagent 2D ad style sweep, while a `9m` (`77`-step, `43`-tool) `daily-work-log` session published [PR #28](https://github.com/justadakaje/musingsofmy.today/pull/28) and `1` automated `claude-cli` scheduled check (`1m`, `4` steps, `3` `trello` MCP calls) ran background board checks.
+
+## Agy /learn & Engineering Takeaways
+
+- **Audit `s6-overlay` containers with `--read-only` before deploy—`/run:rw,noexec` crashes `stage0` with exit `126`:** Home Assistant's `s6-overlay` executes `/run/s6/basedir/bin/init` out of `/run` during boot, so mounting `/run` with `noexec` fails immediately with `Permission denied`. Switching `/run` to `tmpfs: /run:rw,exec,nosuid,nodev,size=32m` while keeping `/tmp` and `/var/log` `noexec` preserves `read_only: true` rootfs immutability without breaking `s6-rc`.
+- **Verify air-gapped LLM containers with `--network=none`—`ollama` phones home at startup without `OLLAMA_NO_CLOUD=1`:** Offline sandbox testing caught `ollama/ollama:0.40.21` attempting outbound HTTPS calls to `ollama.com` (`model-recommendations` and `api/tags`) on boot alongside permissive default `OLLAMA_ORIGINS` (`0.0.0.0`, `file://*`, `vscode-webview://*`). Setting `OLLAMA_NO_CLOUD: "1"` and locking `OLLAMA_ORIGINS` to `http://127.0.0.1:*,http://localhost:*` keeps local inference strictly offline and loopback-bound.
+- **Check `docker history --no-trunc` and CVE reachability before accepting default `redis` and `postgres` images:** Upstream `redis:7-alpine` patches `protected-mode` from `1` to `0` so bridge containers accept unauthenticated connections, requiring an `internal: true` network plus `--protected-mode yes --requirepass`. Meanwhile, all `61` Scout CVEs in `postgres:17-alpine` (`4C/30H/25M/2L`) lived inside `gosu 1.20`—so running with `user: "70:70"` and `cap_add: []` (`cap_drop: ["ALL"]`) eliminates the `gosu` execution path entirely.
+- **Compile Obsidian vault notes around a preserved `## Ken's Notes` fence and scheme-checked `https://` citations:** Stripping invisible Unicode, HTML comments, and `javascript:`/`data:` link schemes (`core/src/sanitize.ts`) while resolving `gdrive://`, `gmail://`, and `trello://` pointers into `https://` URLs (`resolveCitationUrl`) makes vault citations clickable on both desktop and mobile Sync without letting external payloads overwrite human-authored notes (`mergeWithKensNotes`).
+- **Use SQLite `VACUUM INTO` + `PRAGMA integrity_check` for zero-downtime WAL backups:** Copying an active WAL-mode `node:sqlite` file directly risks torn pages or orphaned `-wal` frames. Writing `VACUUM INTO` to a temp sibling file, opening it read-only to verify `PRAGMA integrity_check == 'ok'`, and atomically renaming produces self-contained snapshots safely while MCP readers stay online.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** `dependabot[bot]` merged `5` `/mcp` dependency PRs on `wow-addons` (`#64`–`#67`, `#72`) and opened `4` new bumps (`#73` `zod`, `#74` `body-parser`, `#75` `fast-uri`, `#76` `ip-address`).
+- **Queued next:** Apply the Home Assistant `2026.12.2` (`meteorjson` `orjson` patch) + `postgres` `70:70` security addendum and bring up the hardened `cortex` Docker Compose stacks after installing the `RTX 5060 Ti 16 GB` GPU (`driver >= 572.x`, CUDA `12.8+`) and `2 TB` NVMe upgrade, then triage the `4` open `wow-addons` Dependabot PRs.
