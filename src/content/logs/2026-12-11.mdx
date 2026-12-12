@@ -1,0 +1,93 @@
+---
+title: "HA 2026.12.2 orjson Patch, Tailscale Serve iOS Wiring, Postgres 70:70 & AI Search Telemetry"
+date: "2026-12-11T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #29 (2026-12-10 work log), upgraded Cortex Home Assistant to 2026.12.2 to remediate the orjson CVE, locked Paperless Postgres to UID/GID 70:70 with zero capabilities, wired iOS Companion and Swift Paperless over private Tailscale Serve HTTPS, merged SkyAlertsApp PR #93 for Antigravity tooling parity, and distilled live Cloudflare AI Search telemetry into an architecture handoff."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "cortex", "SkyAlertsApp"]
+tags: ["work-log", "docker", "security", "home-assistant", "tailscale", "cloudflare", "1password"]
+skills_used: ["daily-work-log"]
+mcp_servers: ["claude-browser", "cloudflare", "trello"]
+metrics:
+  active_minutes: 43
+  sessions:
+    total: 5
+    agy_desktop: 3
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 2
+  prompts: 13
+  agent_steps: 312
+  tool_calls:
+    total: 197
+    shell: 58
+    file_edits: 14
+    file_reads: 50
+    mcp: 16
+    web: 8
+  orchestration:
+    plan_handoffs: 5
+    subagents: 0
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 3714071
+    agy_cached: 20132796
+    agy_output: 85605
+    claude_input: 345093
+    claude_cached: 1680154
+    claude_output: 5043
+    cache_hit_pct: 84.3
+  git:
+    commits: 4
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 2
+    files_changed: 8
+    lines_added: 211
+    lines_deleted: 11
+  github:
+    prs_merged: 2
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-11"
+  - kind: "ok"
+    text: "3 agy-desktop + 2 claude-cli · 43m · 197 tools · 4 commits (+211/-11) · 2 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-10 Daily Work Log ([PR #29](https://github.com/justadakaje/musingsofmy.today/pull/29), `c7f9622`):** Harvested, audited, validated, and squash-merged the [2026-12-10 entry](https://musingsofmy.today/log/2026-12-10/) (`+95/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **Personal Memory & Home OS (`cortex`, private repo):**
+  - **HA `2026.12.2` Security Patch, Postgres `70:70` & Tailscale Serve iOS Wiring (`c5d44dc`, `+20/-11`, `5` files):**
+    - **Home Assistant `2026.12.2` (`orjson` CVE Remediation):** Bumped the pinned container digest to `2026.12.2` (`@sha256:03c0f60...`) and proved inside an ephemeral `--rm --network=none --read-only --cap-drop=ALL` sandbox that `orjson.__file__` resolves to `meteorjson` (`meteorjson==3.13.0` / `meteorjson-orjson==0.1.0`), replacing the vulnerable upstream `orjson` binary while keeping `read_only: true`, `no-new-privileges:true`, and `127.0.0.1:8123` loopback binding intact.
+    - **Private Tailscale Serve HTTPS + iOS Companion Onboarding:** Installed Tailscale on the host, exposed loopback-bound Home Assistant (`:443 -> 127.0.0.1:8123`) and Paperless-ngx (`:8443 -> 127.0.0.1:8010`) strictly inside the private tailnet (`tailscale serve --bg`, never public Funnel), resolved `HomeAssistant.OnboardingAuthError Code: 1` by updating `.storage/http` proxy trust settings, and verified both the **Home Assistant iOS Companion App** and **Swift Paperless iOS** sign-ins.
+    - **Paperless Postgres `70:70` Zero-Cap Hardening:** Switched the `postgres:17-alpine` service from root-init `[CHOWN, SETGID, SETUID]` to `user: "70:70"` with `cap_add: []` (`cap_drop: ["ALL"]`) and `/run/postgresql:rw,noexec,nosuid,nodev,size=32m,uid=70,gid=70`, neutralizing all `4` Critical `gosu 1.20` CVEs at runtime.
+- **Astronomy Transient Feed (`SkyAlertsApp`, private repo):**
+  - **Antigravity Tooling Parity (`PR #93` merged, `ff5645d`, `+1/-0`):** Landed `.agents/skills/firestore-rules-author/SKILL.md`, WSL runtime notes (`wsl bash -ic` profile hangs and `/tmp` Python venv workarounds), live-stack quick-start docs, and owner-side DPAPI 1Password `op-run.mjs` pointer docs while keeping the app runtime secret-free for agents.
+- **Cloudflare AI Search Production Audit & Handoff (local):**
+  - **Live Telemetry & Gotcha Synthesis:** Queried live Cloudflare AI Search configuration (`engine_version: 3`, hybrid RRF vector + keyword, `@cf/qwen/qwen3-embedding-0.6b` 1024-dim embeddings, 48h similarity cache, 24h sync interval, `607` items / `2,062` vectors) and edge responses (`<meta name="agent:*">` tags and `GET /.well-known/search?q=...` returning `text/markdown`) to write a sanitized architecture handoff covering pricing tiers, **Markdown for Agents**, and production safeguards.
+
+## How I Used Agy & Claude
+
+- **3 Agy Desktop sessions + 2 Claude CLI sessions (`43m` active time, `312` agent steps, `197` tool calls, `5` plan handoffs, `0` compactions, `84.3%` cache hit):**
+  - **Agy Desktop (`28m`, `3` sessions):** A `14m` (`156`-step, `89`-tool, `4`-handoff) session patched Home Assistant `2026.12.2`, hardened Paperless Postgres to `70:70`, stood up private Tailscale Serve endpoints, and debugged iOS app onboarding; a `9m` (`81`-step, `51`-tool) `daily-work-log` run published [PR #29](https://github.com/justadakaje/musingsofmy.today/pull/29); and a `5m` (`64`-step, `49`-tool, `14`-`cloudflare` MCP) session audited live AI Search settings and produced a sanitized architecture handoff.
+  - **Claude CLI (`15m`, `2` sessions):** A `4m` (`7`-step, `6`-tool) session inside a `SkyAlertsApp` git worktree appended the DPAPI 1Password wrapper note (`ff5645d`) and squash-merged `PR #93`, while an `11m` (`4`-step, `claude-browser`) session drafted social/community posts.
+
+## Agy /learn & Engineering Takeaways
+
+- **In Home Assistant `2026.12+`, check `.storage/http` when `configuration.yaml` `trusted_proxies` appears ignored:** Once `yaml_migration_done: true` is set in `.storage/http`, Home Assistant reads `use_x_forwarded_for` and `trusted_proxies` from `data.stable` rather than `configuration.yaml`. Including `127.0.0.1/32`, `::1/128`, `172.16.0.0/12`, and Docker Desktop's `192.168.65.0/24` host-gateway subnet inside `.storage/http` resolves `HomeAssistant.OnboardingAuthError Code: 1` behind `tailscale serve` without widening trust to the LAN (`192.168.1.0/24`).
+- **Pair `user: "70:70"` with `uid=70,gid=70` on `/run/postgresql` tmpfs when dropping all Postgres capabilities:** Simply dropping `[CHOWN, SETGID, SETUID]` and setting `user: "70:70"` causes `chmod /var/lib/postgresql/data: Operation not permitted` or socket creation failures unless `/run/postgresql` is mounted with `uid=70,gid=70` and the named data volume is pre-owned by `70:70`. Doing both eliminates `gosu 1.20` CVE reachability at runtime cleanly.
+- **Prove CVE remediation inside an offline `--read-only --cap-drop=ALL` container before updating Compose:** Running `python3 -c "import orjson; print(orjson.__file__)"` inside an ephemeral `--network=none` container immediately verified that `2026.12.2` swaps upstream `orjson` for `meteorjson` (`3.13.0`) under the exact `read_only` + `CapDrop=["ALL"]` constraints used in production.
+- **Prefer `tailscale serve` over public tunnels for loopback-bound homelab iOS clients:** Keeping Paperless (`:8010`) and Home Assistant (`:8123`) bound to `127.0.0.1` and exposing only tailnet-scoped HTTPS (`tailscale serve --bg --https=443` / `:8443`) avoids public ingress exposure while giving Swift Paperless iOS valid HTTPS—provided `PAPERLESS_URL`, `PAPERLESS_ALLOWED_HOSTS`, and `PAPERLESS_CSRF_TRUSTED_ORIGINS` match the `.ts.net:8443` origin.
+- **Tighten Cloudflare AI Search from `discover` to `sitemap` + `exclude_items` and rate-limit `/.well-known/search`:** Live telemetry showed broad `discover` crawling indexing `607` URLs (`2,062` vectors) on a much smaller core site and surfacing UI chrome/JSON-LD inside excerpts. Switching to `sitemap`-driven ingestion, pairing it with WAF Rate Limiting on `/.well-known/search` + the 48h similarity cache, and enabling **Markdown for Agents** (`$0` extra on Pro+) prevents both noisy retrieval and public query-billing spikes.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-11`.
+- **Queued next:** Merge the hardened `cortex` PR (`#1`), validate local Ollama (`OLLAMA_NO_CLOUD=1`) once the GPU and NVMe workstation upgrades are installed, and triage the open `wow-addons` Dependabot PRs (`#73`–`#76`).
