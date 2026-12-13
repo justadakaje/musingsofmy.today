@@ -1,0 +1,100 @@
+---
+title: "Blackwell Rig Swap, Cortex Waves B–E, Insula Observability & 8K NVENC Benchmarks"
+date: "2026-12-12T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #30 (2026-12-11 work log), swapped in the RTX 5060 Ti 16 GB Blackwell GPU and 2 TB NVMe boot drive while diagnosing a RAID10 mirror-member drop, merged Cortex PR #1 and opened PR #2 (Waves B–E semantic embeddings, Photos Takeout, 11-tool MCP, and 3-ring WebAuthn radar), designed and built the Insula local observability stack, and benchmarked 8K 10-bit stop-motion NVENC mastering."
+surfaces: ["agy-desktop", "claude-desktop"]
+repos: ["musingsofmy.today", "cortex", "insula"]
+tags: ["work-log", "cortex", "insula", "blackwell", "observability", "raid", "webauthn", "sqlite-vec", "1password"]
+skills_used: ["cf-cli", "daily-work-log", "native_swarm", "track-teaser-video"]
+mcp_servers: ["context7", "trello"]
+metrics:
+  active_minutes: 875
+  sessions:
+    total: 81
+    agy_desktop: 80
+    agy_cli: 0
+    claude_desktop: 1
+    claude_cli: 0
+  prompts: 60
+  agent_steps: 4883
+  tool_calls:
+    total: 2854
+    shell: 800
+    file_edits: 257
+    file_reads: 657
+    mcp: 42
+    web: 30
+  orchestration:
+    plan_handoffs: 14
+    subagents: 66
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 22072638
+    agy_cached: 161261084
+    agy_output: 1326162
+    claude_input: 2418294
+    claude_cached: 95270223
+    claude_output: 794793
+    cache_hit_pct: 91.3
+  git:
+    commits: 3
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 2
+    files_changed: 127
+    lines_added: 34275
+    lines_deleted: 205
+  github:
+    prs_merged: 2
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-12"
+  - kind: "ok"
+    text: "80 agy-desktop + 1 claude-desktop · 875m · 2,854 tools · 66 subagents · 3 commits (+34,275/-205) · 2 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-11 Daily Work Log ([PR #30](https://github.com/justadakaje/musingsofmy.today/pull/30), `90771be`):** Harvested, audited, validated, and squash-merged the [2026-12-11 entry](https://musingsofmy.today/log/2026-12-11/) (`+93/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **Personal Memory & Home OS (`cortex`, private repo):**
+  - **PR #1 Merged (`c1b7c40`, `+20,118/-152`, `89` files):** Landed the `CX-01` SQLite + `sqlite-vec` + FTS5 memory spine, Six Hardening Controls, Obsidian Vault Neocortex compiler with clickable citations, 5-image Docker pentest gate, hardened Paperless-ngx / Home Assistant `2026.12.2` / Ollama Compose stacks, and Node 24 multi-workspace CI.
+  - **PR #2 Opened — Waves B–E (`efa958f`, `+14,064/-53`, `37` files):**
+    - **Blackwell Semantic Embeddings (`core/src/embeddings.ts`, `reembed.ts`):** Added loopback-validated (`127.0.0.1`, `localhost`, `::1`) Ollama embeddings (`qwen3-embedding:4b`) with Matryoshka Representation Learning (MRL) truncation and L2 normalization down to `384`-dim `Float32Array` vectors alongside deterministic `fnv1a-384` fallback.
+    - **Backfill Daemons & Streaming Photos Takeout (`ingest/src/`):** Built incremental Calendar, Drive, GitHub, and Gmail daemons, hybrid extractors, and a streaming Google Photos Takeout importer (`photos-takeout.ts`, `1,881` lines) backed by dedicated backfill and Takeout test suites.
+    - **11-Tool MCP & 3-Ring WebAuthn Radar (`mcp/src/`, `radar/src/`):** Expanded the unified stdio MCP server to `11` tools (`houseStatus`, `radarTools`, `search`, sanitizer/security gates) and implemented the Chief-of-Staff brief + `Ring 1 / Ring 2 / Ring 3` WebAuthn perimeter.
+- **Local Observability & Change-Attribution Stack (`insula`, local/private):**
+  - **Architecture & Phase-0 Discovery (`CONTRACT.md`, `INVENTORY.md`, `DECISIONS.md`):** Audited host disks, ports, GPU tenants, and the existing Marvell storage watchdog (`ADR-001`–`ADR-006`) to stand up a Windows PowerShell `5.1` + `Pester 3.4` observability suite (`VictoriaMetrics`, `Loki` on `127.0.0.1:3110`, `Alloy`, `Grafana` on `127.0.0.1:3000`, `Vagus` textfile collectors, `Microglia` change stream, and `Cloudflare D1` remote rollups).
+  - **RAID10 Incident Forensics & Watchdog Fix:** Diagnosed an `~8.5 h` degraded Marvell 92xx RAID10 episode (`3 of 4`, port 2 knocked loose across a morning reboot), fixed a wildcard `*running*` bug in `Test-VdBusy` that misclassified `BGA status: not running` as busy (downgrading the alert priority), verified `chkdsk F: /scan` clean (`108,544` file records, `0 KB` bad sectors) after the `18:33–19:04` auto-rebuild, and rescued the local `cortex` working clone onto the new NVMe drive after the legacy `D:` HDD logged bad blocks and bus drops.
+- **Workstation Blackwell Hardware & `8K` Mastering Pipeline (local):**
+  - **RTX 5060 Ti 16 GB + 2 TB NVMe Bring-Up:** Installed the Blackwell GPU (`driver 621.47`) and Samsung 9100 PRO NVMe, migrated Docker Desktop's WSL2 disk store (`DockerDesktopWSL`) onto `C:`, launched a local `12`-epoch `musubi-tuner` LoRA training run (`12.9 GB` VRAM at `62°C`), and benchmarked `8K` (`7680×4320`, `yuv420p10le`, `12 fps` on-twos in `24.000 fps`) 10-bit NVENC mastering (`hevc_nvenc` in `25.088 s` at `22.442 Mbps`; `av1_nvenc` in `25.206 s` at `22.302 Mbps` on a `100`-frame cut).
+
+## How I Used Agy & Claude
+
+- **80 Agy Desktop sessions + 1 Claude Desktop session (`875m` active time, `4,883` agent steps, `2,854` tool calls, `66` subagents, `14` plan handoffs, `1` compaction, `91.3%` cache hit):**
+  - **Agy Desktop (`782m`, `80` sessions, `59` subagents):**
+    - **Cortex Waves B–E Swarm (`48m`, `270` steps, `146` tools, `8` subagents, `15` `trello` MCP):** Fanned out disjoint-ownership subagents (`Core Embeddings & Backup Ops`, `Ingest Backfill & Hybrid Extractor`, `MCP Surface`, `Ollama Blackwell Ops`, `Photos Visual Memory`, `Radar & 3-Ring WebAuthn`, `CI Workflow`, and `Release Verification Auditor`) from a handoff brief to produce `efa958f` (`PR #2`).
+    - **Media Keyframe & Mastering Swarms (`107m` + `59m` + `12m`, `51` subagents):** Ran parallel keyframe generation (`43` + `5` + `3` subagents) alongside native `RTX 5060 Ti` Blackwell LoRA training and `8K` NVENC benchmarks.
+    - **Insula Orchestration, Hardware Migration & Daily Log (`13m` + `8m` + `5m`):** Validated the Insula handoff via `native_swarm`, guided the NVMe/RAID/Docker recovery, and published `musingsofmy.today` `PR #30`.
+  - **Claude Desktop (`93m`, `1` session, `428` steps, `470` tool calls, `7` subagents, `1` compaction):**
+    - Acted as the **Insula** multi-builder coordinator (`stack`, `vagus`, `microglia`, `d1`), consulting `context7`, `trello`, and `cf-cli` docs to author the `CONTRACT.md` interfaces, `Vagus` collectors, `Microglia` secrets firewall, Grafana provisioning, and `D1` rollup pipeline.
+
+## Agy /learn & Engineering Takeaways
+
+- **Exclude `not running` from RAID BGA busy checks and guard against OS auto-mounting orphaned mirror members:** In `08-StorageWatchdog.ps1`, matching `*running*` against `BGA status: not running` caused `Test-VdBusy` to classify a degraded array with no active rebuild as busy, sending the morning alert at `default` instead of `high` priority. Simultaneously, Windows enumerated the disconnected RAID member as a standalone letter (`L:`) and logged `Delayed Write Failed` / MFT errors trying to write to half a stripe set—motivating three fixes together: exclude `not`/`no`/`none`/`idle`/`stopped` in `Test-VdBusy`, consider `mountvol /N` to stop automatic drive-letter assignment, and page immediately if a new `PhysicalDisk` appears while `insula_marvell_vd_healthy == 0`.
+- **Piggyback elevated RAID reads on a single `SYSTEM` writer into a locked `ProgramData` directory:** Because `mvsetup.exe` requires elevation and concurrent invocations time out, extending the existing `SYSTEM` storage watchdog to atomically write `insula_vagus_marvell.prom` (`<file>.prom.tmp` → move, UTF-8 without BOM, LF endings) into a `SYSTEM`/`Admins`-writable, `Users`-readable `ProgramData` directory lets an unprivileged `windows_exporter` scrape RAID metrics without exposing a junction privilege-escalation path in user-writable folders.
+- **Keep observability stores off monitored arrays, emit `up=0` with zero stale gauges, and verify port `3100` on Windows:** Windows IP Helper (`iphlpsvc`) already binds port `3100`, forcing Loki onto `127.0.0.1:3110`. Placing Insula's VictoriaMetrics/Loki/Grafana state on the NVMe (`C:`) isolates telemetry from both the RAID10 array (`F:`) and a bad-block-accumulating HDD (`D:`), while dropping all data metrics when `insula_vagus_collector_up == 0` ensures dashboards never surface stale RAID health as live.
+- **Enforce a secret-file metadata firewall in host change streams—never read or hash short secrets:** Microglia records only `{changed, size, mtime}` for `.env`, `.storage/auth*`, `.storage/http*`, `*.pem`, and `*.key` files (omitting even content hashes, since hashes of short tokens are brute-forceable), keeps full redacted diffs local in Loki, and ships stats- and attribution-only summaries to **Cloudflare D1**.
+- **Pair MRL `384`-dim truncation with strict loopback validation and deterministic fallback in local embedding pipelines:** `core/src/embeddings.ts` rejects non-loopback Ollama endpoints unless `allowRemote=true` is explicitly set, truncates `qwen3-embedding:4b` vectors via Matryoshka Representation Learning (MRL) to `384` dimensions, and L2-normalizes every `Float32Array` to match the offline `fnv1a-384` baseline so `sqlite-vec` tables stay schema-compatible across online and air-gapped runs.
+- **Hard-block background origins from proposing `Ring 3` WebAuthn challenges:** `radar/src/security.ts` isolates auto (`Ring 1`) and `300s` approval-token (`Ring 2`, `64°F–76°F` HVAC bounds) actions from `Ring 3` (`webauthn_fido2_human_only`), explicitly rejecting `background`, `radar`, `email`, and `ingestion` origins and enforcing `userVerification: "required"` within a single-use `60s` TTL.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-12`.
+- **Queued next:** Verify `cortex` `PR #2` (Waves B–E) CI and squash-merge to `main`, pull `qwen3-embedding:4b` into Ollama on the `RTX 5060 Ti` (`OLLAMA_NO_CLOUD=1`) for live re-embedding, deploy the Insula binaries + `ProgramData` watchdog update, and triage the open `wow-addons` Dependabot PRs (`#73`–`#76`).
