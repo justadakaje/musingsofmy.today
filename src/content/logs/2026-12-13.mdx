@@ -1,0 +1,101 @@
+---
+title: "Cortex Incremental Sync & 7 AM Radar, Insula ADR-008 Stack, CUDA 13.2 Staging & Sovereign Video Skill"
+date: "2026-12-13T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #31 (2026-12-12 work log), merged Cortex PRs #2–#4 (Waves B–E, Paperless API v10 Accept header fix, scheduled incremental sync with busy-GPU deferral, and 7 AM radar briefs), verified the ADR-008 Smart App Control–compatible Insula Docker/Node bridge stack (~839 MiB RAM, 780/782 Pester), staged a non-disruptive PyTorch 2.15.0+cu132 Blackwell cutover, and codified the global sovereign-music-video skill via /learn."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "cortex", "insula"]
+tags: ["work-log", "cortex", "insula", "blackwell", "cuda", "docker", "obsidian", "paperless", "video"]
+skills_used: ["agy-customizations", "daily-work-log", "story-reel-director", "track-teaser-video", "video-seam-qa"]
+mcp_servers: ["cloudflare", "trello"]
+metrics:
+  active_minutes: 470
+  sessions:
+    total: 29
+    agy_desktop: 29
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 33
+  agent_steps: 2533
+  tool_calls:
+    total: 1444
+    shell: 392
+    file_edits: 172
+    file_reads: 397
+    mcp: 8
+    web: 4
+  orchestration:
+    plan_handoffs: 23
+    subagents: 17
+    compactions: 2
+    learns: 1
+  tokens:
+    agy_input: 17855037
+    agy_cached: 144467421
+    agy_output: 970432
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 89
+  git:
+    commits: 6
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 4
+    files_changed: 58
+    lines_added: 17095
+    lines_deleted: 94
+  github:
+    prs_merged: 4
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "skill"
+    scope: "global sovereign-music-video"
+    summary: "Codified the end-to-end local 8K 10-bit Blackwell music video workflow (PSF-signed Python 3.12.10, WDDM VRAM pinning, FP16 vs fp8_scaled musubi-tuner rules, unclamped I2V vs FLF2V routing, streaming hevc_nvenc mastering, and HTTP 206 A/B review)."
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-13"
+  - kind: "ok"
+    text: "29 agy-desktop · 470m · 1,444 tools · 17 subagents · 1 /learn · 6 commits (+17,095/-94) · 4 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-12 Daily Work Log ([PR #31](https://github.com/justadakaje/musingsofmy.today/pull/31), `3fd7b26`):** Harvested, audited, validated, and squash-merged the [2026-12-12 entry](https://musingsofmy.today/log/2026-12-12/) (`+100/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **Personal Memory & Home OS (`cortex`, private repo):**
+  - **PR #2 Merged — Waves B–E (`35e2d3c`, `+14,064/-53`, `37` files):** Landed Blackwell semantic embeddings (`qwen3-embedding:4b` truncated to `384`-dim MRL vectors), incremental backfill daemons, streaming Google Photos Takeout import, the `11`-tool MCP surface, and the `3`-ring WebAuthn perimeter.
+  - **PR #3 Merged — Paperless-ngx API v10 Fix (`530d40c`, `+1/-1`, `1` file):** Dropped the stale `; version=5` suffix from `Accept: application/json` in `ingest/src/paperless.ts` after live sync against Paperless-ngx `3.5.1` (`API v10`) rejected the legacy version pin.
+  - **PR #4 Merged — Scheduled Sync, 7 AM Radar & Delta Re-Embed (`ae9359b`, `+1,415/-20`, `9` files):** Added `scripts/run-incremental-sync.mjs` (`npm run sync`), `scripts/run-radar-brief.mjs` (`npm run radar-brief` writing dated briefs + `Latest-Radar-Brief.md` into the Obsidian Sync vault), and `scripts/register-scheduled-tasks.ps1` (`Cortex-Incremental-Sync` and `Cortex-Daily-Radar-Brief` Ready alongside the `03:00` backup task). Added `CORTEX_OLLAMA_TIMEOUT_MS` support (`core/src/embeddings.ts`) and `--incremental` delta re-embedding (`core/src/reembed.ts`) with busy-GPU deferral (`status: "deferred"`).
+- **Local Observability Stack (`insula`, local/private):**
+  - **ADR-008 Smart App Control Stack & Dependency Telemetry:** Built and verified the containerized stack (`docker/docker-compose.yml` + signed Node `24` loopback bridge on `:9182` + signed PowerShell `Ship-WinEvents.ps1` → Loki), added stack dependency-update metrics (`insula_dependency_updates_total`), and provisioned the `insula-datpower` Cloudflare D1 database (`cf d1 create`). Verified all `6` loopback endpoints HTTP `200`, all `10` VictoriaMetrics targets `up`, `~839 MiB` total RAM (`780.5 MiB` containers + `59 MB` Node bridge), and `780 / 782` Pester `3.4.0` tests passing (only `2` failures from a stopped pre-ADR-008 native service awaiting elevated cleanup) while keeping Windows 11 Smart App Control **ON**.
+- **Sovereign Video Pipeline & Blackwell Runtime (`C:\AI\`, local):**
+  - **`Film 1` Tier 1 `v2` Patch & `v2 | v1` Review Console:** Rendered `28` patched shots using unclamped `I2V` (`WanFirstLastFrameToVideo` omitting `end_image`), shipped a `v2 | v1` hot-swap switcher in the `HTTP 206` review console (`review/index.html`) preserving `currentTime` and `playbackRate`, fixed `buildExportPayload()` so unflagged-shot notes serialize alongside `30` mobile review flags, and codified the workflow into the new global **`sovereign-music-video`** skill (`SKILL.md` + `3` progressive-disclosure reference files).
+  - **PyTorch `cu132` Cutover Staged (`apply-pytorch-cu132-patch.ps1`):** Verified `torch==2.15.0+cu132` + `torchvision==0.29.2+cu132` inside a temporary staging venv (`C:\AI\cache\uv` pre-warmed, `0` `comfy.quant_ops` warnings) and updated `bootstrap-sovereign-c-nvme.ps1` + `Dockerfile.comfy-blackwell` with `-WaitForIdle -StopIdleComfyUI` and `-Rollback` support so the live `film1_v2` render queue stayed uninterrupted.
+- **Storage Migration & Lossless Media Tagging (local):**
+  - **NVMe Rescue & Wave 2 Media Catalog:** Swapped the `D:` SATA cable, migrated `OneDrive` and user library paths off the `F:` RAID10 array onto the `C:` Gen5 NVMe (`0` new `- Copy` collisions), audited `~34k` files read-only, and completed Wave 2 (`ExifTool 13.68` lossless tagging on `116` files, `ffmpeg -c copy` tagging on `6` audio files, `49 / 59` `qwen2.5vl:7b` vision titles, and read-only stream indexing with `0` file-op errors).
+
+## How I Used Agy & Claude
+
+- **29 Agy Desktop sessions (`470m` active time, `2,533` agent steps, `1,444` tool calls, `17` subagents, `23` plan handoffs, `2` compactions, `1` `/learn`, `89%` cache hit):**
+  - **Sovereign Video Patching, Review UI & `/learn` (`83m` + `27m` + `9m`, `17` subagents):** Ran a `12`-subagent keyframe sweep (`27m`) and a `5`-subagent Tier 1 `v2` render/review/enrichment session (`83m`, `1` compaction, `6` plan handoffs) that produced the global `sovereign-music-video` skill, while a `9m` diagnostic session (`1` plan handoff) pre-staged the `torch==2.15.0+cu132` Blackwell upgrade around live ComfyUI inference.
+  - **Drive Rescue, OneDrive Cutover & Lossless Tagging (`66m` + `36m`):** Audited `~34k` files across `C:\Media`, `OneDrive`, and `F:\` (`6` plan handoffs), verified `Streamlabs` scene blast-radius paths stayed pinned, and executed Wave 2 `ExifTool` + `qwen2.5vl:7b` tagging.
+  - **Cortex Ops & Insula ADR-008 Build (`57m` + `43m`):** Merged `cortex` PRs `#2`–`#4` (`5` plan handoffs, `1` compaction), stood up Task Scheduler automation with 1Password in-memory injection (`op-run.mjs`), verified the Insula ADR-008 Docker/Node bridge stack (`4` plan handoffs), and provisioned `insula-datpower` on Cloudflare D1.
+  - **Weekly Roadmap & Daily Work Log (`2m` + `9m`):** Ran the Dec 7–13 roadmap/backlog audit (`cloudflare` + `trello` MCP) and published `musingsofmy.today` [PR #31](https://github.com/justadakaje/musingsofmy.today/pull/31).
+
+## Agy /learn & Engineering Takeaways
+
+- **Defer incremental Ollama re-embedding when vision models hold the GPU—never silently fall back to offline hashes:** When `qwen2.5vl:7b` was actively serving `POST /api/chat` vision-titling jobs, full re-embedding timed out at `30s`. In `core/src/reembed.ts`, `--incremental --no-fallback --timeout-ms 60000` queries only `d.indexed_at > last_sync_at` or unindexed `chunk_id`s, preserves the `qwen3-embedding:4b` vector space intact, and exits `0` with `status: "deferred"` when Ollama is saturated so the 2-hour sync retries cleanly.
+- **Upgrade Blackwell (`sm_120`) from `cu128` to `torch==2.15.0+cu132` to restore `comfy_kitchen`'s native CUDA backend:** Even with NVIDIA Driver `621.47` (`CUDA UMD 13.5`), `torch==2.7.1+cu128` triggers two ComfyUI gates (`comfy/model_management.py` warning and `comfy/quant_ops.py` calling `ck.registry.disable("cuda")` whenever `torch.version.cuda < (13,)`), forcing slow fallback kernels. Pre-warming `cu132` wheels (`torch` + `torchvision`; `torchaudio` is unused and unpublished on `cu132`) in an isolated staging venv lets `-WaitForIdle -StopIdleComfyUI` cut over cleanly between renders.
+- **Drop stale Paperless-ngx `Accept: application/json; version=5` pins and probe loopback services with explicit `Host` headers:** Paperless-ngx `3.5.1` (`API v10`) rejects hardcoded `version=5` media types in `Accept`, fixed with a 1-line drop in `ingest/src/paperless.ts`. Similarly, Insula's `blackbox_exporter` probe against loopback Paperless returned `0` until configured with an explicit `Host: 127.0.0.1:8010` header matching `PAPERLESS_ALLOWED_HOSTS`.
+- **Check `.wslconfig` memory caps after host RAM upgrades before blaming containers:** A leftover `memory=6GB` and `swapFile=F:\wsl\swap.vhdx` config from an earlier `16 GB` host profile pushed `vmmemWSL` to `6,188 MB` when running Cortex + Insula containers together, stalling `dockerd` while the native Windows Node bridge (`:9182`) stayed healthy. Raising `.wslconfig` to `memory=16GB` and moving swap onto `C:` NVMe removes both the OOM ceiling and RAID10 swap I/O.
+- **Keep `unclamped I2V` separate from `clamped FLF2V` and package long-form Blackwell pipelines as a progressive-disclosure skill:** Codified in the new global `sovereign-music-video` skill (`/learn`), omitting `end_image` on cross-cut shots eliminates `FLF2V` latent melts while streaming `12fps`-on-twos `832x480` renders into `hevc_nvenc` `Main 10` (`8K`) and `-f concat -c:v copy` `v2` patching keeps re-renders fast and `v1` masters intact for `HTTP 206` A/B review.
+- **Guard `localStorage`-backed review exports so notes on unflagged shots are not dropped:** In `review/index.html`, `buildExportPayload()` initially serialized `notes` only for shots present in `fixes`. Persisting all non-empty shot notes independently of flag state prevents human review commentary from staying stranded on the mobile device's `localStorage`.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-13`.
+- **Queued next:** Raise `.wslconfig` memory to `16 GB`, run `Uninstall-Insula.ps1` (elevated) to clear the stopped pre-ADR-008 native service for `782 / 782` Pester green, finish `insula-datpower` D1 token wiring, execute `apply-pytorch-cu132-patch.ps1 -WaitForIdle -StopIdleComfyUI` once the active `film1_v2` queue drains, and merge `musingsofmy.today` `PR #19` + triage `wow-addons` Dependabot PRs (`#73`–`#76`).
