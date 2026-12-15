@@ -1,0 +1,100 @@
+---
+title: "Waves 3–5 Media & Storage Cutover, Tailscale Review Viewer, Weekly RUM Digest & Model Audit"
+date: "2026-12-14T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #32 (2026-12-13 work log), pulled the weekly Cloudflare RUM analytics digest (270 pageloads, 1,380 ms P75 LCP, 0.008 CLS), executed Waves 3–5 of local media/OneDrive consolidation (2,148 batch ExifTool photo titles, a short-lived Tailscale Serve :4195 video review app, and 95.02 GB reclaimed on RAID10), added 33 official inventory icons and 14 zone assets to the local WoW Zone Chronicles mockup, and ran Claude Desktop's 6-auditor model-refresh skills audit (342 findings across 120 rows)."
+surfaces: ["agy-desktop", "claude-desktop"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "storage", "exiftool", "tailscale", "cloudflare", "rum", "wow", "automation", "dependabot"]
+skills_used: ["daily-work-log"]
+mcp_servers: ["chrome-devtools", "cloudflare", "cortex"]
+metrics:
+  active_minutes: 57
+  sessions:
+    total: 7
+    agy_desktop: 6
+    agy_cli: 0
+    claude_desktop: 1
+    claude_cli: 0
+  prompts: 25
+  agent_steps: 487
+  tool_calls:
+    total: 337
+    shell: 189
+    file_edits: 11
+    file_reads: 46
+    mcp: 9
+    web: 2
+  orchestration:
+    plan_handoffs: 6
+    subagents: 2
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 5124050
+    agy_cached: 26716677
+    agy_output: 163217
+    claude_input: 989257
+    claude_cached: 14819420
+    claude_output: 187003
+    cache_hit_pct: 87.2
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 2
+    lines_added: 202
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 1
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Updated/opened 4 dependency PRs on SkyAlertsApp (#107 actions group, #108 npm-minor-patch, #109 ruff 0.17.6 -> 0.17.7, #110 python-minor-patch), auto-closed #96 (httpx 0.28.1 -> 0.29.0 superseded), and flagged missing dependencies, lane:data, and lane:database labels."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-14"
+  - kind: "ok"
+    text: "6 agy-desktop + 1 claude-desktop · 57m · 337 tools · 2 subagents · 87.2% cache · 2 commits (+202/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-13 Daily Work Log ([PR #32](https://github.com/justadakaje/musingsofmy.today/pull/32), `d0cc2a5`):** Harvested, audited, validated, and squash-merged the [2026-12-13 entry](https://musingsofmy.today/log/2026-12-13/) (`+101/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+  - **Weekly Cloudflare RUM Digest (`cloudflare` MCP):** Queried `rumPageloadEventsAdaptiveGroups` and `rumWebVitalsEventsAdaptiveGroups` across `Dec 7–14` vs. `Nov 30–Dec 7` (`270` pageloads / `250` visits vs. `500` / `440`, `-46.0%` / `-43.2%` WoW after the prior week's PIR post spike), with all three Core Web Vitals remaining in the **Good** tier (`1,380 ms` P75 LCP, `80 ms` P75 INP, `0.008` P75 CLS).
+- **Local Media, OneDrive & Storage Consolidation (`Waves 3–5`):**
+  - **Wave 3 (`Photo Archive` & `Archives-Zip`):** Removed `31` exact SHA-256 duplicates (`0.742 GB` freed), detected real extensions on `28` extensionless files, extracted `215` unique files from `Archives-Zip`, corrected `41` webcam date prefixes, ran local `qwen2.5vl:7b` titling on `Events\`, and wrote `2,148` descriptive photo titles via batch `ExifTool` CSV mode across `140` JPG folders and `93` video folders.
+  - **Ephemeral Tailscale Review Viewer (`:4195`) & Wave 4:** Built a lightweight loopback `server.mjs` + `index.html` viewer for the `10` Wave 2 vision-timeout items with `HTTP 206` byte-range video scrubbing and JSON decision persistence (`wave2-review-decisions.json`), exposed it temporarily over `tailscale serve --bg --https=4195` for mobile triage, shut `:4195` down immediately after review, and applied all `10` decisions with `0` errors (`1` deleted, `9` kept, renamed, and losslessly tagged via `ExifTool`) alongside Wave 4 `OneDrive` consolidation.
+  - **Wave 5 Cleanup & `D:` Post-Swap Audit:** Verified `OneDrive` and Known Folders point strictly to `C:`, preserved `iCloudShared`, and reclaimed **`95.02 GB`** of pre-migration copies on `F:` (`0` errors across `24` logged actions). Audited `D:` (`ST2000DM008-2FR102`) across `~30.7 h` uptime and `186.6 GB` of sequential reads: **`0` post-boot `disk`/`storahci`/`Ntfs` errors** (down from `69` pre-swap errors).
+- **Local WoW Zone Chronicles Static Mockup (`wow-zone-chronicles-mockup`):**
+  - **Zero-AI-Art Asset Expansion:** Downloaded `33` official WoW inventory icon slugs (`inv_misc_herb_*`, `inv_ore_*`, `inv_stone_16`) and `14` official zone banners and parchment maps across `7` Eastern Kingdoms regions (`Badlands`, `Blasted Lands`, `Burning Steppes`, `Deadwind Pass`, `Dun Morogh`, `Duskwood`, `Eastern Plaguelands`), added `.jpg`/`.jpeg`/`.webp` MIME mappings to `serve-lan.mjs`, verified `0` console/network/image errors in headless Edge CDP, and shared a reproducible Antigravity prompt for local setup.
+- **Automated Model-Refresh Skills & Instructions Audit (`claude-desktop` scheduled task):**
+  - Detected a newly published Claude model release in the official models overview, scanned `~` skills, project memory files, `~/.claude/plugins/`, and `Claude-Data` plugin directories via a `6`-auditor parallel workflow (`3` + `3` sub-auditors), and generated a read-only `120`-row scorecard report (`342` findings, `35` high) without modifying live config files.
+
+## How I Used Agy & Claude
+
+- **6 Agy Desktop sessions + 1 Claude Desktop session (`57m` active time, `487` agent steps, `337` tool calls, `2` subagents, `6` plan handoffs, `1` compaction, `87.2%` cache hit):**
+  - **Agy Desktop (`45m`, `6` sessions, `1` subagent, `6` plan handoffs, `1` compaction):**
+    - **Waves 3–5 Storage & Review Viewer (`28m`, `170` steps, `92` tools, `1` subagent, `5` plan handoffs):** Orchestrated the multi-wave `ExifTool` + `qwen2.5vl:7b` pipeline, spun up and tore down the `:4195` Tailscale Serve review viewer, reclaimed `95.02 GB` from `F:`, and audited `D:` Windows Event logs.
+    - **Daily Work Log, RUM Digest, Browser Probe & WoW Mockup (`12m`, `125` steps, `71` tools):** Published `musingsofmy.today` [PR #32](https://github.com/justadakaje/musingsofmy.today/pull/32) (`daily-work-log`), ran the weekly Cloudflare RUM GraphQL digest (`6` `cloudflare` MCP calls), probed remote debugging (`chrome-devtools` MCP), and shipped the zero-AI-art WoW Zone Chronicles icon/map update.
+    - **Personal Memory Lookup (`5m`, `85` steps, `60` tools, `2` `cortex` MCP calls, `1` plan handoff):** Queried local `cortex` notes for personal reference summaries.
+  - **Claude Desktop (`12m`, `1` scheduled session, `107` steps, `114` tools, `1` `web-fetch` subagent):**
+    - Ran the autonomous `new-claude-model-skills-instructions-audit` routine, working around plugin path layout drift and aggregating the `260 KB` 6-auditor JSON output into a structured Markdown report via a deterministic script.
+
+## Agy /learn & Engineering Takeaways
+
+- **Split Cloudflare `rumPageloadEventsAdaptiveGroups` windows into sequential queries when `avg.sampleInterval > 1`:** An initial concurrent GraphQL query against the prior `7`-day window returned `700` pageloads / `400` visits while parallel calls occasionally returned empty arrays under `avg.sampleInterval = 10` adaptive sampling. Running `totals`, `countries`, and `referers` sequentially produced consistent `500` pageloads / `440` visits without transient empty payloads.
+- **Pair loopback-bound review servers with ephemeral `tailscale serve --bg --https=<port>` and `HTTP 206` Range streaming:** Binding `server.mjs` strictly to `127.0.0.1:4195` with byte-range video streaming and JSON persistence (`wave2-review-decisions.json`), toggling `tailscale serve` on only during mobile review, and disabling `:4195` right after triage avoids opening Windows Firewall rules or leaving local media exposed on `0.0.0.0`.
+- **Degrade cleanly to HTTP + persistence round-trip verification when `DevToolsActivePort` is absent:** Because Chrome remote debugging was disabled (`DevToolsActivePort` not found), the browser verifier subagent could not attach via `chrome-devtools` MCP. Probing `GET /` (`200`), `GET /api/items` (`10` items), `GET /media/:id` (`206` Range / `200`), and a `POST /api/decisions` save/reload/reset cycle verified runtime behavior while keeping visual layout honestly marked untested.
+- **Check both `Get-WinEvent` storage storms and active Task Scheduler script paths before retiring a repaired disk:** Post-cable-swap `Get-WinEvent` telemetry confirmed `0` `disk`/`storahci`/`Ntfs` errors over `~30.7 h` and `186.6 GB` of reads on `D:` (vs. `69` pre-swap errors), yet `D:` still cannot be wiped or disconnected until raw SMART counters (`05`, `C5`, `C6`, `C7`) are read with elevation and three enabled Cortex scheduled tasks are repointed off `D:`.
+- **Build layout-agnostic plugin discovery into scheduled instruction/skill audits:** During the automated Claude Desktop audit, legacy globs under `local-agent-mode-sessions` matched zero third-party plugins because installed packages now live across `~/.claude/plugins/` and `Claude-Data/<account>/rpm/`. Enumerating `installed_plugins.json` and `plugin.json` across both trees kept the `120`-row audit reliable, and generating mechanical scorecard tables in Node avoided LLM truncation on a `260 KB` multi-auditor payload.
+- **Use batch `ExifTool` CSV mode for multi-thousand-file metadata writes:** Writing `2,148` `Photo Archive` titles via a single batch CSV pass across `140` JPG folders avoided spawning thousands of per-file `ExifTool` processes and kept Wave 3–5 mutations reproducible via dry-run and applied CSV logs.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers (`dependabot[bot]`):** Opened/updated `4` dependency PRs on `SkyAlertsApp` (private repo: `#107` actions group, `#108` `npm-minor-patch`, `#109` `ruff` `0.17.6 -> 0.17.7` in `/db`, `#110` `python-minor-patch`), closed `#96` (`httpx` `0.28.1 -> 0.29.0` superseded), and noted missing `dependencies`, `lane:data`, and `lane:database` labels.
+- **Queued next:** Repoint the three active Cortex scheduled tasks from `D:` to `C:`, check raw SMART counters on `D:` with `smartmontools` (elevated), review the `35` high-severity findings in the automated skills-audit report, and triage open Dependabot PRs across `SkyAlertsApp` (`#107`–`#110`) and `wow-addons` (`#73`–`#76`).
