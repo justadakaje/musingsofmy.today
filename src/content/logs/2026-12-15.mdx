@@ -1,0 +1,101 @@
+---
+title: "Blackwell Video Parity Tuning, SkillSpector WSL Audit & Colab OAuth MCP Bridge"
+date: "2026-12-15T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #33 (2026-12-14 work log), pulled 14 Blackwell video model weights (101.63 GiB) and compared LTX-2.3, Wan 2.2, and gemini-omni-1.2-flash across Video 8 v5 Part B, codified the 7-lever Gemini-parity playbook via /learn, installed SkillSpector v2.14.0 in Ubuntu-24.04 WSL to audit Google Colab MCP repos, and added in-memory OAuth 2.0 auto-refresh to the stdio-to-HTTP MCP bridge."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "wow-addons", "control-room"]
+tags: ["work-log", "video", "blackwell", "comfyui", "wan22", "ltx23", "gemini", "skillspector", "mcp", "oauth", "wsl"]
+skills_used: ["daily-work-log", "discord-co-pilot", "production-coach", "production-techniques", "sovereign-music-video", "track-teaser-video"]
+mcp_servers: ["cortex", "google-developer-knowledge"]
+metrics:
+  active_minutes: 389
+  sessions:
+    total: 30
+    agy_desktop: 28
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 2
+  prompts: 18
+  agent_steps: 2044
+  tool_calls:
+    total: 1194
+    shell: 314
+    file_edits: 137
+    file_reads: 434
+    mcp: 11
+    web: 20
+  orchestration:
+    plan_handoffs: 12
+    subagents: 23
+    compactions: 0
+    learns: 1
+  tokens:
+    agy_input: 11984647
+    agy_cached: 104263603
+    agy_output: 690130
+    claude_input: 117827
+    claude_cached: 0
+    claude_output: 8
+    cache_hit_pct: 89.6
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 0
+    files_changed: 1
+    lines_added: 100
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "skill"
+    scope: "global sovereign-music-video + track-teaser-video"
+    summary: "Codified true-time 16 fps Wan 2.2 export, the 5-model Blackwell routing table, and the 7-lever Gemini-parity tuning playbook (references/gemini-parity-tuning.md) with a hybrid Gemini escalation boundary."
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-15"
+  - kind: "ok"
+    text: "28 agy-desktop + 2 claude-cli · 389m · 1,194 tools · 23 subagents · 1 /learn · 89.6% cache · 1 commit (+100/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-14 Daily Work Log ([PR #33](https://github.com/justadakaje/musingsofmy.today/pull/33), `2f0ac96`):** Harvested, audited, validated, and squash-merged the [2026-12-14 entry](https://musingsofmy.today/log/2026-12-14/) (`+100/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **Sovereign Blackwell Video Pipeline & Studio Production (`RTX 5060 Ti 16GB`, local + Gemini):**
+  - **5-Model Blackwell Stack Expansion (`101.63 GiB`, `0` failures):** Cloned `ComfyUI-WanVideoWrapper` and `ComfyUI-FramePackWrapper`, installed `pyloudnorm 0.2.0` and `torchaudio==2.11.1+cu132` (`--no-deps` over `torch 2.15.0+cu132`), downloaded `14` checkpoints/encoders plus `3` `FramePack` support weights (`Wan 2.2 TI2V-5B`, `LTX-2.3 22B NVFP4`, `Wan 2.2 I2V-A14B NVFP4`, `HunyuanVideo 1.5 I2V`, and `FramePack`), and verified `/object_info` node registration in `ComfyUI 0.48.0`.
+  - **Video 8 v5 Part B (`38s`, `9:16`) Local vs. Gemini Parity Sprint:** Generated and QA'd sequential keyframes (`kStep0_v5_studio` + `kB1`–`kB6`, iterating the `19s` split-heart floor still through `v3` and `v4_fullscale`), diagnosed slow-motion and spatial artifacts across early `Wan 2.2` (`12 fps` on-twos mismatch) and `LTX-2.3 NVFP4` (`256×448` Stage 1 + `cfg=1` + `5` mid-clip pins) runs, delivered the dual-track production cut via `gemini-omni-1.2-flash` (`4` pixel-chained `9–10s` `R2V` clips, `5/6` renders, `video-seam-qa PASS` with `MAE 0.20 / 0.46 / 0.40`), and produced a reworked `$0` `Wan 2.2 14B` (`480×832`, `20-step`, `cfg=3.5`, `16 fps`) local benchmark alongside a `5`-model showcase reel.
+  - **Private *Tied Up* Quadrilogy Planning:** Mapped a `4`-film (`A → D → B → C`) stop-motion production bible with a `115.013 BPM` zero-drift beat grid (`7,368` frames @ `24 fps` across `64` shots for Film 1) and verified `8K` (`7680×4320`, `yuv420p10le`) `hevc_nvenc` (`25.088s`) and `av1_nvenc` (`25.206s`) encoding benchmarks on `RTX 5060 Ti 16GB`.
+- **SkillSpector Security Audit & 1Password Colab MCP Bridge (local tooling):**
+  - **SkillSpector `v2.14.0` in `Ubuntu-24.04` WSL:** Worked around Windows Application Control blocking the native `uv` binary by installing `skillspector[mcp]` inside `Ubuntu-24.04` WSL with in-memory `WSLENV` API-key forwarding (`gemini-3.8-flash`), verified the stdio MCP `initialize` handshake (`serverInfo: skillspector 1.30.0`), and scanned `googlecolab/colab-mcp` (`risk_assessment.score: 100`, `CRITICAL`, `DO_NOT_INSTALL`, `28` vulnerable pinned dependencies in `uv.lock`) and `googlecolab/google-colab-cli`.
+  - **In-Memory OAuth 2.0 MCP Bridge (`onepassword-mcp-bridge`):** Extended `mcp-http-bridge.mjs` with single-flight OAuth 2.0 token auto-refresh (`60s` pre-expiry and single retry on `HTTP 401`, preserving existing Bearer/API-key modes) plus a Windows Node `v24` `UV_HANDLE_CLOSING` exit fix, and built `colab-oauth-setup.mjs` (loopback PKCE consent writing to 1Password via `stdin` and `--dry-run --write-config` verified) targeting Google's hosted Colab MCP endpoint (`https://colaboratory.googleapis.com/mcp`) without touching disk credentials.
+- **WoW AddOns (`wow-addons`):**
+  - Confirmed `GoldFinder` remains green at `v2.0.3` (`goldfinder-v2.0.3`) with no open regressions.
+
+## How I Used Agy & Claude
+
+- **28 Agy Desktop sessions + 2 Claude CLI sessions (`389m` active time, `2,044` agent steps, `1,194` tool calls, `23` subagents, `12` plan handoffs, `89.6%` cache hit):**
+  - **Agy Desktop (`387m`, `28` sessions, `23` subagents, `12` plan handoffs, `1` `/learn`):**
+    - **Video Parity Tuning, Rendering & `/learn` (`147m` coordinator + `16` worker/subagent runs, `12` plan handoffs):** Coordinated studio bursts, `101.63 GiB` model pulls, multi-model sample rendering, parallel `Gemini` vs. local `Wan 2.2` rework tracks, and two `/learn` codifications across `sovereign-music-video` and `track-teaser-video`.
+    - **SkillSpector WSL Setup & Hosted Colab OAuth Bridge (`32m`, `286` steps, `184` tools, `3` plan handoffs, `11` `cortex`/`google-developer-knowledge` MCP calls):** Diagnosed the Windows Application Control block, stood up `SkillSpector v2.14.0` in WSL, audited `googlecolab/colab-mcp`, and engineered the 1Password-backed OAuth 2.0 stdio-to-HTTP bridge.
+    - **Daily Work Log & Status Checks (`9m` + `1m`):** Published `musingsofmy.today` [PR #33](https://github.com/justadakaje/musingsofmy.today/pull/33) (`daily-work-log`) and checked `GoldFinder v2.0.3` status.
+  - **Claude CLI (`2m`, `2` sessions, `2` steps):**
+    - Two lightweight `"Reply with OK"` connectivity checks inside private `control-room`.
+
+## Agy /learn & Engineering Takeaways
+
+- **Export `Wan 2.2 14B` at its native `16 fps` cadence instead of stretching `12 fps` clips on-twos:** Saving `16 fps` `Wan 2.2` generations with `frame_rate: 12` baked in a `0.75×` slow-motion drag, compounded by `4`-step distillation without a matching character LoRA. Exporting true-time `16 fps` (`20` steps, `cfg=3.5`, `shift=3.5`, `uni_pc/beta`) restored normal pacing immediately.
+- **Enforce a `480×832` / `512×896` Stage 1 floor and `cfg 3.0–3.5` instead of `256×448` + `cfg=1` + mid-video pins:** Dropping `LTX-2.3` Stage 1 to `256×448` (`8×14` latent tokens), disabling negative prompts with `cfg=1`, and pinning `5` mid-clip `LTXVAddGuide` anchors produced severe limb morphing, chair clipping, and text corruption. Keeping full-scale Stage 1 latents, real negative guidance (`cfg 3.0–3.5`), and at most `2` endpoint pins (`start`/`end`) resolved the structural failures.
+- **Audit `kIn`/`kOut` character-to-prop scale parity before GPU queuing and isolate `3–5s` atomic beats:** Half-scale keyframe stills shrank the lead character to companion-pet height until corrected in `v4_fullscale` at `$0` image-gen cost, while stuffing `3–4` chained actions into `7s` clips caused localized state bleed. Splitting local acting into `3–5s` (`49–81f` @ `16 fps`) single-action beats with `N = 2–3` seed rerolls isolates motion cleanly.
+- **Keep a strict hybrid escalation boundary for un-LoRA'd multi-character 3D occlusion (`gemini-omni-1.2-flash` `R2V`):** Local open-weight models (`$0`) win for trained-LoRA full-length music videos and atomic beats, whereas un-LoRA'd multi-character scenes demanding simultaneous multi-reference identity, furniture walk-around physics, and synchronized screen state transitions converged cleanly in `5/6` renders on `gemini-omni-1.2-flash` (`extractFirstFrame`, `MAE 0.20 / 0.46 / 0.40`).
+- **Move Smart-App-Control-blocked Python MCP tools into `Ubuntu-24.04` WSL with in-memory `WSLENV` key forwarding:** Running `SkillSpector v2.14.0` inside WSL bypassed the Windows binary block while `op-run.mjs` forwarded the Gemini API key in memory via `WSLENV` (switching from retired `gemini-2.5-flash` `404` to `gemini-3.8-flash`), surfacing `28` `SC4` vulnerable dependencies in `googlecolab/colab-mcp`'s frozen `uv.lock` (`risk_assessment.score: 100`).
+- **Extend the stdio-to-HTTP bridge with single-flight OAuth 2.0 rotation rather than running vulnerable local MCP wrappers:** Adding in-memory OAuth 2.0 token refresh (`60s` pre-expiry and single `HTTP 401` retry) plus a deferred Windows Node `v24` `stdin`-close exit to `mcp-http-bridge.mjs` connects directly to Google's hosted Colab MCP endpoint with zero credentials written to disk.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-15`.
+- **Queued next:** Enable `colaboratory.googleapis.com` and run `colab-oauth-setup.mjs --write-config` + reload Antigravity MCP clients (`colab` and `skillspector`), review open Dependabot PRs across `wow-addons` (`#73`–`#76`) and `SkyAlertsApp` (`#107`–`#110`), and optionally pull `Wan 2.2 Fun VACE 14B` / `Fun Control 14B` before the next studio video sprint.
