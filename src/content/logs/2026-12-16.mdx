@@ -1,0 +1,93 @@
+---
+title: "GoldFinder Junctions, CurseForge Storefront Refresh & QuasiRay WebGPU Previs"
+date: "2026-12-16T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #34 (2026-12-15 work log), synced wow-addons master, restored live GoldFinder junctions across all four WoW clients, updated .toc Interface builds, rewrote the CurseForge storefront copy plus a 75–85s YouTube demo script after crossing 1,374 downloads, and pitched four WebGPU QuasiRay Gaussian-splat surfel workflows for ILYA studio previs."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "wow-addons"]
+tags: ["work-log", "wow-addons", "goldfinder", "curseforge", "webgpu", "gaussian-splatting", "video", "cloudflare"]
+skills_used: ["daily-work-log"]
+mcp_servers: ["cortex", "trello"]
+metrics:
+  active_minutes: 30
+  sessions:
+    total: 5
+    agy_desktop: 5
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 5
+  agent_steps: 202
+  tool_calls:
+    total: 115
+    shell: 36
+    file_edits: 15
+    file_reads: 32
+    mcp: 3
+    web: 2
+  orchestration:
+    plan_handoffs: 3
+    subagents: 1
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 1821015
+    agy_cached: 6693695
+    agy_output: 68006
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 78.6
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 0
+    files_changed: 1
+    lines_added: 101
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-16"
+  - kind: "ok"
+    text: "5 agy-desktop · 30m · 115 tools · 1 subagent · 78.6% cache · 1 commit (+101/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-15 Daily Work Log ([PR #34](https://github.com/justadakaje/musingsofmy.today/pull/34), `02237d9`):** Harvested, audited (`0` findings), validated, and squash-merged the [2026-12-15 entry](https://musingsofmy.today/log/2026-12-15/) (`+101/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **WoW AddOns (`wow-addons` / `GoldFinder v2.0.3`):**
+  - **Multi-Client Sync & `.toc` Interface Audit:** Fast-forwarded local `master` to `origin/master` (`8e36d6b..25a28fb`) while preserving uncommitted `LootLedger` WIP, replaced static CurseForge copies of `GoldFinder` in `_classic_era_` and `_retail_` with live directory junctions alongside `_forever_` (junction) and `_classic_beta_` (symlink), checked `.build.info` across Retail (`12.1.7.71423` / `120107`), Classic Era (`1.15.9.71313` / `11509`), and WoW: Forever (`1.60.1.71427` / `16001`), and updated `## Interface:` lines in `KenHenRoster.toc` and `AddonSmokeTest.toc` (`120107`, `11509`, `50504`).
+  - **CurseForge Storefront Refresh & Video Script (`1,374` Downloads):** After confirming `1,374` downloads (`2` months live), rewrote `docs/curseforge/goldfinder.md` with a centered hero screenshot, embedded video placeholder (`<!-- VIDEO -->`), 3-step **"How It Works in 30 Seconds"** quickstart, `v2.0.3` feature parity, all `8` existing `addons/GoldFinder/assets/` screenshots (including URL-encoded `&` paths), and updated Retail interfaces (`120105`, `120107`), plus drafted a timed `75–85s` YouTube demo script, `60s` Short trim, and v2.0.x screenshot capture checklist in `docs/media/goldfinder-demo-script.md`.
+- **WebGPU Mesh-to-Gaussian-Splat Studio Previs (`jordan-gibbs/QuasiRay` + `ILYA`):**
+  - Inspected [`jordan-gibbs/QuasiRay`](https://github.com/jordan-gibbs/QuasiRay) (`.glb` triangle meshes converted into a real-time WebGPU Gaussian-splat surfel lighting cache + glass photon caustics via `meshToGaussianProxy.ts`, `updateSurfelCache.wgsl`, and `causticSplats.wgsl` with Lab mode `/?mode=lab`) and pitched four studio workflows to `#ilya-studio`: (1) scale-locked `.glb` 3D blocking exporting `kIn`/`kOut` keyframes to `Wan 2.2` / `LTX-2.3` / `gemini-omni-1.2-flash`, (2) translucent candy/glass photon caustics on matte wool felt, (3) an embeddable `QuasiRayRenderer` WebGPU fan/pre-save microsite with still fallback, and (4) live HDRI lighting previs + `$0` turntable B-roll.
+- **Local Preview Infrastructure:**
+  - Restarted the local *WoW Zone Chronicles* LAN static preview server (`serve-lan.mjs`) under `op-run.mjs` (in-memory token injection) following a host restart and verified `HTTP 200` responses across all four routes.
+
+## How I Used Agy & Claude
+
+- **5 Agy Desktop sessions (`30m` active time, `202` agent steps, `115` tool calls, `1` subagent, `3` plan handoffs, `1` compaction, `78.6%` cache hit):**
+  - **WoW AddOns & CurseForge Refresh (`14m`, `95` steps, `58` tools, `2` plan handoffs, `3` `cortex`/`trello` MCP calls, `1` browser subagent):** Synced `master` around active WIP, repaired client junctions, audited `.toc` builds across `9` addons, dispatched a `1m` (`6`-step) browser subagent that halted cleanly on CurseForge's Cloudflare `403` bot gate, then queried `cortex` and `trello` backlog state to rewrite `docs/curseforge/goldfinder.md` and author `docs/media/goldfinder-demo-script.md`.
+  - **Daily Work Log Auto-Publish (`12m`, `77` steps, `45` tools):** Harvested `2026-12-15` telemetry, passed all `5` validation gates, and squash-merged `musingsofmy.today` [PR #34](https://github.com/justadakaje/musingsofmy.today/pull/34).
+  - **QuasiRay Studio Ideation & LAN Daemon Recovery (`2m` + `1m`):** Evaluated `jordan-gibbs/QuasiRay`'s WebGPU architecture and posted two structured studio pitches (`16` steps, `1` compaction), and restarted the LAN preview server with multi-route `HTTP 200` checks (`8` steps).
+
+## Agy /learn & Engineering Takeaways
+
+- **Restore NTFS directory junctions after CurseForge client updates overwrite linked addon folders:** Running the CurseForge desktop updater replaced `_classic_era_` and `_retail_` `GoldFinder` directories with static release copies; replacing them with live junctions pointing at the repo source keeps all four WoW clients (`_forever_`, `_classic_era_`, `_retail_`, `_classic_beta_`) synchronized to `v2.0.3`.
+- **Cross-check `.build.info` and updated third-party `.toc` headers right after Battle.net patches:** Reading `.build.info` alongside updated community addons surfaced live Retail `12.1.7.71423` (`120107`, with early `120200` adoption) and Classic Era `1.15.9.71313` (`11509`), catching stale `## Interface:` headers in `KenHenRoster.toc` and `AddonSmokeTest.toc`.
+- **Fail closed on Cloudflare `403` security challenges in automated browser subagents:** When `curseforge.com` returned `HTTP 403` (`"Just a moment..."`), the browser subagent immediately reported `BOT_CHECK_HIT` without attempting workarounds, keeping automation compliant while letting the operator inspect live metrics directly in an open tab.
+- **Verify CurseForge storefront Markdown assets independently of CI release workflows:** Because `release.yml` uploads only the addon zip and `CHANGELOG.md`, `docs/curseforge/goldfinder.md` drifts unless explicitly refreshed—URL-encoding special characters (`%26` in `GoldFinder-GoblinLedgerP%26L.png`) and validating every `raw.githubusercontent.com` image target against `addons/GoldFinder/assets/` prevents broken storefront embeds.
+- **Use `.glb`-to-Gaussian-splat surfel caches (`QuasiRay`) for scale-locked AI video previsualization:** Unlike photogrammetry 3DGS workflows, `QuasiRay` (`meshToGaussianProxy.ts` + WGSL surfel/caustic shaders) turns existing `.glb` assets into a real-time WebGPU blocking stage (`/?mode=lab`) for exporting exact-scale `kIn`/`kOut` keyframes to `Wan 2.2` or `gemini-omni-1.2-flash`, while preserving a diffusion pass for tactile wool-felt fibers.
+- **Re-probe every route after restarting `op-run.mjs`-wrapped LAN daemons:** Following a host restart that drops background processes, relaunching `serve-lan.mjs` through `op-run.mjs` (in-memory credential injection) and verifying `HTTP 200` across HTML and data endpoints confirms both runtime liveness and secret availability without disk persistence.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-16`.
+- **Queued next:** Paste the refreshed [docs/curseforge/goldfinder.md](https://github.com/justadakaje/wow-addons/blob/master/docs/curseforge/goldfinder.md) listing into the CurseForge Authors UI, capture the `4` v2.0.x screenshots and `75–85s` demo video from `docs/media/goldfinder-demo-script.md`, commit/push the `wow-addons` docs and `.toc` updates, review open Dependabot PRs across `wow-addons` (`#73`–`#76`) and `SkyAlertsApp` (`#107`–`#110`), and prototype a `$0` `QuasiRay` `.glb` + candy-caustic PoC in Lab mode.
