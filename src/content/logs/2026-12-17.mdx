@@ -1,0 +1,97 @@
+---
+title: "QuasiRay WebGPU-to-Wan 2.2 PoC, Dockerized Blackwell ComfyUI & ILYA Gate Stills"
+date: "2026-12-17T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #35 (2026-12-16 work log), built the QuasiRay WebGPU-to-Wan 2.2 FLF2V PoC around a 64,496-triangle ILYA heart GLB with live candy caustics, moved ComfyUI into a Linux Docker container on RTX 5060 Ti after Windows Application Control blocked unsigned PyTorch CUDA DLLs, raised WSL2 RAM to 32 GB to complete the 20-step 14B orbit render, and delivered scale-locked Video 8 Part B v6 gate stills."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "control-room"]
+tags: ["work-log", "webgpu", "gaussian-splatting", "wan22", "comfyui", "docker", "wsl2", "blackwell", "video", "ilya"]
+skills_used: ["daily-work-log"]
+mcp_servers: ["trello"]
+metrics:
+  active_minutes: 131
+  sessions:
+    total: 13
+    agy_desktop: 12
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 5
+  agent_steps: 765
+  tool_calls:
+    total: 426
+    shell: 111
+    file_edits: 57
+    file_reads: 165
+    mcp: 3
+    web: 0
+  orchestration:
+    plan_handoffs: 4
+    subagents: 10
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 3370267
+    agy_cached: 27891898
+    agy_output: 304252
+    claude_input: 121363
+    claude_cached: 686111
+    claude_output: 2999
+    cache_hit_pct: 89.1
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 0
+    files_changed: 1
+    lines_added: 93
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-17"
+  - kind: "ok"
+    text: "12 agy-desktop + 1 claude-cli · 131m · 426 tools · 10 subagents · 89.1% cache · 1 commit (+93/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-16 Daily Work Log ([PR #35](https://github.com/justadakaje/musingsofmy.today/pull/35), `9f14846`):** Harvested, audited (`0` findings), validated, and squash-merged the [2026-12-16 entry](https://musingsofmy.today/log/2026-12-16/) (`+93/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **QuasiRay WebGPU → Dockerized `Wan 2.2` `FLF2V` PoC (`RTX 5060 Ti 16GB`):**
+  - **Canonical `ilya-heart-pedestal.glb` & Lab Integration:** Shallow-cloned [`jordan-gibbs/QuasiRay`](https://github.com/jordan-gibbs/QuasiRay), verified native WebGPU rendering (`npm run test:gpu`, `7,139` unique RGB colors, `0` errors), generated `ilya-heart-pedestal.glb` (`9` meshes, `64,496` triangles, validated via `GLTFLoader`) with a `~1.25:1` matte charcoal wool-felt heart, blanket-stitch perimeter, front-only dry-brush `ILYA` textures (`map`/`normalMap`/`roughnessMap`), cream pedestal, and `6` `KHR_materials_transmission`/`volume`/`ior` candy hearts (`2` along the front-right key-light sightline), and wired `?glb=/assets/...` auto-loading in `src/main.ts` (`npm run typecheck`, `0` errors).
+  - **Caustics Benchmark & Keyframe Export:** Rendered `832×480` (`ultra`, `dlaa`, `agx`, `64` converged frames, `0` WebGPU errors) comparing live candy caustics on matte felt and exported an exact `-16°` → `+16°` orbit keyframe pair (`keyframe_angle1` / `keyframe_angle2`).
+  - **Containerized Blackwell `ComfyUI` & `32 GB` WSL2 Tuning:** Bypassed a Windows Application Control `WinError 4551` block on unsigned `torch\lib\c10_cuda.dll` by building a Linux `ComfyUI 0.48.0` + `PyTorch 2.16.0+cu132` Docker image (`Dockerfile.comfy-blackwell`, `docker-compose.yml`, `73 B` `.dockerignore` build context), verified `WanFirstLastFrameToVideo` and `VHS_VideoCombine` (`HTTP 200`), and raised `.wslconfig` from an inherited `5.8 GiB` RAM / `0 B` swap cap to `memory=32GB`, `processors=8`, `swap=16GB` (`31.35 GiB` visible inside the container) across all `12` running containers.
+  - **`Wan 2.2 I2V-A14B` Orbit Render (`$0`, Zero OOMs):** Executed the `20`-step un-distilled `FLF2V` orbit (`cfg 3.5`, `shift 5.0`, `CLIPLoader` on CPU) in `923.3s` (`10/10` high-noise steps in `4m40s` at `28.09s/it`, followed by the low-noise `14B` expert), verified `wan22_quasiray_orbit_poc.mp4` (`832×480`, `h264 High`, `yuv420p`, `bt709`, `16 fps`, `49` frames, `3.0625s`, `1,060,871` bytes) via `ffprobe` and a `5`-frame contact sheet (`ILYA` lettering crisp, zero shrinking/clipping across the `+32°` arc), then stopped the container to reclaim `14,910 MiB` free VRAM.
+- **`ILYA` Studio `Video 8 Part B v6` Gate Stills (`0` Paid or GPU Video Renders):**
+  - Ran two isolated keyframe gate-still passes (`Drive #41` and `Drive #42`) with quantitative scale-lock audits (`START`, `SPLIT`, `MENDED`), regenerating `k3_split_standing_v2.png` anchored directly to the approved `MENDED` floor still (`271×208px` `W/H 1.30` vs `313×239px` `W/H 1.31`, Catkin `270px` vs `279px` at `3.2%` delta, camera MAE `3.32/255`, neutral charcoal felt `R-B 6.1`).
+- **Scheduled Automation (`control-room`, private):**
+  - The scheduled `claude-cli` routine (`control-room-cr-13`) inspected the Trello queue (`3` MCP calls) and deferred cleanly because prerequisite setup cards (`CR-02`–`CR-04`) remained ahead of it in strict sequence.
+
+## How I Used Agy & Claude
+
+- **12 Agy Desktop sessions + 1 Claude CLI session (`131m` active time, `765` agent steps, `426` tool calls, `10` subagents, `4` plan handoffs, `89.1%` cache hit):**
+  - **Agy Desktop (`130m`, `12` sessions, `10` subagents, `4` plan handoffs):**
+    - **QuasiRay PoC, Dockerized `ComfyUI`, and Studio Gate Coordination (`72m` coordinator + `11m` PoC engineer + `26m` across `2` burst workers and `7` `image-generator` runs):** Orchestrated the GLB + WebGPU caustics PoC, diagnosed the native `c10_cuda.dll` policy block, built and tuned the Linux `ComfyUI` container, verified the `923.3s` `Wan 2.2` `FLF2V` orbit render, and delivered both `Video 8 Part B v6` gate-still packages with automated Google Drive `403` rate-limit backoff.
+    - **Daily Work Log Auto-Publish (`9m`, `79` steps, `48` tools):** Harvested `2026-12-16` telemetry, ran all `5` validation gates, and squash-merged `musingsofmy.today` [PR #35](https://github.com/justadakaje/musingsofmy.today/pull/35).
+  - **Claude CLI (`1m`, `1` session, `7` steps, `6` tools, `3` `trello` MCP calls):**
+    - Executed the scheduled `control-room-cr-13` queue check in an isolated scratch directory, verifying sequential card dependencies before exiting without mutating repo state.
+
+## Agy /learn & Engineering Takeaways
+
+- **Move `PyTorch` CUDA workloads into a Linux Docker container when Windows Application Control blocks unsigned `.dll`s:** Native Python booting `ComfyUI` on Windows failed immediately on `import torch` (`WinError 4551` on `torch\lib\c10_cuda.dll`, `NotSigned`); containerizing `ComfyUI 0.48.0` + `PyTorch 2.16.0+cu132` with GPU passthrough eliminated Windows binary-signing friction while keeping host `RTX 5060 Ti` CUDA performance intact.
+- **Inspect `free -h` inside WSL2 containers before loading `14B` dual-expert diffusion weights:** An unadjusted `.wslconfig` capped the Linux VM at `5.8 GiB` RAM with `0 B` swap—enough to OOM when loading `Wan 2.2 I2V-A14B`'s high-noise and low-noise experts plus CPU `CLIPLoader`. Raising `.wslconfig` to `memory=32GB` and `swap=16GB` (`31.35 GiB` container RAM) let the `20`-step `FLF2V` render complete in `923.3s` with zero OOMs.
+- **Keep Docker build contexts minimal (`.dockerignore`) when placing a `Dockerfile` beside multi-gigabyte model weights:** Adding an explicit `.dockerignore` in `C:\AI` shrunk the `docker compose build` context to `73 B`, preventing multi-hundred-gigabyte `ComfyUI` checkpoint directories from streaming into the daemon on every image rebuild.
+- **Render both `FLF2V` endpoints from one canonical `.glb` in `QuasiRay` to eliminate camera/scale drift:** Driving `-16°` and `+16°` azimuth keyframes from `ilya-heart-pedestal.glb` kept the felt heart proportions, blanket stitching, candy hearts, and `ILYA` typography locked across all `49` `Wan 2.2` frames without hallucinated shrinking or popping.
+- **Anchor keyframe regenerations to the approved terminal still and enforce pixel-level scale-lock metrics:** Regenerating the `SPLIT` keyframe directly against the approved `MENDED` still held heart aspect ratio (`1.30` vs `1.31`), companion scale (`3.2%` delta), and camera alignment (`MAE 3.32/255`) tight while spending `$0` on premature video renders.
+- **Gate scheduled headless routines on prerequisite backlog order (`CR-02`–`CR-04`):** Having `control-room-cr-13` inspect the Trello board state first and exit cleanly when upstream hardware/repo prerequisites remain open prevents out-of-order automation runs from compounding stale state.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-17`.
+- **Queued next:** Wait for `Video 8 Part B v6` Gate v2 approval before rendering the `9` atomic beats, commit/push the refreshed `wow-addons` CurseForge storefront docs and `.toc` interface updates, review open Dependabot PRs across `wow-addons` (`#73`–`#76`) and `SkyAlertsApp` (`#107`–`#110`), and knock out the open `control-room` prerequisite cards (`CR-02`–`CR-04`).
