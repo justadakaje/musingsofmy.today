@@ -1,0 +1,91 @@
+---
+title: "Video 8 Part B v6 Local Render, Gate v3 Scale-Lock & Linux Docker VRAM Diagnosis"
+date: "2026-12-18T20:00:00-06:00"
+summary: "Published musingsofmy.today PR #36 (2026-12-17 work log), delivered Video 8 Part B v6 Gate Stills v3 within a 3.10% W / 2.42% H scale-lock delta, rendered and stitched all 9 beats of the 38s 1080x1920 Video 8 Part B v6 master locally on Dockerized Wan 2.2 14B ($0 GPU spend), and traced a 6.5-hour render bottleneck to carrying over --reserve-vram 5.0 inside Linux Docker."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "wan22", "comfyui", "docker", "wsl2", "blackwell", "vram", "video", "ilya", "subagents"]
+skills_used: ["daily-work-log"]
+mcp_servers: []
+metrics:
+  active_minutes: 95
+  sessions:
+    total: 8
+    agy_desktop: 8
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 3
+  agent_steps: 601
+  tool_calls:
+    total: 360
+    shell: 102
+    file_edits: 69
+    file_reads: 139
+    mcp: 0
+    web: 0
+  orchestration:
+    plan_handoffs: 1
+    subagents: 5
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 4780834
+    agy_cached: 31375809
+    agy_output: 209366
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 86.8
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 0
+    files_changed: 1
+    lines_added: 97
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-18"
+  - kind: "ok"
+    text: "8 agy-desktop · 95m · 360 tools · 5 subagents · 86.8% cache · 1 commit (+97/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-17 Daily Work Log ([PR #36](https://github.com/justadakaje/musingsofmy.today/pull/36), `5555087`):** Harvested, audited (`0` findings), validated, and squash-merged the [2026-12-17 entry](https://musingsofmy.today/log/2026-12-17/) (`+97/-0`, `1` file) via the isolated `work-log-publisher` worktree.
+- **`ILYA` Studio `Video 8 Part B v6` Gate v3 & Full `38s` Local Master (`$0.00` GPU Spend):**
+  - **Gate Stills v3 (`0` Video Renders):** Following studio feedback, regenerated Frame 2 (`k3_split_standing_v3.png`, `1080×1920` RGB) across two targeted image-editing passes to fix chest lettering (`IL | YA` with a single bisected `Y`), strip premature pastel stitches, and enforce solid black felt shoes, then assembled the `1620×1024` 3-up review sheet. Quantitative mask checks held Frame 2 heart torso dimensions (`~318×236px`, mask `333×254`) within `3.10%` width and `2.42%` height delta (`<= 5%` pass) of Frame 3 (`~313×239px`, mask `323×248`) and Frame 1 (`~313×240px`), clearing the gate after automatic `15s` Drive `403` backoff.
+  - **`9`-Beat `wan2.2-14b-20step` Render & Master Stitch:** Probed `wan2.2-ti2v-5b` on Beats 1 and 5 first (both drifted oversized without `FLF2V` bounding), then rendered all `9` atomic beats inside the Dockerized Blackwell `ComfyUI` container (`datpower-comfyui-blackwell`, `480×832` `16fps` → `1080×1920` `24fps`, without `ilya_walking_v1` LoRA). Generated intermediate bridge stills (`k5_catkin_chair_split.png`, `k7_seated_mended.png`, `k9_celebrate_v6.png`), dropped `"X"` symbol prompt triggers on Beat 6, evaluated `3` Beat 9 seeds (selecting `Seed 3`), and delivered the `38.000s` (`912` frames @ `24fps`) `1080p` and `720p` masters alongside a `21`-spot QA contact sheet and `3`-seed Beat 9 comparison sheet (`meanSSIM 0.9965`, `minSSIM 0.8396`, `2` pushback jump pairs at Beat 3) plus a `6.13 MB` review proxy before stopping the container to reclaim `14,640 MiB` free VRAM.
+  - **Render Latency Diagnosis (`~6.5h` Across `19` Jobs):** Profiled the active queue and container memory when the batch ran longer than prior `LightX2V` passes, isolating four compounding causes: `40` UNET passes/clip on un-distilled `20`-step `cfg=3.5` (`1,184s–1,480s` per beat), `19` total renders from QA rerolls (`B-2` `3×`, `B-3` `2×`, `B-5` `5×`, `B-6` `3×`, `2` `TI2V-5B` probes, and `3` Beat 9 seeds), Windows WDDM's `--reserve-vram 5.0` flag left enabled inside Linux Docker (leaving only `4.6 GB` VRAM usable for a `13.6 GB` `14B` UNET), and `7.9 GiB` paged into `swap.vhdx` (`27 GiB / 31 GiB` RAM used).
+- **Local Web Prototype Recovery (`WoW Zone Chronicles` Mockup):**
+  - Restarted the local LAN preview server under in-memory credential injection after two host restarts and verified `HTTP 200` across `/`, `/quest/`, `/dad/`, and `/data/chronicles-data.js`.
+
+## How I Used Agy & Claude
+
+- **8 Agy Desktop sessions (`95m` active time, `601` agent steps, `360` tool calls, `5` subagents, `1` plan handoff, `86.8%` cache hit):**
+  - **ILYA Studio Coordinator + Burst Workers (`85m` across `6` sessions, `5` subagents, `1` plan handoff):** The persistent coordinator dispatched a Gate v3 burst worker (`8m`, `2` chained `image-generator` subagents for scale matching and split-`Y` typography repair), a dedicated `9`-beat render worker (`48m` active across `337` steps and `217` tool calls), and a lightweight `1m` status-replier subagent to answer a mid-render check-in while Beats 7–9 continued uninterrupted.
+  - **Daily Work Log Auto-Publish (`9m`, `73` steps, `42` tools, `daily-work-log`):** Harvested `2026-12-17` telemetry, passed all `5` validation gates, and squash-merged `musingsofmy.today` [PR #36](https://github.com/justadakaje/musingsofmy.today/pull/36).
+  - **Local Preview Watchdog (`1m`, `14` steps, `6` tools):** Relaunched the local Zone Chronicles preview server and verified all four endpoints returned `HTTP 200`.
+
+## Agy /learn & Engineering Takeaways
+
+- **Remove Windows WDDM `--reserve-vram 5.0` guardrails when running `ComfyUI` inside Linux Docker:** Leaving the `5.0 GB` WDDM headroom flag active inside `datpower-comfyui-blackwell` restricted a `16 GB` RTX 5060 Ti to `4.6 GB` of usable VRAM for the `13.6 GB` `Wan 2.2 14B` UNET—forcing `9.0 GB` of weights to stream over PCIe every step (`42.3 s/it`, GPU capped at `135 W`). Dropping `--reserve-vram` to `1.5–2.0` inside Linux Docker keeps `~11–12 GB` resident in VRAM and cuts per-clip runtime roughly in half.
+- **Budget `10×` UNET forward passes when switching from `4`-step `LightX2V` (`cfg=1.0`) to un-distilled `20`-step `cfg=3.5`:** Classifier-free guidance evaluates both positive and negative conditioning on every step (`40` passes/clip vs `4`), turning a `2–4 min` clip into `19.7–24.7 min` (`1,184s–1,480s`) before accounting for QA rerolls across `19` sequential jobs and `7.9 GiB` of accumulated `swap.vhdx` paging.
+- **Use two-stage image refinement (scale match first, typography repair second) for `<= 5%` keyframe scale lock:** Separating character scale alignment from split-lettering cleanup let `image-generator` converge `k3_split_standing_v3.png` to `3.10%` width / `2.42%` height parity with `k6_mended_floor.png` at `$0.00` video GPU spend before queueing the `9`-beat render.
+- **Avoid `wan2.2-ti2v-5b` on beats that require strict bounding continuity:** Probing `TI2V-5B` on Beats 1 and 5 caused subjects to drift oversized without `FLF2V` start/end frame locks, whereas `wan2.2-14b-20step` with explicit bridge stills held `meanSSIM 0.9965` across the `38s` stitch.
+- **Keep mid-render status checks on a separate lightweight subagent (`1m`, `13` steps):** Offloading collaborator check-ins to a read-only status replier inspecting `render-telemetry.json` and ComfyUI's `/queue` endpoint prevented context disruption or accidental cancellation of the active `ComfyUI` render worker.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot or collaborator watcher events recorded on `2026-12-18`.
+- **Queued next:** Lower `--reserve-vram` from `5.0` to `1.5–2.0` in the Dockerized `ComfyUI` launcher before the next `14B` render batch, await collaborator review on `Video 8 Part B v6`, commit the pending `wow-addons` CurseForge storefront docs and `.toc` updates, and clear open Dependabot PRs across `wow-addons` and sibling repos alongside open `control-room` prerequisite cards (`CR-02`–`CR-04`).
