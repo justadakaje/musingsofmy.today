@@ -1,0 +1,87 @@
+---
+title: "Daily Work Log Automation: 2026-12-18 Publish & PR #37 CI Pipeline"
+date: "2026-12-19T20:00:00-06:00"
+summary: "Quiet Saturday maintenance day: ran the scheduled daily-work-log harvest and fail-closed validation pipeline in an isolated worktree to publish musingsofmy.today PR #37 (2026-12-18 work log) to Cloudflare Workers static assets."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "automation", "astro", "cloudflare-workers", "ci-cd", "github-actions"]
+skills_used: ["daily-work-log"]
+mcp_servers: []
+metrics:
+  active_minutes: 9
+  sessions:
+    total: 1
+    agy_desktop: 1
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 1
+  agent_steps: 64
+  tool_calls:
+    total: 37
+    shell: 11
+    file_edits: 3
+    file_reads: 8
+    mcp: 0
+    web: 0
+  orchestration:
+    plan_handoffs: 0
+    subagents: 0
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 171402
+    agy_cached: 1463231
+    agy_output: 18076
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 89.5
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 2
+    lines_added: 182
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-19"
+  - kind: "ok"
+    text: "1 agy-desktop · 9m · 37 tools · 89.5% cache · 2 commits (+182/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`):**
+  - **2026-12-18 Daily Work Log ([PR #37](https://github.com/justadakaje/musingsofmy.today/pull/37), `dc849aa`):** Harvested `2026-12-18` telemetry across `8` Agy Desktop sessions, drafted and sanitized `src/content/logs/2026-12-18.mdx` (`+91/-0`, `1` file), cleared all `5` local validation gates, and squash-merged to `main` (`2026-12-19T13:36:28Z`), deploying the [2026-12-18 entry](https://musingsofmy.today/log/2026-12-18/) to Cloudflare Workers static assets via GitHub Actions.
+- **No Other Active Repositories:**
+  - Zero code, media, or documentation edits landed in sibling public or private repositories on `2026-12-19`, keeping Saturday scoped solely to the scheduled daily work-log publish run.
+
+## How I Used Agy & Claude
+
+- **1 Agy Desktop session (`9m` active time, `64` agent steps, `37` tool calls, `0` subagents, `89.5%` cache hit):**
+  - **Daily Work Log Auto-Publish (`9m`, `64` steps, `37` tools: `11` shell, `3` file edits, `8` file reads, `daily-work-log`):** Synced the isolated `work-log-publisher` worktree onto `origin/main`, executed `harvest-day.mjs` for `2026-12-18`, authored `src/content/logs/2026-12-18.mdx` (`171,402` input / `1,463,231` cached / `18,076` output tokens), passed `audit-logs.mjs` and the full Astro/Pagefind/Worker test suite, opened and squash-merged [PR #37](https://github.com/justadakaje/musingsofmy.today/pull/37), and watched the production `main` workflow run to completion.
+- **Claude Desktop & Claude CLI (`0` sessions):**
+  - Idle throughout `2026-12-19` (`0` prompts, `0` tool calls, `0` tokens).
+
+## Agy /learn & Engineering Takeaways
+
+- **Deleting a remote branch after squash-merge leaves local branch refs visible to `git log --all` telemetry:** `harvest-day.mjs` scans commits via `git log --all` across both the primary checkout and linked worktrees, deduplicating by full commit SHA. When `work-log-publisher` creates `log/<date>`, squash-merges via `gh pr merge --squash`, deletes the remote branch with `git push origin --delete`, and switches back to `chore/work-log-publisher`, the local `log/<date>` ref still points to the pre-squash commit (`1c568c7` alongside `dc849aa` on `main`), counting `+91/-0` twice (`2` commits, `+182/-0`). Pruning the local branch (`git branch -D log/<date>`) after resetting keeps harvested commit counts 1:1 with landed PRs.
+- **Assert single-file staging with `git diff --cached --name-only` before automated commits:** Staging `src/content/logs/<date>.mdx` explicitly and verifying `git diff --cached --name-only` matches only that path prevents local validation reports (`validation-ci.md`), build artifacts (`dist/`), or unrelated edits from slipping into an automated PR.
+- **Gate content generation with regex sanitization across both committed logs and `git status --porcelain` dirty files:** `audit-logs.mjs` scans `src/content/logs`, `src/content/rollups`, and any modified or untracked worktree files before `astro check` runs, failing closed (`exit 1`) on local home paths, 1Password secret references, private repository URLs, and credential literals.
+- **Isolate deterministic internal link checks from rate-limited external link crawls in CI (`.github/workflows/ci.yml`):** The `build` job enforces `npx astro check`, `npm run build` (Astro + Pagefind), and `node scripts/validate.mjs --out=validation-ci.md`, while the downstream `links` job treats offline internal `lychee` checks as hard failures (`fail: true`) and external checks (`--accept 200..=299,403,429`) as informational (`fail: false`) so third-party bot blocks never halt Cloudflare Workers deployments.
+- **Omit `--delete-branch` on `gh pr merge` inside linked `git worktree` directories:** Because Git guards branches checked out in linked worktrees, merging with `gh pr merge <pr> --squash` without `--delete-branch`, deleting the remote branch separately (`git push origin --delete <head>`), and resetting `chore/work-log-publisher` to `origin/main` prevents worktree lock errors during unattended runs.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero automated bot (`dependabot[bot]`) or collaborator watcher events recorded on `2026-12-19`.
+- **Queued next:** Resume the `2026-12-18` engineering backlog—lower `--reserve-vram` from `5.0` to `1.5–2.0` in the Dockerized `ComfyUI` launcher before the next `Wan 2.2 14B` render batch, await collaborator review on `Video 8 Part B v6`, commit pending `wow-addons` CurseForge storefront docs and `.toc` updates, clear open Dependabot PRs across `wow-addons` and sibling repos, and continue `control-room` prerequisite cards.
