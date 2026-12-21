@@ -72,6 +72,13 @@ html {
     min-block-size: 44px;
     min-inline-size: 44px;
   }
+
+  .nav .nav-menu-btn,
+  #drawer-close,
+  .nav-drawer-actions .btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
 }
 
 /* Defer off-screen comments rendering while preserving estimated height */
