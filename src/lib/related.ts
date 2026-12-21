@@ -15,6 +15,15 @@ export function getRelatedPosts(current: Post, allPosts: Post[], limit = 3): Pos
   const pinned: Post[] = [];
   const seenIds = new Set<string>([current.id]);
 
+  const refreshedId = current.data.refreshed_by?.postId;
+  if (refreshedId && !seenIds.has(refreshedId)) {
+    const candidate = byId.get(refreshedId);
+    if (candidate && (!currentSeriesId || candidate.data.series?.id !== currentSeriesId)) {
+      pinned.push(candidate);
+      seenIds.add(candidate.id);
+    }
+  }
+
   const route = getEvergreenRoute(current.id);
   if (route) {
     for (const pinnedId of route.nextIds) {

@@ -96,6 +96,15 @@ const posts = defineCollection({
           .optional(),
         discord_thread: z.string().regex(/^\d{17,20}$/).optional(),
         short: z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/).optional(),
+        refreshed_by: z
+          .object({
+            postId: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*$/),
+            kicker: z.string().optional(),
+            summary: z.string().min(1),
+            cta: z.string().optional(),
+          })
+          .strict()
+          .optional(),
         draft: z.boolean().default(false),
         legacy: legacy.optional(),
       })
