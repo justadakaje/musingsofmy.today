@@ -11,6 +11,7 @@ import ArchivedComments from '../../../../components/ArchivedComments.astro';
 import DiscordThread from '../../../../components/DiscordThread.astro';
 import Giscus from '../../../../components/Giscus.astro';
 import SeriesNav from '../../../../components/SeriesNav.astro';
+import RefreshNotice from '../../../../components/RefreshNotice.astro';
 import EvergreenBridge from '../../../../components/EvergreenBridge.astro';
 import RelatedPosts from '../../../../components/RelatedPosts.astro';
 import TranscriptViewer from '../../../../components/TranscriptViewer.astro';
@@ -42,6 +43,9 @@ export async function getStaticPaths() {
         seriesParts,
         relatedPosts: getRelatedPosts(post, posts, 3),
         evergreenBridge: resolveEvergreenBridge(post.id, posts),
+        refreshedPost: post.data.refreshed_by
+          ? posts.find((p) => p.id === post.data.refreshed_by!.postId && p.id !== post.id)
+          : undefined,
       },
     };
   });
@@ -54,8 +58,9 @@ interface Props {
   seriesParts: Post[];
   relatedPosts: Post[];
   evergreenBridge?: ResolvedEvergreenBridge;
+  refreshedPost?: Post;
 }
-const { post, newer, older, seriesParts, relatedPosts, evergreenBridge } = Astro.props;
+const { post, newer, older, seriesParts, relatedPosts, evergreenBridge, refreshedPost } = Astro.props;
 const { Content, headings } = await render(post);
 const d = post.data;
 const section = sectionById(d.section);
@@ -136,6 +141,14 @@ const blogPostingLd: Record<string, unknown> = {
       )}
       {inSeries && d.series && (
         <SeriesNav seriesTitle={d.series.title} parts={seriesParts} currentId={post.id} />
+      )}
+      {d.refreshed_by && refreshedPost && (
+        <RefreshNotice
+          target={refreshedPost}
+          kicker={d.refreshed_by.kicker}
+          summary={d.refreshed_by.summary}
+          cta={d.refreshed_by.cta}
+        />
       )}
       <EvergreenBridge bridge={evergreenBridge} />
       <div class="prose" data-post-body data-pagefind-body>

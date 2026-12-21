@@ -1,0 +1,250 @@
+---
+title: "Y2K38 in the Age of AI Agents: What Changed Since May 2025 and How to Remediate Faster"
+date: "2026-12-21T15:30:00-05:00"
+section: engineering
+categories: ["Technology", "AI", "Security"]
+tags: ["Y2K38", "Epochalypse", "The2038Problem", "Unix", "AI Agents", "Compiler", "Embedded", "Security"]
+description: "An engineering follow-up to the May 2025 Y2K38 baseline (~11.1 years left): Debian 13 Trixie t64, FreeBSD 15, MariaDB 11.5+/11.8 LTS, wtmpdb, POSIX.1-2024, deterministic-first AI-agent remediation workflows, and new AI-era 32-bit epoch risks."
+cover:
+  src: "./cover.png"
+  alt: "Dark-slate editorial timeline showing the Y2K38 countdown from May 2025 through December 2026 (~11.1 years remaining) to the January 19, 2038 overflow cliff and 2106 uint32 cap, with a 12 to 15 year lookahead bar crossing 2038 now and a three-stage deterministic AI-agent remediation loop"
+short: "y2k38-ai"
+terminal:
+  - kind: prompt
+    text: "y2k38-audit --baseline 2025-05-02 --as-of 2026-12-21"
+  - kind: x
+    text: "horizon: ~11.1y to 2038-01-19T03:14:07Z"
+    note: "# 12-15y TTLs cross cliff now"
+  - kind: ok
+    text: "debian 13 trixie (2025-08-09): t64 complete except i386"
+  - kind: ok
+    text: "mariadb 11.5+/11.8 LTS: TIMESTAMP -> 2106-02-07 | POSIX.1-2024: 64-bit"
+  - kind: ok
+    text: "gate: clang -Wshorten-64-to-32 + abidiff + libfaketime matrix"
+draft: false
+---
+
+In [the May 2, 2025 baseline assessment](/2025/05/02/y2k38-risks-solutions-and-real-world-implications/), the Year 2038 problem (`2038-01-19T03:14:07Z`, when a signed 32-bit Unix `time_t` overflows `2³¹ − 1` seconds) still sat roughly **12.7 years** away, and several major operating system and database milestones were marked *in progress*.
+
+Twenty months later, as of **December 21, 2026**, we are down to **~11.1 years** remaining. That shift crosses a practical engineering threshold: **12- and 15-year lookahead horizons**—mortgages, municipal bonds, industrial warranties, long-lived PKI/code-signing certificates, and archival retention policies—issued *today* already land on or after `2038-01-19`. Ten-year horizons cross in January 2028.
+
+Two things happened between May 2025 and December 2026 that justify a dedicated engineering follow-up:
+
+1. **The upstream OS, standards, and database baseline shifted materially.** Debian 13 "Trixie" shipped with its 64-bit `time_t` ABI transition (`t64`), FreeBSD 15.0 retired native `i386`, MariaDB brought a `2106` `TIMESTAMP` ceiling into its 11.8 LTS line, Zephyr RTOS added a compile-time 64-bit `time_t` assertion, `wtmpdb` became mainstream in Debian stable, and POSIX.1-2024 formally mandates 64-bit `time_t`.
+2. **AI coding and reverse-engineering agents became part of everyday remediation—and a new source of regressions.** Agents can sweep polyglot codebases, inspect source-less firmware through MCP bridges, and run isolated migration swarms far faster than humans alone. Without deterministic compiler and runtime gates, those same models reliably regenerate legacy 32-bit epoch idioms and miss ABI truncation bugs.
+
+---
+
+## 1. What Changed Since May 2025
+
+The table below captures the concrete upstream delta between the May 2025 baseline and December 2026, alongside two factual clarifications caught during our technical audit.
+
+| Component / Layer | May 2025 Baseline | December 2026 Status | Operational Impact |
+| :--- | :--- | :--- | :--- |
+| **Debian 13 "Trixie" (`t64`)** | Targeting release around 2025; `t64` transition in progress | **Released August 9, 2025.** All architectures **except `i386`** use 64-bit `time_t`. `i386` has no official kernel/installer (multiarch/chroot co-arch on `amd64`, SSE2 required). Trixie is the last release supporting `armel`. | On 32-bit `armel`/`armhf`, library ABIs changed **without changing sonames**—third-party software must be recompiled and audited for silent data loss. |
+| **Login accounting (`utmp`/`wtmp`/`lastlog`)** | Mostly openSUSE; broader replacement still "ongoing work" | Debian 13 drops `last`/`lastb` from `util-linux` and `lastlog` from `login`; **`wtmpdb`** (SQLite, 64-bit timestamps) ships in Debian stable (`0.73.0-3+deb13u1`, testing/unstable `0.81.0-1`). | Legacy binary log readers (`utmpdump`, custom forensics/SIEM parsers) break or stop receiving updates; migrate consumers to `wtmpdb`/`lastlog2`. |
+| **FreeBSD `i386`** | Ongoing discussions and plans to deprecate | **FreeBSD 15.0** officially retired native `i386` (alongside `armv6` and 32-bit `powerpc`) as primary targets, retaining `lib32` compat on `amd64`. `armv7` remains the sole 32-bit platform (64-bit `time_t`, slated for deprecation in FreeBSD 16). | Simplifies platform support matrices; legacy 32-bit x86 FreeBSD appliances must move to `amd64` (with `lib32` if needed) rather than waiting on new native installs. |
+| **Zephyr RTOS** | General embedded risk noted | `lib/libc/validate_libc.c` enforces `BUILD_ASSERT(sizeof(time_t) >= 8, "time_t cannot hold 64-bit values")` at compile time unless explicitly overridden with `CONFIG_LIBC_ALLOW_LESS_THAN_64BIT_TIME`. | Turns Y2K38 regression from a silent runtime bug into a hard build break for RTOS firmware teams. |
+| **MariaDB `TIMESTAMP`** | Grouped with MySQL; noted only as "related development work" | **MariaDB 11.5+ (`MDEV-32188`) and 11.8 LTS** extend `TIMESTAMP` on 64-bit platforms to **`2106-02-07 06:28:15 UTC`** without changing on-disk format for pre-2038 values. | Major relief for MariaDB fleets upgrading to 11.8 LTS; **2106** replaces 2038 as the column ceiling (note client/connector layers still need auditing). |
+| **MySQL `TIMESTAMP`** | Grouped with MariaDB | On 64-bit platforms, date-math functions support higher ranges, **but the `TIMESTAMP` column type itself remains capped at `2038-01-19 03:14:07 UTC`.** | Do not treat MySQL and MariaDB `TIMESTAMP` identically in migration specs. Migrate MySQL `TIMESTAMP` columns carrying future dates to `DATETIME` (with explicit UTC discipline). |
+| **PostgreSQL** | 64-bit safe | **PostgreSQL 19** docs confirm `timestamp` and `timestamptz` are 8-byte types spanning **`4713 BC` to `294276 AD`** at 1-microsecond resolution. | Natively immune to both 2038 and 2106 inside the database engine; focus audits on application bindings, serialization, and cast expressions. |
+| **POSIX & glibc** | Transitioning across toolchains | **POSIX.1-2024** requires `time_t` to be at least 64 bits. Linux `time_t(3type)` notes some targets still default to 32-bit; glibc's `_TIME_BITS=64` **requires `_FILE_OFFSET_BITS=64`**. | Standards pressure now matches distribution reality—legacy 32-bit userland builds need explicit feature-test macros in build systems. |
+
+### Two Corrections & Clarifications to the May 2025 Baseline
+
+Our audit of the original article flagged two filesystem details worth tightening on the record:
+
+- **`ext4` upper bound:** The May 2025 post cited `~2514 or ~2582`. With modern 256-byte inodes and the 2 extra timestamp bits encoded in the inode extension, `ext4`'s practical upper bound is **May 2446**. Modern `mkfs.ext4` already defaults to 256-byte inodes; the real exposure is legacy filesystems formatted with 128-byte inodes.
+- **`ISO 9660` vs. Rock Ridge:** The original Table 2 listed ISO 9660 as `~2028 (fixable)`. Standard ISO 9660's 7-byte date format stores years since 1900 in a single byte, giving it a native range through **2155**. It is **Rock Ridge** POSIX extensions that inherit `time_t` semantics and Y2K38 sensitivity.
+
+And note why Debian took the pain of completing `t64` in Trixie even though Trixie's own lifecycle ends before 2038 (as Joe Brockmeier highlighted on LWN): **embedded and long-lived 32-bit deployments need the ABI baseline stable years before the cliff**, because recertification cycles and field upgrades move far slower than upstream Linux releases.
+
+---
+
+## 2. How AI Agents Accelerate Y2K38 Remediation
+
+AI agents are terrible as unguarded autonomous patchers on ABI-sensitive code. They are *extraordinary* as force multipliers inside a **deterministic-first, agent-second pipeline**—where compilers, static analyzers, and binary-diff tools narrow the blast radius first, and agents handle the repetitive cross-layer semantic refactors.
+
+### 2.1 Multi-Repo AST & Cross-Language ABI/FFI Sweeps
+
+The hardest Y2K38 bugs in 2026 are rarely a bare `int32_t now = time(NULL);` inside one C file. They hide across **language and serialization boundaries**: a 64-bit `time_t` narrowed to `int32` at a JNI call, packed into a Python `struct`, declared as `uint32` in a `.proto`, or truncated by a cast on a 64-bit host where tests pass locally today.
+
+Start with deterministic compiler and analyzer gates before handing anything to an agent:
+
+```bash
+# Catch implicit 64->32-bit narrowing even on 64-bit hosts where time_t is already 64-bit
+clang -D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64 -Wshorten-64-to-32 -Werror=shorten-64-to-32 -c target.c
+```
+
+Pair the compiler gate with lightweight Semgrep rules across polyglot repositories:
+
+```yaml
+rules:
+  - id: y2k38-time-t-narrowing-c
+    severity: ERROR
+    languages: [c, cpp]
+    options: { symbolic_propagation: true }
+    patterns:
+      - pattern-either:
+          - pattern: int32_t $V = $T;
+          - pattern: int $V = $T;
+          - pattern: (int)$T
+          - pattern: (int32_t)$T
+      - metavariable-regex:
+          metavariable: $T
+          regex: (time\(.*\)|mktime\(.*\)|timegm\(.*\)|.*time_t.*)
+  - id: y2k38-python-struct-32bit
+    severity: ERROR
+    languages: [python]
+    pattern-regex: struct\.pack\(\s*['"][<>=!@]?[iIlL]['"]\s*,.*(time|ts|epoch|exp)
+  - id: y2k38-proto-int32-ts
+    severity: ERROR
+    languages: [generic]
+    paths: { include: ["*.proto"] }
+    pattern-regex: (u?int32|s?fixed32)\s+\w*(time|timestamp|epoch|exp|iat|created_at|updated_at)\w*\s*=
+```
+
+For cross-function C/C++ dataflow inside large monorepos, a **CodeQL** query tracking sources (`time`, `mktime`, `timegm`, `localtime`) to sinks (`AssignExpr` or `Cast` where target type size is `4` bytes) catches indirect truncations that regex and single-line patterns miss.
+
+Once the static sweep produces a scoped backlog, agents excel at auditing and migrating **cross-language ABI checkpoints**:
+
+- **Rust `libc` FFI:** Verify 64-bit `time_t` alignment on 32-bit GNU targets rather than assuming host pointer width matches time width.
+- **JNI boundaries:** Replace `jint` timestamp arguments and returns with `jlong`.
+- **Protobuf:** Standardize on `google.protobuf.Timestamp` (`int64 seconds` + `int32 nanos`), never ad-hoc `int32` epoch fields.
+- **SQL schemas:** Audit host-language bindings even when the engine is safe (SQLite stores up to 64-bit dynamic integers, so truncation typically happens in the client wrapper; PostgreSQL is safe to `294276 AD`; MySQL `TIMESTAMP` still stops at `2038-01-19`).
+
+### 2.2 Headless Binary & Firmware Forensics (Source-Less OT/Embedded Blobs)
+
+For legacy embedded appliances, industrial controllers, and vendor `.so` blobs where source code is missing or unmaintained, run deterministic ELF symbol triage **before** spinning up an LLM:
+
+```bash
+# Spot legacy 32-bit time symbols vs. __time64 / clock_gettime64 ABIs
+readelf -sW firmware.elf | grep -E '\b(time|gettimeofday|clock_gettime|stat|utime|gmtime|localtime)(@|_time64|64)?\b'
+nm -D --undefined-only target.so | grep -E 'time|stat|sleep|select|poll'
+
+# Compare ABI diffs across rebuilt shared libraries (libabigail)
+abidiff --headers-dir1 old_inc --headers-dir2 new_inc libfoo_old.so libfoo_new.so
+```
+
+When deeper decompilation is required, Model Context Protocol (MCP) bridges let reverse-engineering agents inspect call graphs and XREFs systematically:
+
+- **[`LaurieWired/GhidraMCP`](https://github.com/LaurieWired/GhidraMCP):** Single-binary Ghidra CodeBrowser bridge to decompile functions, list imports/XREFs, and rename recovered types.
+- **[`clearbluejar/pyghidra-mcp`](https://github.com/clearbluejar/pyghidra-mcp):** Headless multi-binary Ghidra project MCP—especially valuable for embedded firmware tracing call chains across bootloaders and shared libraries.
+- **[`radareorg/radare2-mcp`](https://github.com/radareorg/radare2-mcp):** Native C stdio MCP server for fast multi-architecture triage and ESIL emulation.
+
+Recent 2026 research underscores both the promise and the hazard here. Archibald et al. (2026) demonstrate quantitative readability steering for Ghidra MCP reverse-engineering agents, and Schmidt et al. (2026) benchmark LLM reverse-engineering accuracy on obfuscated binaries. **The security caveat is serious:** Crawford et al. (2026) and Santos-Grueiro et al. (2026) show that untrusted binary strings and representation-confusion payloads can hijack LLM-assisted reverse-engineering agents. Always run RE MCP servers **read-only and sandboxed**, with zero network egress, and treat every decompiled string and symbol name as untrusted data.
+
+### 2.3 Automated Time-Travel Chaos & Differential Fuzzing
+
+A subtle trap trips up teams building automated Linux Y2K38 test harnesses: **`time_namespaces(7)` (`CLONE_NEWTIME`) virtualizes only `CLOCK_MONOTONIC*` and `CLOCK_BOOTTIME*` (plus `/proc/uptime`).** It does **not** virtualize `CLOCK_REALTIME`. Use time namespaces to test monotonic/boottime timer wraparound, and use **[`libfaketime`](https://github.com/wolfcw/libfaketime)** or full QEMU/VM clock shifts for wall-clock `CLOCK_REALTIME` Y2K38 testing.
+
+Run a differential boundary sweep matrix in CI covering both the signed 32-bit cliff (`2038-01-19`) and the unsigned 32-bit / MariaDB cap (`2106-02-07`), plus your real business lookahead horizons (`now + 12y` to `now + 15y`):
+
+```bash
+for TS in \
+  "2038-01-19 03:14:06" \
+  "2038-01-19 03:14:07" \
+  "2038-01-19 03:14:08" \
+  "2038-01-20 00:00:00" \
+  "2106-02-07 06:28:15" \
+  "2106-02-07 06:28:16"
+do
+  echo "=== Testing UTC $TS ==="
+  FAKETIME_FMT="%Y-%m-%d %H:%M:%S" TZ=UTC faketime "@$TS" ./test_suite --check-ttl --check-certs
+done
+```
+
+Diff baseline outputs against post-boundary outputs automatically. Any silent sign flip, expired-on-creation certificate, or negative TTL surfaces immediately.
+
+### 2.4 Parallel Worktree Migration Swarms
+
+Rather than running one monolithic agent across a sprawling codebase, shard independent libraries and services into **isolated git worktrees** with strict single-writer ownership—never let concurrent agents mutate shared ABI headers simultaneously. Gate every generated PR deterministically before merge:
+
+1. Compile clean with `-D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64 -Wshorten-64-to-32 -Werror=shorten-64-to-32`.
+2. Verify shared-library compatibility with `abidiff` and check Debian `t64` soname expectations where applicable.
+3. For database migrations, use **dual-write shadow columns** (`DATETIME` or `BIGINT` alongside legacy `TIMESTAMP`/`INT`) with parity checks before cutover.
+4. Pass the `libfaketime` boundary matrix covering `2038-01-19` and `2106-02-07`.
+
+---
+
+## 3. New AI-Era Y2K38 Risks
+
+AI doesn't just speed up remediation. It introduces four distinct ways to *re-break* systems you thought were already clean.
+
+### 3.1 Training-Data Bias Regenerating 32-Bit Idioms
+
+Frontier coding models were trained on billions of lines of pre-2024 code. Ask an agent to scaffold a quick CRUD table, C serialization helper, or binary cache format without strict guardrails, and it still reaches for muscle-memory idioms: MySQL `TIMESTAMP` columns, `struct.pack('i', ...)`, `(int)time(NULL)` casts, and `1 << 31` bitshifts. A human-led Y2K38 cleanup is no longer a one-time project—**coding agents will silently re-introduce regressions on every future feature branch unless blocked by automated CI gates.**
+
+### 3.2 Agent Runtimes, JWT `NumericDate`, and MCP Tool Schemas
+
+Modern agentic infrastructure layers new abstraction boundaries over classic epoch timestamps:
+
+- **JWTs & Long-Lived Agent Tokens:** [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519) defines `NumericDate` as a JSON numeric value representing seconds since the Unix epoch, with **no 32-bit ceiling**. Truncation happens inside SDKs, middleware, and embedded runtimes that decode `exp`, `iat`, or `nbf` into signed 32-bit integers—or reject long-lived service credentials crossing 2038.
+- **MCP & JSON Schema Ambiguity:** Tool definitions declaring `{"type": "integer"}` without explicit `int64` range constraints or ISO-8601 `date-time` string formats leave cross-language clients vulnerable. Go `int32` structs, C/WASM shims, and JavaScript bitwise operations (`x | 0`, which coerces numbers to **signed 32-bit integers**) silently wrap post-2038 timestamps into negative dates.
+- **Long-Horizon Autonomous Schedulers:** Retention policies, cron engines, reminder agents, and certificate automation computing `now + 12 years` in December 2026 already land in December 2038—hitting the boundary **more than eleven years early**.
+
+### 3.3 Why LLM Self-Review Cannot Guard Migrations
+
+The single biggest process mistake teams make with agentic refactoring is letting the same LLM (or a second ungrounded prompt) declare its own patch "Y2K38-safe." Unguided iterative self-correction suffers from **self-confirmation bias**: models readily rationalize subtle ABI mismatches, missing `_FILE_OFFSET_BITS=64` flags, or signed-to-unsigned wraparound bugs as correct.
+
+Recent verification research backs this up directly. Qian et al. (2026), Yin et al. (2026), and Ma et al. (2025a, 2025b) all reinforce the same engineering principle: **structured, deterministic verification loops—compilers, formal/static verifiers, ABI diffs, and real execution harnesses—consistently outperform heuristic LLM self-critique.** Separate the generator from the oracle.
+
+---
+
+## 4. Actionable December 2026 Playbook
+
+If you are planning 2027 engineering budgets and security roadmaps right now, prioritize in this order:
+
+- [ ] **Audit active 12–15 year lookahead paths first:** Check PKI/CA certs (RFC 5280 `UTCTime`/`GeneralizedTime` transitions and legacy parsers), long-term JWTs/service tokens, industrial warranties, retention schedules, and financial/contract engines crossing `2038-01-19` *today*.
+- [ ] **Turn on compile-time and CI gates immediately:** Add `-Wshorten-64-to-32 -Werror=shorten-64-to-32`, Semgrep rules for C/Python `struct`/`.proto`, and explicit `_TIME_BITS=64 _FILE_OFFSET_BITS=64` on 32-bit glibc builds (or Zephyr-style `BUILD_ASSERT(sizeof(time_t) >= 8)` on RTOS firmware).
+- [ ] **Baseline your Linux & BSD fleets against 2025–2026 realities:** Inventory remaining Debian `i386` / `armel` / `armhf` hosts (rebuild third-party `armel`/`armhf` binaries for `t64` ABI safety), replace legacy `utmp`/`wtmp`/`lastlog` parsers with `wtmpdb` / `lastlog2`, and plan migrations off native FreeBSD `i386`.
+- [ ] **Split MySQL and MariaDB remediation plans:** Upgrade MariaDB fleets to 11.8 LTS (`2106` ceiling, verifying client connectors); explicitly migrate MySQL `TIMESTAMP` columns holding post-2038 dates to UTC-disciplined `DATETIME`.
+- [ ] **Harden MCP tool schemas and JS/WASM boundaries:** Prefer ISO-8601 `date-time` strings or explicitly documented 64-bit integer ranges in JSON Schemas; ban bitwise `x | 0` coercion on epoch timestamps.
+- [ ] **Gate every AI-generated patch with deterministic oracles:** Use isolated git worktrees, read-only sandboxed RE MCPs for untrusted firmware binaries, `abidiff` for shared libraries, and a `libfaketime` boundary matrix (`2038-01-19` and `2106-02-07`) in CI.
+
+---
+
+## Cited Sources
+
+All links below were live-verified (`HTTP 200`) on December 21, 2026.
+
+### New & Updated Sources Since May 2025
+
+1. **Debian Project** (2025-08-09). [*Debian 13 "trixie" released*](https://www.debian.org/News/2025/20250809).
+2. **Debian Project** (rev. 2026-10-24). [*5. Issues to be aware of for trixie* (Sections 5.1.2 & 5.1.9)](https://www.debian.org/releases/trixie/release-notes/issues.en.html).
+3. **Debian Project** (rev. 2026-10-24). [*2. What’s new in Debian 13* (Section 2.2.6: 64-bit `time_t` ABI transition)](https://www.debian.org/releases/trixie/release-notes/whats-new.en.html).
+4. **Brockmeier, Joe** (2025-08-20). [*Lucky 13: a look at Debian trixie*](https://lwn.net/Articles/1033474/), LWN.net.
+5. **Halfacree, Gareth** (2025-07-25). [*Y2K38 bug? Debian switching to 64-bit time for everything*](https://www.theregister.com/software/2025/07/25/y2k38-bug-debian-switching-to-64-bit-time-for-everything/548324), The Register.
+6. **Debian Package Tracker**. [*`wtmpdb` package status*](https://tracker.debian.org/pkg/wtmpdb).
+7. **Packard, Keith / Zephyr Project** (2025). [*`lib/libc/validate_libc.c`*](https://raw.githubusercontent.com/zephyrproject-rtos/zephyr/main/lib/libc/validate_libc.c), Zephyr RTOS.
+8. **MariaDB Documentation** (upd. 2026-12-18). [*`TIMESTAMP` Data Type*](https://mariadb.com/docs/server/reference/data-types/date-and-time-data-types/timestamp).
+9. **MariaDB Documentation** (rel. 2025-06-04, upd. 2026-11-02). [*MariaDB 11.8.2 Release Notes*](https://mariadb.com/docs/release-notes/community-server/11.8/11.8.2).
+10. **MariaDB Documentation**. [*MariaDB 11.5.1 Release Notes (`MDEV-32188`)*](https://mariadb.com/docs/release-notes/community-server/old-releases/11.5/11.5.1).
+11. **PostgreSQL Global Development Group** (upd. 2026-11-19). [*PostgreSQL 19 Documentation — 8.5. Date/Time Types*](https://www.postgresql.org/docs/current/datatype-datetime.html).
+12. **Linux man-pages project** (2026-12-13). [*`time_t(3type)` — POSIX.1-2024 64-bit requirement*](https://man7.org/linux/man-pages/man3/time_t.3type.html).
+13. **Free Software Foundation** (rev. 2026-07-27). [*Feature Test Macros — The GNU C Library Manual*](https://sourceware.org/glibc/manual/latest/html_node/Feature-Test-Macros.html).
+
+### AI Agents, Reverse Engineering & Verification Research (2025–2026)
+
+14. **Archibald et al.** (2026-06-05). [*LLM Agent-Assisted Reverse Engineering with Quantitative Readability Metrics*](https://arxiv.org/abs/2606.06838), arXiv.
+15. **Crawford et al.** (2026-05-28). [*Automatically Attacking Software Reverse Engineering AI Agents*](https://arxiv.org/abs/2605.30667), arXiv.
+16. **Santos-Grueiro et al.** (2026-07-14). [*When Binaries Talk Back: Representation-Confusion Attacks on LLM-Assisted Reverse Engineering*](https://arxiv.org/abs/2607.12507), arXiv.
+17. **Schmidt et al.** (2026-12-03). [*From Binary to Source Code: Measuring LLMs Reverse Engineering Capabilities on Obfuscated Binaries*](https://arxiv.org/abs/2612.05213), arXiv.
+18. **Qian et al.** (2026-09-30). [*Self-Spec Verifiable Code Generation*](https://arxiv.org/abs/2609.39568), arXiv.
+19. **Yin et al.** (2026-06-19). [*Denoising Iterative Self-Correction: Structured Verification Loops for Reliable LLM Reasoning*](https://arxiv.org/abs/2606.21724), arXiv.
+20. **Ma et al.** (2025-07-09). [*Rethinking Verification for LLM Code Generation: From Generation to Testing*](https://arxiv.org/abs/2507.06920), arXiv.
+21. **Ma et al.** (2025-02-18). [*S²R: Teaching LLMs to Self-verify and Self-correct via Reinforcement Learning*](https://arxiv.org/abs/2502.12853), arXiv.
+22. **Tooling repositories:** [`LaurieWired/GhidraMCP`](https://github.com/LaurieWired/GhidraMCP) · [`clearbluejar/pyghidra-mcp`](https://github.com/clearbluejar/pyghidra-mcp) · [`radareorg/radare2-mcp`](https://github.com/radareorg/radare2-mcp) · [`wolfcw/libfaketime`](https://github.com/wolfcw/libfaketime) · [`rust-lang/libc`](https://github.com/rust-lang/libc).
+
+### Foundational & Upstream Specifications
+
+23. **Clang / LLVM Documentation**. [*Diagnostics Reference (`-Wshorten-64-to-32`)*](https://clang.llvm.org/docs/DiagnosticsReference.html).
+24. **Linux man-pages project**. [*`time_namespaces(7)`*](https://man7.org/linux/man-pages/man7/time_namespaces.7.html).
+25. **IETF**. [*RFC 7519 — JSON Web Token (`NumericDate`)*](https://datatracker.ietf.org/doc/html/rfc7519).
+26. **Protocol Buffers Documentation**. [*Well-Known Types: `google.protobuf.Timestamp`*](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp).
+27. **The Open Group**. [*POSIX.1-2024 `<sys/types.h>`*](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_types.h.html).
+28. **LKDDB** (upd. 2026-12-21). [*Linux Kernel Driver DataBase: `CONFIG_COMPAT_32BIT_TIME`*](https://cateee.net/lkddb/web-lkddb/COMPAT_32BIT_TIME.html).
+29. **Canonical** (pub. 2024-04-11, upd. 2026-03-04). [*Ubuntu 24.04 LTS (Noble Numbat) Release Notes*](https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890).
+30. **Corbet, Jonathan** (2023-07-17). [*Debian looks forward to 2038*](https://lwn.net/Articles/938149/), LWN.net.
+31. **Kukuk, Thorsten** (2023-03-03, rev. 2026-09-18). [*Y2038, glibc and `utmp`/`utmpx` on 64bit architectures*](https://www.thkukuk.de/blog/Y2038_glibc_utmp_64bit/) and [`thkukuk/wtmpdb`](https://github.com/thkukuk/wtmpdb).
+32. **IETF** (May 2008). [*RFC 5280 — Internet X.509 PKI Certificate and CRL Profile*](https://datatracker.ietf.org/doc/html/rfc5280).
