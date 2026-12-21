@@ -5,12 +5,12 @@
  * - `PROJECTS` (`GoldFinder` release tag/facts) is synced from GitHub Releases via `npm run sync:projects` (scripts/sync-projects.mjs).
  */
 export const NOW = {
-  updated: '2026-11-28',
+  updated: '2026-12-20',
   rows: [
     { k: 'streaming', v: 'twitch.tv/kenhenchan · WoW: Forever & live agentic builds', href: 'https://www.twitch.tv/kenhenchan' },
-    { k: 'building', v: 'daw-agent-skills & musingsofmy.today platform' },
+    { k: 'building', v: 'Cortex local memory MCP, Blackwell AI video rig & Sky Alerts' },
     // `latest ep` is filled in from the newest post with a podcast episode.
-    { k: 'focus', v: 'Runtime Reality Dec 2 FAA hearing watch & DAW DSP forensics' },
+    { k: 'focus', v: 'WebGPU → Wan 2.2 local video, local llama.cpp agents & WoW addon suite' },
   ],
 };
 
@@ -32,7 +32,7 @@ export const PROJECTS = [
     status: { cls: 'ship', label: 'shipped · v2.0.3' },
     name: 'GoldFinder',
     blurb: 'Multi-client auction house deal & crafting arbitrage scanner with net profit after the AH cut, Disenchant EV, and Goblin Ledger P&L.',
-    facts: ['v2.0.3 live on CurseForge', 'Forever, Retail, Classic Era & MoP', 'Goblin Ledger P&L, 30d charts & BiS bridge'],
+    facts: ['v2.0.3 live on CurseForge', '1.37K+ installs · Forever, Retail, Classic Era & MoP', 'Goblin Ledger P&L, 30d charts & LootLedger next'],
     links: [
       { label: 'curseforge', href: 'https://www.curseforge.com/wow/addons/goldfinder' },
       { label: 'source', href: 'https://github.com/justadakaje/wow-addons' },
@@ -41,15 +41,15 @@ export const PROJECTS = [
   {
     status: { cls: 'live', label: 'live' },
     name: 'Sky Alerts',
-    blurb: 'Real-time astronomy alerts from the ALeRCE broker (ZTF + Vera C. Rubin/LSST), paired with sky cutouts, observing forecasts, and a weekly plain-English digest.',
-    facts: ['ALeRCE ZTF + Rubin/LSST broker stream', 'sky cutouts, observing forecast & audio brief', 'weekly Resend digest · skyalerts.space'],
+    blurb: 'Multi-broker astronomy & space-weather alerts (ALeRCE ZTF + Vera C. Rubin/LSST, Fink, ASAS-SN, IAU TNS, and NOAA aurora), paired with sky cutouts, observing forecasts, and a weekly digest.',
+    facts: ['ZTF, Rubin/LSST, Fink, ASAS-SN & IAU TNS feeds', 'NOAA Kp space weather & OVATION aurora card', 'sky cutouts, forecasts & weekly digest · skyalerts.space'],
     links: [{ label: 'open dashboard', href: 'https://skyalerts.space' }],
   },
   {
     status: { cls: 'live', label: 'live' },
     name: 'KenHen.Win',
     blurb: 'Local-first Warcraft alt roster poster and chroma-key portrait studio with Battle.net sync, green-screen cutter, and high-DPI canvas exports.',
-    facts: ['Vite + TypeScript on Cloudflare Workers', 'zero-upload IndexedDB + RGBA chroma-key', 'companion /khr addon · Forever, Retail & Classic'],
+    facts: ['Cloudflare Workers + hybrid PQC TLS 1.3 edge', 'zero-upload IndexedDB + RGBA chroma-key studio', 'kenhen.win/s/ shortlinks + /khr multi-client addon'],
     links: [
       { label: 'open studio', href: 'https://kenhen.win' },
       { label: 'companion addon', href: 'https://github.com/justadakaje/wow-addons/tree/master/addons/KenHenRoster' },
@@ -59,7 +59,7 @@ export const PROJECTS = [
     status: { cls: 'test', label: 'in use' },
     name: 'wow-api MCP',
     blurb: "Answers WoW: Forever API questions from ForeverProbe's live client captures instead of LLM memory or retail wikis.",
-    facts: ['ForeverProbe v0.7.0 · live client index', 'required gate across GoldFinder & BiSGearFinder', 'TypeScript MCP · MIT open source'],
+    facts: ['ForeverProbe v0.7.0 · live client index', 'required gate across GoldFinder, KenHenRoster & LootLedger', 'TypeScript MCP · MIT open source'],
     links: [
       { label: 'source', href: 'https://github.com/justadakaje/wow-addons/tree/master/mcp' },
     ],
