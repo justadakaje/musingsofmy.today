@@ -1,0 +1,96 @@
+---
+title: "Wave 7 Blog Landings, /now & /uses Refresh, wow-addons CI & Local Inkling 2 Mini"
+date: "2026-12-20T20:00:00-06:00"
+summary: "High-throughput Sunday across 9 sessions (11 PRs merged): landed musingsofmy.today Wave 7 (BLOG-26..30), mobile nav fix, /now/ & /uses/ refreshes, and PR #38; triaged wow-addons Dependabot PRs #73-#76 and hardened CI with /mcp smoke tests (#77); integrated local Inkling 2 Mini (llama.exe) into private Cortex (#5); and distilled Claude CLI workflows."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["musingsofmy.today", "wow-addons", "cortex"]
+tags: ["work-log", "astro", "seo", "cwv", "wow-addons", "dependabot", "ci-cd", "local-llm", "mcp", "claude-cli"]
+skills_used: ["daily-work-log"]
+mcp_servers: ["chrome-devtools", "claude-artifacts", "claude-code-remote", "claude-docs", "cloudflare", "trello"]
+metrics:
+  active_minutes: 220
+  sessions:
+    total: 9
+    agy_desktop: 6
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 3
+  prompts: 22
+  agent_steps: 837
+  tool_calls:
+    total: 698
+    shell: 197
+    file_edits: 108
+    file_reads: 138
+    mcp: 139
+    web: 0
+  orchestration:
+    plan_handoffs: 11
+    subagents: 1
+    compactions: 3
+    learns: 0
+  tokens:
+    agy_input: 7646295
+    agy_cached: 42539443
+    agy_output: 293869
+    claude_input: 1595501
+    claude_cached: 20737620
+    claude_output: 375908
+    cache_hit_pct: 87.3
+  git:
+    commits: 9
+    bot_commits: 4
+    public_commits: 7
+    private_commits: 2
+    files_changed: 56
+    lines_added: 4185
+    lines_deleted: 181
+  github:
+    prs_merged: 11
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-20"
+  - kind: "ok"
+    text: "6 agy-desktop + 3 claude-cli · 220m · 698 tools · 87.3% cache · 9 commits (+4185/-181) · 11 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`, `5` PRs merged):**
+  - **Wave 7 Analytics, Discovery & CWV Gate ([PR #19](https://github.com/justadakaje/musingsofmy.today/pull/19), `4ff73ca`, `31` files, `+1538/-69`):** Landed `BLOG-26`–`BLOG-30`—curated `EvergreenBridge` next-read routing (`src/data/evergreen-routing.ts`), priority pins in `src/lib/related.ts`, `/tag/[tag]` discovery pages, lazy `<ArchifyEmbed>` (`?embed=1`) + standalone return nav across `4` Archify diagrams, enriched `BlogPosting`/`BreadcrumbList` JSON-LD (`src/lib/seo.ts`) + `PostCta` share actions, `mobile-cwv.css` responsive table wrappers and `44px` coarse-pointer targets, and `scripts/check-cwv.mjs` wired into `scripts/validate.mjs`.
+  - **Mobile Drawer Nav Fix ([PR #41](https://github.com/justadakaje/musingsofmy.today/pull/41), `1f85d23`, `3` files, `+9/-2`):** Added `.nav-subscribe` to the `<= 760px` hide rule in `src/styles/global.css` (`src/layouts/Base.astro`) and enforced `44px` minimum hit targets on `.nav-menu-btn`, `#drawer-close`, and `.nav-drawer-actions .btn` in `src/styles/mobile-cwv.css`.
+  - **Living Pages Refresh ([PR #39](https://github.com/justadakaje/musingsofmy.today/pull/39) & [PR #40](https://github.com/justadakaje/musingsofmy.today/pull/40)):** Updated [`/now/`](https://musingsofmy.today/now/) and `src/data/home.ts` (`eb5482e`, `+94/-14`) for December 5–20 builds, and refreshed [`/uses/`](https://musingsofmy.today/uses/) (`a9110a7`, `+53/-24`) for the Blackwell rig, OBS 33, Cortex, and post-quantum cryptography tooling.
+  - **2026-12-19 Daily Work Log ([PR #38](https://github.com/justadakaje/musingsofmy.today/pull/38), `ae4cf8f`, `+87/-0`):** Published the [2026-12-19 entry](https://musingsofmy.today/log/2026-12-19/) via the isolated `work-log-publisher` workflow.
+- **WoW Addons (`wow-addons`, `5` PRs merged):**
+  - **Dependabot Dependency Sweep ([PR #73](https://github.com/justadakaje/wow-addons/pull/73), [PR #74](https://github.com/justadakaje/wow-addons/pull/74), [PR #75](https://github.com/justadakaje/wow-addons/pull/75), [PR #76](https://github.com/justadakaje/wow-addons/pull/76)):** Triaged and merged all `4` open `/mcp` bumps—`zod` (`3.25.76` → `4.6.7`), `body-parser` (`2.3.0` → `2.4.0`), `fast-uri` (`3.1.8` → `3.1.9`), and `ip-address` (`10.7.2` → `10.7.7`).
+  - **MCP Server CI Smoke Gate & Runner Fix ([PR #77](https://github.com/justadakaje/wow-addons/pull/77), `9edda1c`, `+14/-5`):** Added `npm ci`, `npm run build`, and `node smoke.mjs` for `/mcp` inside `.github/workflows/validate.yml`, bumped `actions/checkout` (`v7.0.1`) and `actions/setup-node` (`v7.2.0` on Node 22), stripped `/etc/apt/sources.list.d/microsoft*.list` before `apt-get update` on `ubuntu-26.04`, and updated `AGENTS.md`.
+- **Cortex (`cortex`, private, `1` PR merged):**
+  - **Local `Inkling 2 Mini` Ingest & Vision Screening (`74ae910`, `7` files, `+1188/-31`):** Integrated a local `llama.exe` runner (`ingest/src/local-llm.ts`) for offline classification and Photos Takeout vision screening (`ingest/src/photos-takeout.ts`, `ingest/src/extractors.ts`), backed by `487` lines of unit tests (`ingest/test/inkling-local-llm.test.ts`) and `.mcp.json` parity.
+
+## How I Used Agy & Claude
+
+- **6 Agy Desktop sessions (`152m` active time, `741` steps, `423` tool calls, `1` subagent, `11` plan handoffs, MCP: `cloudflare`, `chrome-devtools`, `trello`):**
+  - **Blog Wave 7, Living Pages & Mobile Nav (`72m`, `318` steps, `168` tools, `1` `Live UI Verifier` subagent, `5` plan handoffs, `trello` MCP):** Refreshed `/now/` and `/uses/`, landed Wave 7 PR `#19`, verified live mobile rendering with `Live UI Verifier`, and shipped the `<= 760px` `.nav-subscribe` fix in PR `#41`.
+  - **Local Inkling 2 Mini + Cortex Integration (`57m`, `254` steps, `151` tools, `5` plan handoffs):** Verified local `llama.cpp` / `Inkling 2 Mini` access, wired local inference into Cortex ingestion with unit tests, and set up MCP parity.
+  - **`wow-addons` Dependabot Triage & CI Hardening (`11m`, `66` steps, `35` tools, `1` plan handoff):** Merged PRs `#73`–`#76` and added `/mcp` build + smoke verification in PR `#77`.
+  - **Daily Work Log, Roadmap Review & DevTools Check (`12m` across `3` sessions, `113` steps, `69` tools, `cloudflare` & `chrome-devtools` MCP, `daily-work-log` skill):** Published PR `#38` (`2026-12-19` log) and ran the weekly `2027-roadmap.md` sprint review.
+- **3 Claude CLI sessions (`68m` active time, `86` steps, `275` tool calls, `3` compactions, MCP: `claude-artifacts`, `claude-code-remote`, `claude-docs`):**
+  - **Workflow & Artifact Extraction (`F--scratch`):** Distilled working scripts, structured Markdown artifacts, custom skills, and environment conventions across `3` export sessions (`1,595,501` input / `20,737,620` cached / `375,908` output tokens).
+
+## Agy /learn & Engineering Takeaways
+
+- **Enforce Core Web Vitals HTML invariants statically in `scripts/check-cwv.mjs`:** Validating built `dist/**/*.html` files for explicit `width`/`height` on local `<img>` tags, at most `2` `fetchpriority="high"` images per page (never combined with `loading="lazy"`), and `loading="lazy"` on `[data-post-body] iframe` embeds catches CLS and preload regressions deterministically during `npm run validate`.
+- **Keep mobile breakpoint rules consistent across every top-bar action:** Adding a mobile drawer toggle (`.nav-menu-btn`) at `<= 760px` without also hiding `.nav .nav-subscribe` left the top bar crowded on narrow viewports; hiding `.nav .nav-subscribe` alongside `.nav nav` and enforcing `44px` minimum dimensions on drawer controls resolves both layout crowding and coarse-pointer tap targets.
+- **Compile and smoke-test `/mcp` subdirectories in CI before trusting Dependabot major bumps:** `wow-addons` PR `#73` jumped `zod` from `3.25.76` to `4.6.7`, which existing Lua-only CI checks never exercised; adding `npm ci && npm run build && node smoke.mjs` for `/mcp` in `.github/workflows/validate.yml` gates future dependency PRs on an actual build and runtime handshake.
+- **Remove preinstalled `packages.microsoft.com` APT lists on `ubuntu-26.04` runners when unused:** Transient `403` errors from Microsoft's APT repo broke `apt-get update` during Lua toolchain installation on `wow-addons` PR `#75`; deleting `/etc/apt/sources.list.d/microsoft*.list` before `apt-get update` and updating `actions/checkout` / `actions/setup-node` keeps CI green on Node 24-era runners.
+- **Back local `llama.exe` classifiers with deterministic unit tests before wiring into ingestion pipelines:** Isolating local `Inkling 2 Mini` prompt/response parsing and vision screening behind `ingest/src/local-llm.ts` and `487` lines of tests (`ingest/test/inkling-local-llm.test.ts`) ensures offline model routing fails cleanly and stays swappable.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero new bot or collaborator watcher notifications arrived on `2026-12-20`; `4` existing `dependabot[bot]` PRs on `wow-addons` (`#73`–`#76`) were reviewed and merged.
+- **Queued next:** Lower `--reserve-vram` from `5.0` to `1.5–2.0` in the Dockerized `ComfyUI` launcher before the next `Wan 2.2 14B` render batch, await collaborator review on `Video 8 Part B v6`, commit pending `wow-addons` CurseForge storefront docs and `.toc` updates, and pick up the remaining `control-room` prerequisite cards after Christmas.
