@@ -8,9 +8,74 @@ import { SHOWS } from '../site';
 
 const [posts, logs] = await Promise.all([getPosts(), getLogs()]);
 const latestEp = posts.find((p) => p.data.podcast?.episode);
+const latestRr = posts.find((p) => p.data.podcast?.show === 'runtime-reality');
+const latestCa = posts.find((p) => p.data.podcast?.show === 'chronos-archive');
 const latestLog = logs[0];
 const rr = SHOWS['runtime-reality'];
 const ca = SHOWS['chronos-archive'];
+
+const RECENT_SPRINTS = [
+  {
+    status: { cls: 'ship', label: 'dec 7–20' },
+    name: 'Blackwell AI Rig & Local Video / LLMs',
+    blurb: 'Upgraded the workstation with an RTX 5060 Ti 16 GB, 64 GB DDR4, and 2 TB Gen5 NVMe, containerized ComfyUI (PyTorch cu132 in 32 GB WSL2) to keep Windows Smart App Control active, and paired QuasiRay WebGPU caustics keyframes with $0-spend Wan 2.2 14B stop-motion renders, 8K 10-bit NVENC mastering, and local llama.cpp agents.',
+    facts: [
+      'QuasiRay WebGPU caustics → Dockerized Wan 2.2 14B FLF2V',
+      '8K 10-bit HEVC/AV1 NVENC benchmarks + 95 GB RAID10 cleanup',
+      'Hermes Agent wired to local llama.cpp (Inkling 2 Mini)',
+    ],
+    links: [
+      { label: 'dec 17 PoC log', href: '/log/2026-12-17/' },
+      { label: 'dec 18 render log', href: '/log/2026-12-18/' },
+      { label: '/uses/ stack', href: '/uses/' },
+    ],
+  },
+  {
+    status: { cls: 'live', label: 'dec 5–15' },
+    name: 'Cortex Memory Spine & Insula Telemetry',
+    blurb: 'Built a local-first SQLite (sqlite-vec + FTS5) Hippocampus + Obsidian Vault Neocortex with a 3-tier privacy firewall, 11-tool MCP, 7 AM daily radar briefs, and pentested Docker stacks over private Tailscale Serve—alongside the ~839 MiB Insula host observability suite.',
+    facts: [
+      '6 prompt-injection controls + clickable Obsidian citations',
+      'Home Assistant 2026.12.2, Paperless-ngx & Ollama MRL vectors',
+      'VictoriaMetrics + Loki + Grafana (780/782 Pester checks)',
+    ],
+    links: [
+      { label: 'dec 10 hardening log', href: '/log/2026-12-10/' },
+      { label: 'dec 13 sync & insula', href: '/log/2026-12-13/' },
+      { label: 'dec 15 mcp bridge', href: '/log/2026-12-15/' },
+    ],
+  },
+  {
+    status: { cls: 'ship', label: 'dec 5–20' },
+    name: 'Post-Quantum Edge Sweep & Work Log CI',
+    blurb: 'Hardened 5 personal Cloudflare zones and 14 public endpoints for hybrid Post-Quantum TLS 1.3 (X25519MLKEM768), strict HSTS, DNSSEC, CAA, and TLS-RPT with tamper-evident SHA-256 verification, launched /privacy/, and automated daily // work.log publishing.',
+    facts: [
+      '14/14 endpoints verified on X25519MLKEM768 + positive/negative controls',
+      'unattended linked-worktree work.log PRs + fail-closed audit gate',
+      'Runtime Reality S26.E1204 (FAA hearings Part 2) + /privacy/ live',
+    ],
+    links: [
+      { label: 'dec 5 pqc sweep', href: '/log/2026-12-05/' },
+      { label: 'dec 6 verifier log', href: '/log/2026-12-06/' },
+      { label: 'privacy policy', href: '/privacy/' },
+    ],
+  },
+  {
+    status: { cls: 'live', label: 'dec 5–18' },
+    name: 'Sky Alerts Multi-Broker & WoW Addon Suite',
+    blurb: 'Expanded Sky Alerts with NOAA space weather & OVATION aurora alerts plus Fink, ASAS-SN, and IAU TNS feeds, mobile Safari cache busting, and disconnect-resilient run polling; refreshed GoldFinder past 1,374 CurseForge installs across four WoW clients.',
+    facts: [
+      'NOAA Kp + aurora card & 4 new astronomy feeds on skyalerts.space',
+      'GoldFinder v2.0.3 multi-client junctions, storefront & demo script',
+      'WoWState snapshots, Zone Chronicles prototype & LootLedger WIP',
+    ],
+    links: [
+      { label: 'skyalerts.space', href: 'https://skyalerts.space' },
+      { label: 'dec 6 sky alerts log', href: '/log/2026-12-06/' },
+      { label: 'dec 16 wow log', href: '/log/2026-12-16/' },
+    ],
+  },
+];
 ---
 <Base
   title="Now"
@@ -55,21 +120,35 @@ const ca = SHOWS['chronos-archive'];
       <div class="now-foot"><span>last updated {NOW.updated}</span><span><a href="/log/">/log/</a> · <a href="/subscribe/">subscribe →</a></span></div>
     </section>
 
+    <div class="sec"><h2>// past two weeks</h2><span class="rule"></span><a href="/log/">daily work.log →</a></div>
+    <div class="cards two">
+      {RECENT_SPRINTS.map((s) => (
+        <article class="card clip">
+          <span class={`status ${s.status.cls}`}>{s.status.label}</span>
+          <h3 class="card-heading">{s.name}</h3>
+          <p>{s.blurb}</p>
+          <ul class="facts">{s.facts.map((f) => <li>{f}</li>)}</ul>
+          <div class="links">{s.links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+        </article>
+      ))}
+    </div>
+
     <div class="sec"><h2>// podcasts in production</h2><span class="rule"></span><a href="/podcasts/">all episodes →</a></div>
     <div class="cards two">
       <article class="card clip">
-        <span class="status live">active watch</span>
+        <span class="status ship">{latestRr ? `shipped · ${latestRr.data.podcast!.episode}` : 'shipping'}</span>
         <h3 class="card-heading">{rr.name}</h3>
-        <p>Tracking the <code>rr-003</code> Dec 2 Senate FAA hearing watch alongside US aviation communications resilience and ongoing telecom breach post-mortems.</p>
+        <p>Shipped the two-part <em>Get Used to It?</em> FAA &amp; telecom outage investigation (<a href="/2026/12/04/get-used-to-it-part-2/">S26.E1204</a>) and the air-gapped Layer-27 dormant-neuron weight backdoor RCA (<a href="/2026/11/30/lazarus-dormant-neurons-pir-rca/">S26.E1130</a>); researching post-quantum edge TLS pitfalls and local Blackwell video pipelines next.</p>
         <ul class="facts">
-          <li>rr-003 · Dec 2 Senate FAA hearing watch</li>
-          <li>follow-up to S26.E1125 (El Dorado router cascade)</li>
-          <li>full show notes &amp; transcripts on the blog</li>
+          {latestRr && <li>latest on blog: <a href={postPath(latestRr)}>{latestRr.data.podcast!.episode}</a> · Senate FAA Hearing Part 2 RCA</li>}
+          <li>prior lab RCA: <a href="/2026/11/30/lazarus-dormant-neurons-pir-rca/">S26.E1130</a> · Layer-27 Dormant Neurons</li>
+          <li>next deep dives: post-quantum TLS &amp; local Blackwell AI</li>
         </ul>
         <div class="links">
           <a href="/podcasts/">episodes on the blog</a>
           <a href={rr.rss}>rss feed</a>
           <a href={rr.spotify}>spotify</a>
+          <a href={rr.apple}>apple podcasts</a>
         </div>
       </article>
       <article class="card clip">
@@ -77,13 +156,14 @@ const ca = SHOWS['chronos-archive'];
         <h3 class="card-heading">{ca.name}</h3>
         <p>Deep-dive episodes connecting ancient material culture and deep-time natural systems with modern analytical tooling.</p>
         <ul class="facts">
-          <li>latest on blog: S26.E1114 · The Oldest Rock in the Tent</li>
+          {latestCa && <li>latest on blog: <a href={postPath(latestCa)}>{latestCa.data.podcast!.episode}</a> · The Oldest Rock in the Tent</li>}
           <li>primary-source papers + verbatim transcripts</li>
           <li>chaptered RSS &amp; Apple Podcasts feeds</li>
         </ul>
         <div class="links">
           <a href="/podcasts/">episodes on the blog</a>
           <a href={ca.rss}>rss feed</a>
+          <a href={ca.spotify}>spotify</a>
           <a href={ca.apple}>apple podcasts</a>
         </div>
       </article>
