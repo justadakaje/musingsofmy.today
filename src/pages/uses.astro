@@ -9,58 +9,86 @@ interface UsesGroup {
   items: string[];
 }
 
+const UPDATED = '2026-12-20';
+
 const STACK_GROUPS: UsesGroup[] = [
   {
-    eyebrow: '// audio & video',
-    title: 'Broadcast & Studio Rig',
-    summary: 'Capture chain tuned for clear speech during live addon debugging, raid nights, and podcast recording.',
+    eyebrow: '// workstation hardware',
+    title: 'Workstation & Storage Rig',
+    summary: 'Local-first Windows 11 workstation upgraded for Blackwell GPU inference, 8K 10-bit NVENC mastering, and containerized homelab services.',
+    items: [
+      'AMD Ryzen 7 3700X (8-core) on ASRock B450M Gaming · 64 GB DDR4',
+      'NVIDIA GeForce RTX 5060 Ti 16 GB (Blackwell, sm_120) — CUDA 13.2 + 10-bit HEVC/AV1 NVENC',
+      'Samsung 9100 PRO 2 TB Gen5 NVMe (OS, Docker WSL2 & AI models) + hardware RAID10 media array',
+      'Windows 11 (Smart App Control ON) + Windows Terminal + WSL2 Ubuntu 24.04 LTS (32 GB RAM / 16 GB swap)',
+    ],
+  },
+  {
+    eyebrow: '// broadcast & studio',
+    title: 'Broadcast & Audio Rig',
+    summary: 'OBS capture chain tuned for clean voice, simultaneous landscape + vertical multistreaming, and cyber-glass browser overlays.',
     items: [
       'Shure MV7 (Cardioid Dynamic) + MOTIV Mix',
       'Logitech Brio 4K Ultra HD @ 60fps',
-      'Streamlabs Desktop 1.22 + custom Cyber-Glass Browser HUD overlays',
+      'OBS Studio 33 + Aitum Vertical + Aitum Multistream + Move Transition',
+      '1080p60 NVENC H.264 stream + NVENC HEVC 3-track Hybrid MP4 recording + custom Cyber-Glass Browser HUD overlays',
     ],
   },
   {
-    eyebrow: '// workstation & harnesses',
-    title: 'Workstation & AI Harnesses',
-    summary: 'Dual-harness agentic engineering workflow grounded in a single shared repository contract and in-memory secrets.',
+    eyebrow: '// ai harnesses & security',
+    title: 'Dual-Harness AI & Zero-Disk Secrets',
+    summary: 'Agentic engineering across two harnesses coordinated by a single repository contract, strict secret hygiene, and pre-install skill auditing.',
     items: [
-      'Windows 11 + Windows Terminal + WSL2 Ubuntu 24.04 LTS',
-      'Dual-harness AI workflow (Google Antigravity + Claude Code coordinating via shared AGENTS.md)',
-      'Node 24 LTS runtime across Astro, Worker, and validation tooling',
-      '1Password CLI (op) in-memory secret injection — zero plaintext tokens on disk',
+      'Google Antigravity + Claude Code coordinating via shared AGENTS.md & isolated git worktrees',
+      '1Password CLI (op) in-memory secret injection + stdio-to-HTTP MCP bridge (Bearer, API-key & OAuth 2.0 PKCE auto-refresh — zero tokens on disk)',
+      'Hermes Agent wired to local llama.cpp runtime (Inkling 2 Mini) + SkillSpector WSL security auditing',
+      'Node 24 LTS across Astro, Cloudflare Workers, MCP servers, and validation scripts',
     ],
   },
   {
-    eyebrow: '// web & edge stack',
-    title: 'Web & Cloudflare Edge Stack',
-    summary: 'Content-as-code publishing pipeline with static-first delivery and small, isolated Worker endpoints.',
+    eyebrow: '// local ai & video',
+    title: 'Sovereign Blackwell Video & Media Stack',
+    summary: 'Zero-marginal-cost local diffusion, real-time WebGPU previs, and lossless media cataloging running on 16 GB VRAM.',
     items: [
-      'Astro 7 + MDX + Pagefind static full-text search',
-      'Satori / Sharp dynamic OG card generation',
-      'Cloudflare Workers Static Assets + Resend + Turnstile + GraphQL Web Analytics',
+      'Dockerized ComfyUI 0.48.0 + PyTorch cu132 (Wan 2.2 I2V-A14B FLF2V, LTX-2.3, HunyuanVideo, FramePack)',
+      'QuasiRay WebGPU Gaussian-splat caustics previs → scale-locked FLF2V keyframes',
+      'FFmpeg 8K 10-bit HEVC/AV1 NVENC mastering + ExifTool lossless metadata cataloging',
+      'Ollama local inference (qwen3-embedding:4b MRL vectors & qwen2.5vl:7b vision titling)',
     ],
   },
   {
-    eyebrow: '// wow addon & podcast tooling',
-    title: 'Addon Verification & Podcast Pipeline',
-    summary: 'Live-client ground truth for Warcraft addons and local speech-to-text accuracy gates for podcast production.',
+    eyebrow: '// memory, home & telemetry',
+    title: 'Local Memory OS & Observability',
+    summary: 'Privacy-first personal knowledge base and hardened Docker homelab exposed strictly inside a private Tailscale mesh.',
     items: [
-      'Lua / FrameXML + ForeverProbe v0.7.0 wow-api MCP (GoldFinder, KenHenRoster)',
-      'faster-whisper local ASR + control-room accuracy gates',
+      'Cortex hybrid memory spine: node:sqlite (sqlite-vec + FTS5) + Obsidian Vault Neocortex + 11-tool MCP',
+      'Docker 29 Compose stacks pinned to @sha256 digests with cap_drop: ALL (Home Assistant 2026.12, Paperless-ngx, Postgres 17 non-root)',
+      'Tailscale Serve private HTTPS (tailnet-only, zero public Funnel) for iOS companion apps',
+      'Insula observability stack (~839 MiB): VictoriaMetrics + Loki + Grafana + signed host event bridge',
+    ],
+  },
+  {
+    eyebrow: '// web, edge, wow & podcasts',
+    title: 'Edge Publishing, Addons & Podcasts',
+    summary: 'Content-as-code publishing with post-quantum edge TLS, live-client WoW addon verification, and local ASR podcast gates.',
+    items: [
+      'Astro 7 + MDX + Pagefind + Satori/Sharp OG cards on Cloudflare Workers Static Assets',
+      'Hybrid Post-Quantum TLS 1.3 (X25519MLKEM768), strict HSTS, DNSSEC (ECDSA P-256), Resend & Turnstile',
+      'Lua / FrameXML + ForeverProbe v0.7.0 wow-api MCP (GoldFinder, KenHenRoster, LootLedger) + WoWState',
+      'faster-whisper local ASR + accuracy gates + Archify interactive architecture diagrams',
     ],
   },
 ];
 ---
 <Base
   title="Uses"
-  description="Kenneth Henseler's verified hardware, broadcast rig, dual-harness AI workflow, Cloudflare edge stack, and WoW addon & podcast tooling."
+  description="Kenneth Henseler's verified hardware, OBS Studio 33 broadcast rig, Blackwell local AI & video stack, dual-harness AI workflow, Cortex homelab, and Cloudflare edge tooling."
   nav="about"
 >
   <PageHead
     eyebrow="// uses"
     title="Uses"
-    lede="The verified hardware, broadcast studio, dual-harness AI workflow, and edge tooling behind my streams, addons, and podcasts."
+    lede={`Updated ${UPDATED} — the verified hardware, broadcast studio, local Blackwell AI rig, homelab, and edge stack behind my builds, streams, and podcasts.`}
   />
   <main class="wrap">
     <div class="sec"><h2>// the stack</h2><span class="rule"></span><a href="/now/">/now/ →</a></div>
@@ -80,6 +108,7 @@ const STACK_GROUPS: UsesGroup[] = [
     <div class="sec"><h2>// related</h2><span class="rule"></span></div>
     <div class="uses-links">
       <a class="btn clip" href="/now/">what I'm doing now →</a>
+      <a class="btn ghost clip" href="/log/">daily work.log</a>
       <a class="btn ghost clip" href="/podcasts/">podcasts</a>
       <a class="btn ghost clip" href="/about/">about</a>
     </div>
