@@ -1,12 +1,37 @@
+import { getEvergreenRoute } from '../data/evergreen-routing';
 import { tagSlug, type Post } from './posts';
 
 /**
- * Rank related posts by shared tags, section, categories, and podcast show.
+ * Rank related posts by curated evergreen priority pins first, then shared
+ * tags, section, categories, and podcast show.
  * Excludes the current post and any siblings in the same multi-part series
  * (SeriesNav handles intra-series navigation).
  */
 export function getRelatedPosts(current: Post, allPosts: Post[], limit = 3): Post[] {
+  if (limit <= 0) return [];
+
   const currentSeriesId = current.data.series?.id;
+  const byId = new Map(allPosts.map((p) => [p.id, p]));
+  const pinned: Post[] = [];
+  const seenIds = new Set<string>([current.id]);
+
+  const route = getEvergreenRoute(current.id);
+  if (route) {
+    for (const pinnedId of route.nextIds) {
+      if (pinned.length >= limit) break;
+      if (seenIds.has(pinnedId)) continue;
+      const candidate = byId.get(pinnedId);
+      if (!candidate) continue;
+      if (currentSeriesId && candidate.data.series?.id === currentSeriesId) continue;
+      pinned.push(candidate);
+      seenIds.add(candidate.id);
+    }
+  }
+
+  if (pinned.length >= limit) {
+    return pinned.slice(0, limit);
+  }
+
   const currentTags = new Set(current.data.tags.map(tagSlug));
   const currentCategories = new Set(current.data.categories.map((c) => c.trim().toLowerCase()));
   const currentShow = current.data.podcast?.show;
@@ -14,7 +39,7 @@ export function getRelatedPosts(current: Post, allPosts: Post[], limit = 3): Pos
   const scored: Array<{ post: Post; score: number }> = [];
 
   for (const candidate of allPosts) {
-    if (candidate.id === current.id) continue;
+    if (seenIds.has(candidate.id)) continue;
     if (currentSeriesId && candidate.data.series?.id === currentSeriesId) continue;
 
     let score = 0;
@@ -53,5 +78,5 @@ export function getRelatedPosts(current: Post, allPosts: Post[], limit = 3): Pos
     return b.post.data.date.valueOf() - a.post.data.date.valueOf();
   });
 
-  return scored.slice(0, limit).map((entry) => entry.post);
+  return [...pinned, ...scored.slice(0, limit - pinned.length).map((entry) => entry.post)];
 }
