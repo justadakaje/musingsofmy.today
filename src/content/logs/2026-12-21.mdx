@@ -1,0 +1,93 @@
+---
+title: "Y2K38 AI-Agent Refresh Swarm, RefreshNotice Architecture & Weekly Cloudflare RUM Digest"
+date: "2026-12-21T20:00:00-06:00"
+summary: "Focused Monday across 10 Agy Desktop sessions (7-worker /swarm + 3 top-level workflows, 2 PRs merged): shipped musingsofmy.today's Y2K38 AI-Agent Era follow-up post, RefreshNotice panel, and related-post priority pinning (#43); published the 2026-12-20 daily work log (#42); and pulled the weekly Cloudflare RUM analytics digest (425 pageviews, +57.4% WoW, 528 ms p75 LCP)."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today"]
+tags: ["work-log", "y2k38", "ai-agents", "astro", "swarm", "cloudflare", "rum", "dependabot"]
+skills_used: ["daily-work-log", "native_swarm"]
+mcp_servers: ["cloudflare"]
+metrics:
+  active_minutes: 56
+  sessions:
+    total: 10
+    agy_desktop: 10
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 4
+  agent_steps: 498
+  tool_calls:
+    total: 293
+    shell: 51
+    file_edits: 24
+    file_reads: 50
+    mcp: 7
+    web: 39
+  orchestration:
+    plan_handoffs: 2
+    subagents: 0
+    compactions: 0
+    learns: 0
+  tokens:
+    agy_input: 3168654
+    agy_cached: 16686718
+    agy_output: 141556
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 84
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 8
+    lines_added: 575
+    lines_deleted: 2
+  github:
+    prs_merged: 2
+    prs_closed: 1
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Opened SkyAlertsApp #111 (ruff 0.17.6 -> 0.17.8 in /db), superseded and closed #109, updated #107 (actions group), #108 (npm-minor-patch), and #110 (python-minor-patch), and flagged missing dependencies and lane:database labels."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-21"
+  - kind: "ok"
+    text: "10 agy-desktop · 56m · 293 tools · 84.0% cache · 2 commits (+575/-2) · 2 PRs merged"
+---
+
+## Shipped & Touched
+
+- **Musings of My Today (`musingsofmy.today`, `2` PRs merged):**
+  - **Y2K38 in the Age of AI Agents ([PR #43](https://github.com/justadakaje/musingsofmy.today/pull/43), `7fefaef`, `7` files, `+479/-2`):**
+    - Published [Y2K38 in the Age of AI Agents: What Changed Since May 2025 and How to Remediate Faster](https://musingsofmy.today/2026/12/21/y2k38-in-the-age-of-ai-agents/) (`kenhen.win/s/y2k38-ai`) with `32` live-verified (`HTTP 200`) cited sources covering `Debian 13 "Trixie"` (`t64`), `FreeBSD 15.0`, `MariaDB 11.5+/11.8 LTS` (`2106` ceiling), `wtmpdb`, `Zephyr` `BUILD_ASSERT(sizeof(time_t) >= 8)`, `POSIX.1-2024`, reverse-engineering MCP bridges (`GhidraMCP`, `pyghidra-mcp`, `radare2-mcp`), and AI-era 32-bit epoch regressions.
+    - Added an optional `refreshed_by` frontmatter block in `src/content.config.ts`, built `src/components/RefreshNotice.astro` (`data-wc-ignore`, rendered strictly outside `[data-post-body]` in `src/pages/[year]/[month]/[day]/[slug].astro`), and pinned `refreshed_by.postId` ahead of `EvergreenBridge` pins in `src/lib/related.ts`.
+    - Wired `refreshed_by` onto [the May 2025 Y2K38 baseline post](https://musingsofmy.today/2025/05/02/y2k38-risks-solutions-and-real-world-implications/) while preserving its exact `8,712`-word validation baseline (`+0.0%` drift), and added `ext4` (`May 2446`) and `ISO 9660` (`2155`) vs. Rock Ridge clarifications in the new follow-up.
+  - **2026-12-20 Daily Work Log ([PR #42](https://github.com/justadakaje/musingsofmy.today/pull/42), `924a9fe`, `+96/-0`):** Published the [2026-12-20 entry](https://musingsofmy.today/log/2026-12-20/) via the isolated `work-log-publisher` workflow.
+- **Weekly Cloudflare RUM Digest (`musingsofmy.today`, read-only):**
+  - Queried Cloudflare Web Analytics GraphQL (`rumPageloadEventsAdaptiveGroups` and `rumWebVitalsEventsAdaptiveGroups`) comparing `2026-12-14`–`2026-12-21` (unsampled `1:1`) against `2026-12-07`–`2026-12-14` (`1:10` adaptive sampling): **`425` pageviews (`+57.4%` WoW)**, **`400` visits (`+60.0%` WoW)**, `p75` LCP **`528 ms` (`-32.3%`)**, INP **`8 ms`**, and CLS **`0.083`** (all within Google's Good thresholds, with `// work.log` accounting for `3` of the top `6` paths).
+
+## How I Used Agy & Claude
+
+- **10 Agy Desktop sessions (`56m` active time, `498` steps, `293` tool calls, `2` plan handoffs, `84.0%` cache hit across `16.69M` cached tokens; `0` Claude sessions):**
+  - **Y2K38 AI-Era Refresh `/swarm` (`20m` coordinator + `25m` across `7` swarm workers, `388` steps, `244` tool calls, `native_swarm` skill):** Coordinated a 7-worker swarm inside an isolated git worktree (`y2k38_ai_agents_refresh`): `@auditor` audited the May 2025 baseline and provisioned the worktree; `@sources-researcher` and `@agents-researcher` verified upstream OS/DB/POSIX milestones and 2025–2026 verification papers via live HTTP fetches; `@post-author` wrote the follow-up post; `@panel-author` implemented `RefreshNotice.astro` and `refreshed_by` pinning; `@monitor` watched the board for stalls; and `@verifier` validated CI, production deployment, and live `HTTP 200` markers before worktree cleanup.
+  - **2026-12-20 Daily Work Log Harvest & Publish (`9m`, `69` steps, `40` tools, `daily-work-log` skill):** Harvested Sunday's `9`-session telemetry, ran the 5-check local validation gate, and squash-merged PR `#42`.
+  - **Weekly Cloudflare RUM Digest (`2m`, `19` steps, `9` tools, `cloudflare` MCP):** Ran `POST /graphql` queries across `rumPageloadEventsAdaptiveGroups` and `rumWebVitalsEventsAdaptiveGroups` to inspect week-over-week traffic, top paths, referrers, and `p75` Core Web Vitals.
+
+## Agy /learn & Engineering Takeaways
+
+- **Anchor `RefreshNotice` panels outside `[data-post-body]` with `data-wc-ignore` to protect legacy word-count gates:** `musingsofmy.today` checks archived WordPress posts against frozen baseline word counts. Rendering `RefreshNotice.astro` above `[data-post-body]` and tagging it `data-wc-ignore` lets older evergreen posts surface 2026 follow-ups without mutating the `8,712`-word body count or triggering validation drift.
+- **Keep `/swarm` parallel authors on disjoint files (`RefreshNotice` vs. follow-up post) inside a dedicated worktree:** Sharding the Y2K38 refresh between `@panel-author` (`src/content.config.ts`, `RefreshNotice.astro`, `src/lib/related.ts`, `[slug].astro`) and `@post-author` (`2026-12-21-y2k38-in-the-age-of-ai-agents/index.mdx`) eliminated merge conflicts while `@sources-researcher` and `@agents-researcher` live-checked `32` citations in parallel.
+- **Verify `time_namespaces(7)` scope and MySQL vs. MariaDB divergence instead of trusting legacy summaries:** Linux `CLONE_NEWTIME` virtualizes `CLOCK_MONOTONIC*` and `CLOCK_BOOTTIME*`—not `CLOCK_REALTIME`—so wall-clock Y2K38 CI matrices require `libfaketime` or VM clock shifts; likewise, `MariaDB 11.5+/11.8 LTS` extends `TIMESTAMP` to `2106-02-07` while `MySQL TIMESTAMP` remains capped at `2038-01-19`.
+- **Gate AI-assisted Y2K38 refactoring with deterministic compiler and ABI oracles, not LLM self-review:** Frontier models still emit `struct.pack('i', ...)` or `(int)time(NULL)` out of training-data habit; enforcing `clang -D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64 -Wshorten-64-to-32 -Werror=shorten-64-to-32`, Semgrep/CodeQL narrowing checks, `abidiff`, and sandboxed read-only RE MCP servers prevents silent truncation and prompt-injection regressions.
+- **Account for Cloudflare RUM adaptive `sampleInterval` when comparing week-over-week analytics:** Comparing an unsampled `1:1` current window (`425` pageviews) against a `1:10`-sampled prior window (`270` quantized in multiples of `10`) explains coarse prior-period step changes and flags `CLS` movement (`0.007 -> 0.083`, still `< 0.10`) early.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers (`dependabot[bot]` on `SkyAlertsApp`, private):** Opened `#111` (`ruff` `0.17.6` → `0.17.8` in `/db`), superseded and closed `#109`, updated `#107` (Actions group), `#108` (`npm-minor-patch`), and `#110` (`python-minor-patch`), and flagged missing `dependencies` and `lane:database` labels.
+- **Queued next:** Watch `musingsofmy.today` CLS (`0.083` p75) across the next weekly Cloudflare RUM digest, commit pending `wow-addons` CurseForge storefront docs and `.toc` updates, lower `--reserve-vram` in the local `ComfyUI` launcher before the next `Wan 2.2 14B` render batch, and tackle remaining `control-room` prerequisite cards after Christmas.
