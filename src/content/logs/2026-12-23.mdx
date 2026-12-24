@@ -1,0 +1,98 @@
+---
+title: "Workers + Durable Objects Migration, Insula Watchdog & Smart App Control Hardening"
+date: "2026-12-23T20:00:00-06:00"
+summary: "Infrastructure and migration Tuesday across 9 sessions (8 Agy Desktop + 1 Claude Desktop, 213m active): migrated private wow-region-chronicles onto Cloudflare Workers + Durable Objects with dual OAuth/email-PIN auth (+11,575 lines across 92 files); fixed Insula Alloy file-lock starvation (783/783 Pester) and Windows 11 Smart App Control Event ID 3077 blocks; planned a 5-wave ~350 GB off-migration from a degraded Marvell RAID 10 array; and hardened the local 5-auditor skill verification routine."
+surfaces: ["agy-desktop", "claude-desktop"]
+repos: ["wow-region-chronicles"]
+tags: ["work-log", "cloudflare-workers", "durable-objects", "windows", "smart-app-control", "victoriametrics", "raid", "storage", "claude-desktop", "dependabot"]
+skills_used: []
+mcp_servers: ["chrome-devtools", "cloudflare", "context7", "cortex"]
+metrics:
+  active_minutes: 213
+  sessions:
+    total: 9
+    agy_desktop: 8
+    agy_cli: 0
+    claude_desktop: 1
+    claude_cli: 0
+  prompts: 50
+  agent_steps: 882
+  tool_calls:
+    total: 560
+    shell: 272
+    file_edits: 60
+    file_reads: 78
+    mcp: 24
+    web: 15
+  orchestration:
+    plan_handoffs: 17
+    subagents: 5
+    compactions: 2
+    learns: 0
+  tokens:
+    agy_input: 6954699
+    agy_cached: 36636649
+    agy_output: 323979
+    claude_input: 1051130
+    claude_cached: 7199964
+    claude_output: 141538
+    cache_hit_pct: 84.6
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 1
+    files_changed: 92
+    lines_added: 11575
+    lines_deleted: 0
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Opened wow-addons #78 (hono 4.13.24 -> 4.13.28 in /mcp) and daw-agent-skills #44 (hono 4.13.22 -> 4.13.28 in /cloud/functions, private)."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-23"
+  - kind: "ok"
+    text: "8 agy-desktop + 1 claude-desktop · 213m · 560 tools · 84.6% cache · 1 commit (+11575/-0)"
+---
+
+## Shipped & Touched
+
+- **WoW Region Chronicles (`wow-region-chronicles`, private, `1` commit):**
+  - **Cloudflare Workers + Durable Objects Migration (`2806a6d`, `92` files, `+11,575/-0`):** Moved a locally hosted collaborative worldbuilding/lore site into a private GitHub repository and onto Cloudflare Workers with Durable Object state, custom-domain routing, and dual authentication (**Google OAuth** + **6-digit email PIN**).
+  - **Collaborator Onboarding Workflow:** Added clear editor instructions and copyable setup/authoring prompts enforcing official-art-only rules (zero AI-generated art) and preserving the author's prose voice during PR-backed updates.
+- **Local Storage Watchdog & Host Hardening (`Insula`, local ops):**
+  - **Watchdog Recovery (`541c93a`, `22` files):** Diagnosed `insula-watchdog-stale` alerts to two stacked faults—a newly degraded `F:` RAID 10 volume and an `insula-alloy` bind mount locking `watchdog.log`. Removed the locking bind mount, brought up the signed Node 24 loopback bridge (`127.0.0.1:9182`) headless under `conhost.exe --headless`, registered `9` user-level `\Insula\` scheduled tasks (`LastTaskResult = 0`), verified `10/10` VictoriaMetrics scrape targets `up`, deleted the orphaned native `insula-victoriametrics` service (`sc.exe delete`), and passed `783/783` Pester tests.
+  - **Windows 11 Smart App Control (`CodeIntegrity` `Event ID 3077`) Triage:** Audited `14` days of `Microsoft-Windows-CodeIntegrity/Operational` blocks (`76+` triggers) down to an unsigned Chocolatey `python.exe` shim in Machine `PATH` and an IDE Dart/Flutter MCP binary bundle. Prepended PSF-signed Python `3.12` to User `PATH` while keeping the local Flutter/Dart SDK intact for `SkyAlertsApp`.
+- **Marvell RAID 10 (`F:`) Off-Migration Planning (`marvell-raid-migration-plan.md`):**
+  - Confirmed a second enterprise Intel DC S3610 `400 GB` SSD ejected from `VD_R10_1` under `mvs91xx.sys 1.2.0.1049`, disabled PCIe ASPM (`0x00000000`), staged Fast Startup disable (`HiberbootEnabled = 0`) and `mountvol /N` (suppressing auto-mount of dropped raw disks), and mapped a `5`-wave `~350 GB` migration onto the primary `C:` NVMe drive backed by pre-rebuild cold backups.
+- **Skill & Instruction Audit Routine Fix (local workspace):**
+  - Updated the multi-auditor skill/instruction audit script (`audit.js`) and report builder to enforce evidence-backed status tracking and ran a `5`-auditor sweep across current Opus and Sonnet models—which independently flagged the degraded `F:` array and triggered a Veeam backup verification check.
+
+## How I Used Agy & Claude
+
+- **8 Agy Desktop sessions (`181m` active time, `825` steps, `449` tool calls, `17` plan handoffs, `4` subagents, `2` compactions; MCP: `cloudflare`, `chrome-devtools`, `cortex`):**
+  - **Marvell RAID 10 Troubleshooting & Migration Plan (`67m`, `231` steps, `121` tools, `1` `Marvell Storage Utility Inspector` subagent, `6` plan handoffs):** Investigated repeated `Target Id` ejections, verified capacity across `C:`, `F:`, and cold archive `S:`, disabled PCIe ASPM, and produced the 5-wave off-migration plan alongside a read-only media/file taxonomy check.
+  - **Insula Watchdog Recovery & Smart App Control Triage (`44m`, `207` steps, `113` tools, `4` plan handoffs, `1` compaction):** Resolved the `insula-alloy` file lock, verified the `22:30` `StorageWatchdog` tick end-to-end, removed the legacy `insula-victoriametrics` service, and isolated `Event ID 3077` CodeIntegrity triggers.
+  - **Cloudflare Workers + Durable Objects Migration (`43m`, `257` steps, `142` tools, `3` parallel subagents, `5` plan handoffs, `1` compaction, `cloudflare` MCP):** Split implementation across `Content Pipeline Engineer`, `Worker & Durable Object Engineer`, and `Mentorship Docs & CI/CD Engineer` subagents to ship the private Worker/DO app, dual sign-in flow, and Discord collaborator handoff.
+  - **Targeted Maintenance & Checks (`27m` across `5` short sessions, `130` steps, `73` tools, `2` plan handoffs):** Ran browser, config, and routine check-ins.
+- **1 Claude Desktop session (`32m` active time, `57` steps, `111` tool calls, `1` subagent, `context7` MCP):**
+  - **Skill & Instruction Audit Sweep:** Fixed path discovery and verification rules in `audit.js`, ran the 5-auditor sweep (`1,051,130` input / `7,199,964` cached / `141,538` output tokens), and surfaced the live `F:` RAID degradation and backup status in the high-priority findings.
+
+## Agy /learn & Engineering Takeaways
+
+- **Diagnose Windows 11 Smart App Control (`Event ID 3077`) via `CodeIntegrity/Operational` and `PATH` precedence:** Smart App Control in Enforcing mode has no "Allow" button or folder exclusion list. Checking `Get-WinEvent -FilterHashtable @{ LogName='Microsoft-Windows-CodeIntegrity/Operational' }` isolated the exact culprits—an unsigned Chocolatey `python.exe` sitting in Machine `PATH` (which Windows searches *before* User `PATH`) and an unsigned IDE Dart MCP server bundle—allowing clean removal without touching the signed Flutter/Dart SDK used by `SkyAlertsApp`.
+- **Avoid direct container bind mounts on Windows files actively rotated or written by host watchdogs:** Bind-mounting `watchdog.log` directly into `insula-alloy` locked the file handle on Windows and starved metric ingestion for days. Moving metrics collection onto a signed headless loopback bridge (`127.0.0.1:9182` via `conhost.exe --headless`) and cleaning up the retired native `insula-victoriametrics` service restored all `10/10` VictoriaMetrics scrape targets and `783/783` Pester checks.
+- **Harden degraded RAID arrays (`mountvol /N` + `HiberbootEnabled = 0`) and copy Tier-1 data *before* any rebuild:** When an aging `mvs91xx.sys` RAID 10 controller drops a second disk, Windows auto-mounting the orphaned `RAW` half-stripe risks NTFS corruption, and immediately triggering a rebuild hammers surviving disks with continuous reads. Disabling PCIe ASPM, disabling Fast Startup, running `mountvol /N`, and backing up critical SQLite/Docker state to an independent drive first eliminates single-point failure risk.
+- **Combine `Google OAuth` + `6-digit email PIN` on Cloudflare Workers + Durable Objects for private collaborator apps:** Using Durable Objects for state alongside dual OAuth/PIN authentication lets a private collaborator-facing site move off a personal desktop onto durable edge hosting without exposing public endpoints or requiring collaborators to manage developer tooling.
+- **Require explicit verification citations instead of negative inference in multi-auditor LLM loops:** Updating `audit.js` so an issue only counts as fixed when an auditor records the exact file and line check—never simply because a later run omitted it—prevented silent regressions across the 5-auditor sweep.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers (`dependabot[bot]`):** Opened `wow-addons` [PR #78](https://github.com/justadakaje/wow-addons/pull/78) (`hono` `4.13.24` → `4.13.28` in `/mcp`, public) and `daw-agent-skills` `#44` (`hono` `4.13.22` → `4.13.28` in `/cloud/functions`, private).
+- **Queued next:** Verify the Veeam backup of `F:` completed cleanly, execute Wave 0 + Wave 1 (`~24.25 GB` Cortex & Docker copy off the degraded Marvell RAID 10 onto `C:`), remove the stale Chocolatey `python.exe` Machine `PATH` shim in an elevated shell, and merge the open `hono` Dependabot PRs.
