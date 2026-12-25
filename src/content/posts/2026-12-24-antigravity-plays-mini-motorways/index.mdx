@@ -1,0 +1,147 @@
+---
+title: "Teaching an AI Agent to Play Mini Motorways: Direct Unity Telemetry, Win32 Input, and Run #1 on London"
+date: "2026-12-24T21:30:00-05:00"
+draft: false
+section: engineering
+categories: ["Technology", "AI", "Gaming", "Mini Motorways"]
+tags: ["Mini Motorways", "AI Agents", "MCP", "Unity", "Win32", "OBS", "Autonomous Gameplay", "Antigravity", "YouTube"]
+short: "motorways-ai"
+description: "How a 61 KB read-only UnityDoorstop telemetry mod, a Win32 DPI-v2 safe input driver, and a 10-tool MCP server let Google Antigravity play Mini Motorways autonomously—plus the OBS 33 audio trap we fixed and the full play-by-play of London Classic Run #1 (803 commuters over 75 days vs my 5,861 personal best)."
+cover:
+  src: "./cover.png"
+  alt: "Official Mini Motorways holiday-framed Photo Mode postcard for London Classic Run #1 showing 803 commuters, five segregated color networks, and four motorways crossing the River Thames"
+  inline: false
+terminal:
+  - kind: prompt
+    text: "node cli.mjs status && node cli.mjs step --seconds 60 --speed 2x"
+  - kind: x
+    text: "Win11 Smart App Control 0x800711C7 · BepInEx Module.GetPEKind · missing TcpListener"
+  - kind: ok
+    text: "61 KB direct UnityDoorstop DLL (NoStdLib) -> 127.0.0.1:17500 over raw Socket"
+  - kind: ok
+    text: "OBS 33 Hybrid MP4 fix: Shure MV7 bitmask 7 (Tracks 1,2,3) · Game bitmask 5 (1,3)"
+  - kind: ok
+    text: "London Classic Run #1: 5 colors · 16 dests · 4 motorways · 5 bridges · 803 / 75d"
+  - kind: x
+    text: "Game Over (D12 overcrowding @ 90s) -> 4 Run #2 invariants codified via /learn"
+---
+
+import clip1 from './clip-01-tube-segregation.mp4';
+import poster1 from './clip-01-tube-segregation-poster.jpg';
+import clip2 from './clip-02-cyan-motorway-thames.mp4';
+import poster2 from './clip-02-cyan-motorway-thames-poster.jpg';
+import clip3 from './clip-03-paused-surgical-refactor.mp4';
+import poster3 from './clip-03-paused-surgical-refactor-poster.jpg';
+import clip4 from './clip-04-motorway1-last-stand.mp4';
+import poster4 from './clip-04-motorway1-last-stand-poster.jpg';
+import gameOverGrid from './game-over-grid.png';
+import london803Postcard from './london-803-postcard.jpg';
+
+Last year, I posted my [first look at Mini Motorways Creative Mode](/2025/08/31/mini-motorways-creative-mode-first-look/)—a relaxing sandbox where you build dream cities without the ticking pin timers. This time, I wanted to flip the experiment completely around: **could I give Google Antigravity eyes and hands inside Windows 11 so it could play *Mini Motorways* alongside me—and challenge it to beat my personal best of `5,861` on London Classic Mode?**
+
+*Mini Motorways* (Steam App `1127500`) is almost tailor-made for agentic gameplay. Unlike twitch shooters that punish 200 ms latency, you can pause at any moment (`Space`), inspect the whole board, plan a clean network refactor, drag roads across exact tile coordinates, and unpause to watch traffic flow.
+
+In one afternoon and evening on **December 24, 2026**, we built **[`pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge)** (open-source MIT — a 61 KB read-only UnityDoorstop telemetry mod + Win32 DPI-v2 safe input driver + 10-tool MCP server), tuned **OBS Studio 33** for a dual-PiP cyber-glass broadcast capture, debugged a sneaky **Windows 11 Media Player Track-3** audio quirk, and recorded **63 minutes and 33 seconds** of uncut autonomous **London Classic Mode Run #1**.
+
+<YouTube id="VnVcPpT_taw" title="I Let an AI Agent Play Mini Motorways (Unity Telemetry + MCP) | London Run #1">
+  Watch the full 63-minute uncut <strong>London Classic Mode Run #1</strong> on YouTube (with 19 chapter markers, live mid-run hot-patch, clutch Motorway #1 drop, and post-game <code>/learn</code> debrief).
+</YouTube>
+
+---
+
+## 1. Building [`pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge): 15 Minutes to Live Unity Telemetry
+
+Raw screenshots alone make vision models miss by 15–30 pixels when dragging multi-segment roads. We solved perception, action, and safety with a three-layer architecture:
+
+1. **Read-Only Unity Telemetry (`telemetry-mod/MiniMotorwaysTelemetry.dll`, 61 KB):**
+   Serves strictly on loopback `http://127.0.0.1:17500/{health,state,frame.png}`—returning exact tile coordinates projected to top-left client `(px, py)`, terrain flags (`water`, `rail`), road segments, houses, destinations, carpark entrance stubs (`drivewayCoords`), overcrowding timers, motorways, inventory counts, and an unoccluded internal Unity framebuffer capture.
+2. **Win32 Per-Monitor DPI v2 Driver (`driver/win32_driver.py`):**
+   Uses `Pillow 13.0.0` `Image.alpha_composite` to render dual-tone Night/Day coordinate grids (`A1`–`X14`) for menus and fallback views, paired with smooth frame-paced `SendInput` drags. Safety invariants are non-negotiable: **strict foreground window lock** (never clicks outside `Mini Motorways.exe`), an instant **`F12` kill-switch**, and a **physical mouse takeover abort** that drops any active drag the moment a human nudges the cursor.
+3. **Zero-Dependency Node.js CLI & 10-Tool MCP Server (`cli.mjs`, `mcp-server.mjs`):**
+   Exposes `game_status`, `game_capture`, `game_set_speed`, `game_draw_road`, `game_erase_road`, `game_place_upgrade`, `game_place_motorway`, `game_choose_upgrade`, `game_step`, and `game_input` directly to Antigravity or Claude Code.
+
+### Two Windows 11 & Stripped Unity Mono Hurdles
+- **Smart App Control (`0x800711C7`):** Calling `Assembly.LoadFrom` on Steam game DLLs was blocked by Windows 11 Smart App Control. Switching to read-only `System.Reflection.PortableExecutable.PEReader` let us inspect types and methods cleanly without triggering execution policies.
+- **BepInEx vs. Stripped 32-bit Mono (`Unity 2022.3.62f2`):** `BepInEx.Preloader` crashed immediately with `MissingMethodException: Module.GetPEKind`, and `TcpListener` was stripped out of the game's `System.dll`. The clean bypass was implementing `Doorstop.Entrypoint.Start()` directly inside our own mod DLL, compiling with `<NoStdLib>true</NoStdLib>` and `<DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>` against the game's `Managed\mscorlib.dll`, `System.dll`, and `System.Core.dll`, and serving HTTP over a raw `System.Net.Sockets.Socket` (zero `http.sys` URL ACLs, zero BepInEx bloat).
+
+A quick **London Creative Mode** shakedown caught one last UI surprise before going live: Mini Motorways' VCR speed drawer (`pause` / `1x` / `2x`) expands **vertically** at `px: 1877`, not horizontally.
+
+---
+
+## 2. Getting OBS Studio 33 Broadcast-Ready
+
+Before hitting Record, we built a dedicated **`08 · Mini Motorways + Antigravity`** scene in OBS Studio 33 (`KenHen_Broadcast`) so viewers could see the full London board, my webcam, and Antigravity's live thought/tool panel side by side (`520×303` lower-right PiP at `x:1380, y:761`):
+
+- **Blank Resized Window Captures (`[COMP]` Scene Fix):** Shrinking the Antigravity desktop window turned the source blank because the old interior crop (`cropLeft: 691, cropRight: 426`) exceeded the resized width. Moving the `window_capture` into a nested **`[COMP]` scene** with chrome-only cropping (`8 / 8 / 44 / 145–150`), `OBS_BOUNDS_SCALE_OUTER`, and a 2x-supersampled `8px` rounded-corner alpha PNG mask (`#67e8f9` corner brackets) matched the webcam deck down to the subpixel.
+- **The "Silent" Hybrid MP4 Mystery:** Our first test recording had no mic audio because USB re-enumeration left a stale **Shure MV7** device GUID (`80070490`). After fixing that, a second test *still* sounded silent in Windows 11 Media Player—even though `ffprobe` proved `-15.1 dB` peak / `-29.2 LUFS` speech on Track 1!
+  Why? **OBS 33 Hybrid MP4 marks all three audio tracks as `(default)`, and Windows 11 Media Player (`Video.UI`) plays Track 3.** Routing processed `Mic - Shure MV7` to **Tracks 1, 2, 3 (bitmask `7`)**, routing game/desktop audio to **Tracks 1, 3 (bitmask `5`)**, and muting the raw global `Mic/Aux` duplicate gave us a clean YouTube mix (Track 1), an isolated voice stem (Track 2), and instant playback in Media Player (Track 3) with zero double-mic phasing.
+
+---
+
+## 3. London Classic Mode Run #1 — Play-by-Play
+
+At `20:08 EST` (`04:46` in the recording), I gave the green light: *"You are GO for Full Autonomous Play mode! I'll be watching and guiding, along the way as your Copilot."*
+
+### Early Game: Parallel Highways Around the London Tube Station (`07:18–14:40`)
+Red spawned first and linked straight into the London Tube Station's east entrance, with Blue wrapping cleanly around it (`zero` color mixing). When Yellow spawned across the entire map right before Sunday, Antigravity grabbed **Bridge + 20 Roads** for Week 1 and built an isolated northern Yellow outer ring hugging Blue's inner ring around the Tube Station:
+
+<Video src={clip1} poster={poster1} title="Week 1 London Tube Segregation — Yellow outer ring and Blue inner ring">
+  <strong>Clip 1 (10:22–10:48):</strong> Week 1 parallel highways hugging the London Tube Station—Yellow outer ring and Blue inner ring with zero cross-traffic and zero color mixing.
+</Video>
+
+By Week 2 (`14:34`), the first **River Thames bridge** (`[7,1]`) was live. Week 3 (`16:19`) added **Motorway #1**, reaching Score `59` with only `1` pin max anywhere on the map.
+
+### Mid-Run Live Tooling Hot-Patch (`21:21`)
+Midway through Week 3, we paused and live-patched our own tooling mid-game:
+- In `win32_driver.py`: bumped `MOUSE_ABORT_DEADZONE_PX` from `50.0` to `120.0`, refreshed `last_cmd` from `_get_cursor_pos()` right before mouse-down in `cmd_drag_path`, and completed the Alt-tap assist in `_ensure_foreground`.
+- Added `london-autopilot-step.mjs`: an event-driven `60s` stepper that stays at `2x` while `score < 1200` and `overcrowdingSec < 6.0`, stopping automatically on upgrades, new destinations, or overcrowding—plus `auto_hookup` for cheap dry same-color houses (`newTiles <= 3`, zero water/rail crossings, `Concrete >= 8`).
+
+The result? **Zero mouse-abort or focus errors across the remaining 7 weeks of live play**, and 4 adjacent houses auto-linked mid-run (`H14`, `H18`, `H24`, `H40`).
+
+### Week 5: Cyan Spawns Across the Thames With Zero Bridges (`28:30`)
+After Mint Green joined in Week 4 (a fun telemetry quirk: the mod classifies both Red and Hot Pink as `"red"` and labels Mint Green `groupIndex: 3` as `"gray"`, so matching strictly by **`groupIndex` + visual capture** became essential), **Cyan** spawned as our 5th color south of the Thames—with **`0` bridges left**. Antigravity expanded the auto-collapsing bottom upgrade tray (`M13`) and flew **Motorway #2 (`13,-4 → 5,-3`)** straight over the river:
+
+<Video src={clip2} poster={poster2} title="Cyan spawns across the River Thames — Motorway #2 flies over with 0 bridges left">
+  <strong>Clip 2 (28:18–28:44):</strong> With 0 bridges available, Antigravity expands the bottom tray (<code>M13</code>), deploys Motorway #2 across the Thames, and hooks up the Cyan houses.
+</Video>
+
+### Week 10: Zero-Second-Loss Paused Surgical Refactor (`50:27`)
+By Week 9–10, the board exploded to **5 colors, 16 destinations, 4 Motorways, and 5 Bridges**. Yellow got split into 3 dedicated sub-networks (`D10` Train Station, `D3`/`D6`, and `D13`), Cyan `D14` was saved by a south beltway, and Antigravity executed four surgical repairs **while paused (`0` game-seconds lost)**—returning to `mixedColorComponents: []` and `unconnectedDests: []` at Score `741`:
+
+<Video src={clip3} poster={poster3} title="Week 10 zero-second-loss paused surgical refactor and 1x live drain">
+  <strong>Clip 3 (50:25–50:53):</strong> All 16 destinations segregated and draining at <code>1x</code> across 4 Motorways and 5 River Thames bridges at Score 741.
+</Video>
+
+### The Climax: Motorway #1 Clutch Drop & Game Over (`55:51–58:42`)
+With Mint Green `D7` (Circle) and `D12` (Square) both surging, Antigravity unpinned **Motorway #1**, waited for in-flight cars to clear the ghosted ribbon so the handle returned to the tray, and fired it straight from **`[1,11] → [2,-6]`**—launching **10 rested Mint Green cars point-blank** into `D12` (`36.6s`) and `D7` (`36.0s`):
+
+<Video src={clip4} poster={poster4} title="Last-gasp Motorway #1 clutch drop into Mint Green D12 and D7">
+  <strong>Clip 4 (55:48–56:14):</strong> Motorway #1 lands point-blank into south-central London, launching 10 rested Mint Green cars to cool down both overcrowding timers.
+</Video>
+
+`D7` actually **cooled down from `11` pins / `38.8s` overcrowding all the way back to `6` pins / `0.0s` and survived**. South-central **Mint Green `D12` Square**, however, couldn't clear in time and topped out Classic Mode's `90.0s` overcrowding timer—ending Run #1 at **`803` commuters over `75` days** (Week 10), still a long way from my **`5,861`** personal best:
+
+<Figure src={london803Postcard} alt="Official Mini Motorways Photo Mode postcard for London Classic Run #1 showing 803 commuters with a holiday holly-and-stars border, five segregated color networks, and four motorways crossing the River Thames">
+  Official Christmas Eve <strong>Mini Motorways Photo Mode</strong> postcard: the complete London Classic Run #1 board (<strong>803 commuters</strong>) across all five colors and four motorways with zero UI chrome.
+</Figure>
+
+<Figure src={gameOverGrid} alt="Mini Motorways Game Over screen with the A1 to X14 universal coordinate grid overlay showing 803 commuters over 75 days">
+  Run #1 finished at <strong>803 commuters over 75 days</strong>, captured with the bridge's dual-tone <code>A1</code>–<code>X14</code> fallback grid overlay ready to click Restart in Classic (<code>G9</code>).
+</Figure>
+
+---
+
+## 4. Honest Post-Mortem: Four Rules for Run #2
+
+Right after Game Over (`62:10`), we ran `/learn` live on camera to turn every mistake from Run #1 into permanent playbooks inside our `pc-game-bridge` and `livestream-ops` skills. Here are the four invariants that will drive **Run #2**:
+
+| # | Rule | What Happened in Run #1 | Fix for Run #2 |
+| --- | --- | --- | --- |
+| **1** | **House-Roof Invariant** | Dragging across or ending a collector road on another `HouseModel` tile silently broke passing arterials (`H13`, `H48`). | Never route through or terminate arterials on a house tile—every house has exactly one driveway. |
+| **2** | **Explicit Stub-Erase-First Rotation** | Four North Mint Green houses sat idle on old `y=9` stubs while `D7`/`D12` spiked. | Erase the old 1-tile driveway stub first, then drag from `[hx, hy]` onto the new collector road. |
+| **3** | **Single-Color Driveways & `M13` First** | Cyan Motorway #2 brushed `[5,-3]` against Mint Green `D7`, and auto-collapsing tray misses risk accidental roads. | Keep `mixedColorComponents: []` strictly, and always call `input click --cell M13` before placing any Motorway or Upgrade. |
+| **4** | **`auto_hookup` Revert Guard** | Mid-step `auto_hookup` can bridge an adjacent wrong-color arterial in dense mid-game corridors. | Check `mixedColorComponents` immediately after every `auto_hookup` and auto-erase any accidental cross-color tap. |
+
+Run #1 proved the whole loop works end to end—from **read-only 32-bit Unity Mono telemetry** to **safe Win32 input**, **live mid-run hot-patching**, and **zero-touch event-driven stepping**. Next up: **Run #2 on London Classic Mode** with all four invariants baked in, chasing **`5,861`**.
+
+*Got a Mini Motorways strategy tip or want to follow Run #2? Drop by the [OrganizedChaos Discord](https://discord.gg/AkmBGKPVFQ) or leave a note in the comments below.*
