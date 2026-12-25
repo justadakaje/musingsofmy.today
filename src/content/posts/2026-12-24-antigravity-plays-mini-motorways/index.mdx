@@ -9,7 +9,7 @@ short: "motorways-ai"
 description: "How a 61 KB read-only UnityDoorstop telemetry mod, a Win32 DPI-v2 safe input driver, and a 10-tool MCP server let Google Antigravity play Mini Motorways autonomously—plus the OBS 33 audio trap we fixed and the full play-by-play of London Classic Run #1 (803 commuters over 75 days vs my 5,861 personal best)."
 cover:
   src: "./cover.png"
-  alt: "Mini Motorways London Classic Mode late-game night view showing five segregated color networks, four motorways crossing the River Thames, and the Antigravity PiP overlay reporting Motorway 1 clutch drop"
+  alt: "Official Mini Motorways holiday-framed Photo Mode postcard for London Classic Run #1 showing 803 commuters, five segregated color networks, and four motorways crossing the River Thames"
   inline: false
 terminal:
   - kind: prompt
@@ -35,6 +35,7 @@ import poster3 from './clip-03-paused-surgical-refactor-poster.jpg';
 import clip4 from './clip-04-motorway1-last-stand.mp4';
 import poster4 from './clip-04-motorway1-last-stand-poster.jpg';
 import gameOverGrid from './game-over-grid.png';
+import london803Postcard from './london-803-postcard.jpg';
 
 Last year, I posted my [first look at Mini Motorways Creative Mode](/2025/08/31/mini-motorways-creative-mode-first-look/)—a relaxing sandbox where you build dream cities without the ticking pin timers. This time, I wanted to flip the experiment completely around: **could I give Google Antigravity eyes and hands inside Windows 11 so it could play *Mini Motorways* alongside me—and challenge it to beat my personal best of `5,861` on London Classic Mode?**
 
@@ -117,6 +118,10 @@ With Mint Green `D7` (Circle) and `D12` (Square) both surging, Antigravity unpin
 </Video>
 
 `D7` actually **cooled down from 11 pins and survived**. South-central **Mint Green `D12` Square**, however, couldn't clear in time and topped out Classic Mode's `90.0s` overcrowding timer—ending Run #1 at **`803` commuters over `75` days** (Week 10), still a long way from my **`5,861`** personal best:
+
+<Figure src={london803Postcard} alt="Official Mini Motorways Photo Mode postcard for London Classic Run #1 showing 803 commuters with a holiday holly-and-stars border, five segregated color networks, and four motorways crossing the River Thames">
+  Official Christmas Eve <strong>Mini Motorways Photo Mode</strong> postcard: the complete London Classic Run #1 board (<strong>803 commuters</strong>) across all five colors and four motorways with zero UI chrome.
+</Figure>
 
 <Figure src={gameOverGrid} alt="Mini Motorways Game Over screen with the A1 to X14 universal coordinate grid overlay showing 803 commuters over 75 days">
   Run #1 finished at <strong>803 commuters over 75 days</strong>, captured with the bridge's dual-tone <code>A1</code>–<code>X14</code> fallback grid overlay ready to click Restart in Classic (<code>G9</code>).
