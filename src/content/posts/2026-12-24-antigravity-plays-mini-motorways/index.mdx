@@ -41,13 +41,15 @@ Last year, I posted my [first look at Mini Motorways Creative Mode](/2025/08/31/
 
 *Mini Motorways* (Steam App `1127500`) is almost tailor-made for agentic gameplay. Unlike twitch shooters that punish 200 ms latency, you can pause at any moment (`Space`), inspect the whole board, plan a clean network refactor, drag roads across exact tile coordinates, and unpause to watch traffic flow.
 
-In one afternoon and evening on **December 24, 2026**, we built **`pc-game-bridge`** (a 61 KB read-only UnityDoorstop telemetry mod + Win32 DPI-v2 safe input driver + 10-tool MCP server), tuned **OBS Studio 33** for a dual-PiP cyber-glass broadcast capture, debugged a sneaky **Windows 11 Media Player Track-3** audio quirk, and recorded **63 minutes and 33 seconds** of uncut autonomous **London Classic Mode Run #1**.
+In one afternoon and evening on **December 24, 2026**, we built **[`pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge)** (open-source MIT — a 61 KB read-only UnityDoorstop telemetry mod + Win32 DPI-v2 safe input driver + 10-tool MCP server), tuned **OBS Studio 33** for a dual-PiP cyber-glass broadcast capture, debugged a sneaky **Windows 11 Media Player Track-3** audio quirk, and recorded **63 minutes and 33 seconds** of uncut autonomous **London Classic Mode Run #1**.
 
-> **Full 63-Minute YouTube VOD:** *(Ready to upload as unlisted — this slot will switch to the embedded YouTube player once the video ID is live.)*
+<YouTube id="VnVcPpT_taw" title="I Let an AI Agent Play Mini Motorways (Unity Telemetry + MCP) | London Run #1">
+  Watch the full 63-minute uncut <strong>London Classic Mode Run #1</strong> on YouTube (with 19 chapter markers, live mid-run hot-patch, clutch Motorway #1 drop, and post-game <code>/learn</code> debrief).
+</YouTube>
 
 ---
 
-## 1. Building `pc-game-bridge`: 15 Minutes to Live Unity Telemetry
+## 1. Building [`pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge): 15 Minutes to Live Unity Telemetry
 
 Raw screenshots alone make vision models miss by 15–30 pixels when dragging multi-segment roads. We solved perception, action, and safety with a three-layer architecture:
 
@@ -68,7 +70,7 @@ A quick **London Creative Mode** shakedown caught one last UI surprise before go
 
 ## 2. Getting OBS Studio 33 Broadcast-Ready
 
-Before hitting Record, we built a dedicated **`08 · Mini Motorways + Antigravity`** scene in OBS Studio 33 (`KenHen_Broadcast`) so viewers could see the full London board, my webcam, and Antigravity's live thought/tool panel side by side:
+Before hitting Record, we built a dedicated **`08 · Mini Motorways + Antigravity`** scene in OBS Studio 33 (`KenHen_Broadcast`) so viewers could see the full London board, my webcam, and Antigravity's live thought/tool panel side by side (`520×303` lower-right PiP at `x:1380, y:761`):
 
 - **Blank Resized Window Captures (`[COMP]` Scene Fix):** Shrinking the Antigravity desktop window turned the source blank because the old interior crop (`cropLeft: 691, cropRight: 426`) exceeded the resized width. Moving the `window_capture` into a nested **`[COMP]` scene** with chrome-only cropping (`8 / 8 / 44 / 145–150`), `OBS_BOUNDS_SCALE_OUTER`, and a 2x-supersampled `8px` rounded-corner alpha PNG mask (`#67e8f9` corner brackets) matched the webcam deck down to the subpixel.
 - **The "Silent" Hybrid MP4 Mystery:** Our first test recording had no mic audio because USB re-enumeration left a stale **Shure MV7** device GUID (`80070490`). After fixing that, a second test *still* sounded silent in Windows 11 Media Player—even though `ffprobe` proved `-15.1 dB` peak / `-29.2 LUFS` speech on Track 1!
@@ -117,7 +119,7 @@ With Mint Green `D7` (Circle) and `D12` (Square) both surging, Antigravity unpin
   <strong>Clip 4 (55:48–56:14):</strong> Motorway #1 lands point-blank into south-central London, launching 10 rested Mint Green cars to cool down both overcrowding timers.
 </Video>
 
-`D7` actually **cooled down from 11 pins and survived**. South-central **Mint Green `D12` Square**, however, couldn't clear in time and topped out Classic Mode's `90.0s` overcrowding timer—ending Run #1 at **`803` commuters over `75` days** (Week 10), still a long way from my **`5,861`** personal best:
+`D7` actually **cooled down from `11` pins / `38.8s` overcrowding all the way back to `6` pins / `0.0s` and survived**. South-central **Mint Green `D12` Square**, however, couldn't clear in time and topped out Classic Mode's `90.0s` overcrowding timer—ending Run #1 at **`803` commuters over `75` days** (Week 10), still a long way from my **`5,861`** personal best:
 
 <Figure src={london803Postcard} alt="Official Mini Motorways Photo Mode postcard for London Classic Run #1 showing 803 commuters with a holiday holly-and-stars border, five segregated color networks, and four motorways crossing the River Thames">
   Official Christmas Eve <strong>Mini Motorways Photo Mode</strong> postcard: the complete London Classic Run #1 board (<strong>803 commuters</strong>) across all five colors and four motorways with zero UI chrome.
