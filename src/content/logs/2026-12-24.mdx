@@ -1,0 +1,102 @@
+---
+title: "Autonomous Mini Motorways via UnityDoorstop, OBS 33 Audio Fix & WoW Compendium"
+date: "2026-12-24T20:00:00-06:00"
+summary: "Massive Christmas Eve build day across 10 sessions (9 Agy Desktop + 1 Claude CLI, 375m active, 93% cache hit): shipped the open-source MIT pc-game-bridge (61 KB UnityDoorstop telemetry mod, Win32 DPI-v2 driver, 10-tool MCP server), captured a 63m33s London Run #1 (803 commuters) and published the walkthrough (#46), shipped invite admin + herb/ore compendium popups in private wow-region-chronicles, and codified two skill playbooks via /learn."
+surfaces: ["agy-desktop", "claude-cli"]
+repos: ["pc-game-bridge", "musingsofmy.today", "wow-region-chronicles", "wow-addons"]
+tags: ["work-log", "mini-motorways", "unity", "mcp", "win32", "obs", "ai-agents", "cloudflare-workers", "astro"]
+skills_used: ["daily-work-log"]
+mcp_servers: ["cloudflare", "pc-game-bridge"]
+metrics:
+  active_minutes: 375
+  sessions:
+    total: 10
+    agy_desktop: 9
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 1
+  prompts: 47
+  agent_steps: 2167
+  tool_calls:
+    total: 1255
+    shell: 474
+    file_edits: 127
+    file_reads: 288
+    mcp: 16
+    web: 2
+  orchestration:
+    plan_handoffs: 34
+    subagents: 1
+    compactions: 2
+    learns: 1
+  tokens:
+    agy_input: 13391628
+    agy_cached: 173199721
+    agy_output: 831723
+    claude_input: 407738
+    claude_cached: 9079875
+    claude_output: 31535
+    cache_hit_pct: 93
+  git:
+    commits: 11
+    bot_commits: 0
+    public_commits: 6
+    private_commits: 5
+    files_changed: 75
+    lines_added: 8029
+    lines_deleted: 44
+  github:
+    prs_merged: 3
+    prs_closed: 0
+    issues_opened: 1
+    issues_closed: 2
+learnings:
+  - kind: "skill"
+    scope: "global pc-game-bridge + livestream-ops"
+    summary: "Created the pc-game-bridge skill (PEReader inspection, NoStdLib UnityDoorstop telemetry, DPI-v2 mouse-abort safety, and 7 Mini Motorways gameplay invariants) and updated livestream-ops with OBS 33 [COMP] chrome-only cropping and Hybrid MP4 bitmask 7/5 audio routing."
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-24"
+  - kind: "ok"
+    text: "9 agy-desktop + 1 claude-cli · 375m · 1255 tools · 93% cache · 11 commits (+8029/-44) · 3 PRs merged"
+---
+
+## Shipped & Touched
+
+- **PC Game Bridge & Autonomous *Mini Motorways* ([`pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge), MIT public release, `48cbe19`, `19` files, `+4,327/-0`):**
+  - Built a three-layer bridge allowing Antigravity to play *Mini Motorways* autonomously on Windows 11: a `61 KB` read-only `UnityDoorstop` telemetry mod (`http://127.0.0.1:17500/{health,state,frame.png}` over raw `System.Net.Sockets.Socket`), a Per-Monitor DPI v2 `win32_driver.py` with dual-tone Pillow coordinate grids (`A1`–`X14`), foreground lock, `F12` kill-switch, and `120 px` physical mouse takeover abort, plus a Node CLI and `10`-tool MCP server.
+  - Tuned OBS Studio 33 broadcast capture (`[COMP]` nested cyber-frame PiP + 3-track Hybrid MP4 audio fix), recorded **63m33s** of uncut **London Classic Mode Run #1** (`803` commuters over `75` days, `5` colors, `16` destinations, `4` motorways, `5` bridges), live-patched the driver mid-run, and codified the post-game debrief into two reusable skills.
+- **Musings of My Today (`musingsofmy.today`, `2` PRs merged):**
+  - **Mini Motorways Post ([PR #46](https://github.com/justadakaje/musingsofmy.today/pull/46), `cfca48b`, `12` files, `+147/-0`):** Published [Teaching an AI Agent to Play Mini Motorways: Direct Unity Telemetry, Win32 Input, and Run #1 on London](https://musingsofmy.today/2026/12/24/antigravity-plays-mini-motorways/) (`kenhen.win/s/motorways-ai`) with `4` highlight clips, Photo Mode postcard, live YouTube VOD embed, and the Run #2 invariant table.
+  - **2026-12-23 Daily Work Log ([PR #45](https://github.com/justadakaje/musingsofmy.today/pull/45), `7997088`, `+98/-0`):** Published the [2026-12-23 entry](https://musingsofmy.today/log/2026-12-23/) via the isolated `work-log-publisher` workflow.
+- **WoW Region Chronicles (`wow-region-chronicles`, private, `4` commits):**
+  - **Auth & Collaborator Admin (`eeeab13`, `14` files, `+1,424/-16`):** Shipped a top-right logout control, an invite-by-email admin console with expiring tokens, and a live Cloudflare Workers footer.
+  - **Elwynn Forest Chapter (`0d39bd7` / PR `#1` merged `30fe519`):** Merged a collaborator's first PR adding the Elwynn Forest chapter map and location imagery.
+  - **Herb & Mineral Compendium Popup (`09e5abf`, `9` files, `+1,725/-21`, closed `#2`):** Made resource icons clickable with an interactive compendium popup detailing gathering nodes and lore metadata.
+- **Community, Media & Addons (`wow-addons`, public):**
+  - Closed [`wow-addons` #55](https://github.com/justadakaje/wow-addons/issues/55) (`[BiSGearFinder]` Epic), prepared a CurseForge Authors milestone update for GoldFinder approaching `1,400` downloads, and published and captioned a collaborator music video release (*Tied Up* by `iloveyouall`).
+
+## How I Used Agy & Claude
+
+- **9 Agy Desktop sessions (`367m` active time, `2,141` steps, `1,228` tool calls, `34` plan handoffs, `1` subagent, `2` compactions, `1` `/learn`; MCP: `cloudflare`, `pc-game-bridge`):**
+  - **Mini Motorways Bridge + London Run #1 (`178m`, `1,210` steps, `655` tools, `22` plan handoffs, `2` compactions, `pc-game-bridge` MCP):** Engineered the `UnityDoorstop` mod, Win32 driver, A* autopilot scripts, and OBS 33 fixes, then played 75 in-game days live while hot-patching input heuristics mid-run and extracting a full `/learn` proposal afterward.
+  - **YouTube Release Polish & Shorts Audit (`85m`, `326` steps, `200` tools, `6` plan handoffs):** Cleaned up public video metadata, checked subtitle generation against production notes, and evaluated beat-synced scenes for Shorts suitability.
+  - **Mini Motorways Publishing Pipeline (`41m`, `238` steps, `151` tools, `1` `Session Transcript Analyst` subagent, `3` plan handoffs):** Mined the session handoff and timestamped `63m33s` capture map to cut `4` MP4 clips, promote `pc-game-bridge` to a public MIT repository, and ship PR `#46`.
+  - **WoW Region Chronicles Features (`24m`, `214` steps, `143` tools, `3` plan handoffs, `cloudflare` MCP):** Built the logout flow, email-invite admin console, and clickable herb/ore compendium backed by Cloudflare Workers + Durable Objects.
+  - **Daily Work Log, GoldFinder Discord Post & Quick Triage (`39m` across `5` sessions, `153` steps, `79` tools):** Harvested and published `2026-12-23`, drafted the GoldFinder community post, and cleared a Battle.net install-move snag.
+- **1 Claude CLI session (`8m` active time, `26` steps, `27` tool calls, `3` MCP calls):**
+  - **Streaming Workspace Phase-1 Setup:** Executed targeted streaming/broadcast configuration checks and toggles from the terminal alongside the OBS 33 desktop run.
+
+## Agy /learn & Engineering Takeaways
+
+- **Bypass Windows 11 Smart App Control (`0x800711C7`) and stripped Unity Mono via `PEReader` + `<NoStdLib>true</NoStdLib>` `UnityDoorstop`:** Loading unsigned Steam game assemblies with `Assembly.LoadFrom` triggers Smart App Control blocks, while `BepInEx.Preloader` crashes on stripped 32-bit Mono (`MissingMethodException: Module.GetPEKind`, plus missing `TcpListener`). Inspecting metadata with read-only `System.Reflection.PortableExecutable.PEReader`, implementing `Doorstop.Entrypoint.Start()` directly with `<NoStdLib>true</NoStdLib>`, and serving loopback HTTP on a raw `System.Net.Sockets.Socket` yields a `61 KB` zero-dependency telemetry endpoint.
+- **Fix OBS 33 "silent" Hybrid MP4 recordings with 3-track audio bitmasks (`7` and `5`) and `[COMP]` chrome-only framing:** OBS 33 Hybrid MP4 marks all `3` tracks `(default)`, and Windows 11 Media Player (`Video.UI`) plays **Track 3** by default—making recordings with mic routed only to Tracks `1, 2` sound silent when game audio pauses. Routing processed mic to Tracks `1, 2, 3` (bitmask `7`) and app/desktop audio to Tracks `1, 3` (bitmask `5`) while muting global duplicates preserves both an isolated voice stem (Track 2) and playable mixes (Tracks 1 & 3); separately, moving resizable desktop captures into a nested `[COMP]` scene with chrome-only cropping (`8/8/44/145–150`) and `OBS_BOUNDS_SCALE_OUTER` prevents resized windows from blanking out.
+- **Prevent Win32 `SendInput` drag aborts with a `120 px` deadzone and pre-click cursor resync:** Tight `50 px` cursor-delta aborts misfire during DPI-scaled multi-step drags. Raising `MOUSE_ABORT_DEADZONE_PX` to `120.0`, refreshing `last_cmd = _get_cursor_pos()` immediately before mouse-down in `cmd_drag_path`, and pairing an Alt-tap foreground assist (`VK_MENU`) eliminated input drops across 7 weeks of continuous play.
+- **Match *Mini Motorways* colors by `groupIndex` (never string label) and enforce the `HouseModel` + stub-erase invariants:** Telemetry maps both Red (`groupIndex: 0`) and Hot Pink (`groupIndex: 5`) to `"red"` and Mint Green (`groupIndex: 3`) to `"gray"`, so pathfinders must key on `groupIndex`. Furthermore, dragging a collector road across a `HouseModel` tile silently breaks the arterial behind it, and rotating a house onto a new road requires erasing its old 1-tile `drivewayCoords` stub first—while expanding the auto-collapsing bottom upgrade tray (`M13`) before placing any Motorway or Upgrade avoids accidental road clicks.
+- **Verify `auto_hookup` heuristics against `mixedColorComponents` immediately after every step:** Opportunistic short-hop road hookups (`newTiles <= 3`, zero rail/water crossings) speed up mid-game house linking, but in dense corridors they can accidentally bridge an adjacent color's arterial; running a post-hookup `mixedColorComponents` check and reverting non-empty taps keeps networks strictly segregated.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero `dependabot[bot]` alerts fired on `2026-12-24`; on private `wow-region-chronicles`, a collaborator opened and merged their first PR (`#1`, Elwynn Forest chapter) and issue `#2` (herb & ore compendium) closed cleanly.
+- **Queued next:** Launch **Mini Motorways London Classic Run #2** with all four Run #1 invariants baked into `pc-game-bridge` (chasing `5,861`), merge the pending `hono` Dependabot updates on `wow-addons` and private repos, and pick up post-holiday `wow-region-chronicles` and storage migration tasks.
