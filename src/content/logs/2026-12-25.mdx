@@ -1,0 +1,99 @@
+---
+title: "Storage Spaces RAID10 Migration, Workers D1 PWA & Headless Task Triage"
+date: "2026-12-25T20:00:00-06:00"
+summary: "Christmas Day infrastructure and shipping pass across 7 Agy Desktop sessions (118m active, 87.9% cache hit): retired the Marvell RAID card in favor of a 4-drive Storage Spaces RAID10 (F:) while preserving 301.7 GB of NVMe HuggingFace hardlinks (lifting C: to 860 GB free), shipped and Playwright-verified a PIN-gated Cloudflare Workers + D1 household PWA on kenhen.win, upgraded a secondary Z390 workstation to 32 GB DDR4-3000 + PCIe x4 NVMe + RTX 2070 SUPER, traced blank terminal popups to non-headless node.exe scheduled tasks, and merged the 2026-12-24 work log (#47)."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "cortex", "wow-addons", "kenhen-win"]
+tags: ["work-log", "storage-spaces", "raid10", "windows", "cloudflare-workers", "d1", "playwright", "wow-addons", "ai-agents"]
+skills_used: ["daily-work-log"]
+mcp_servers: ["chrome-devtools", "cortex", "trello"]
+metrics:
+  active_minutes: 118
+  sessions:
+    total: 7
+    agy_desktop: 7
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 21
+  agent_steps: 693
+  tool_calls:
+    total: 404
+    shell: 135
+    file_edits: 81
+    file_reads: 95
+    mcp: 13
+    web: 11
+  orchestration:
+    plan_handoffs: 9
+    subagents: 1
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 7079714
+    agy_cached: 51590481
+    agy_output: 352516
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 87.9
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 2
+    lines_added: 204
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-25"
+  - kind: "ok"
+    text: "7 agy-desktop · 118m · 404 tools · 87.9% cache · 2 commits (+204/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **Storage Spaces RAID10 Migration & `C:` NVMe Rebalance (`C:`, `F:`, `S:`, local ops):**
+  - Ran file-by-file parity checks across the legacy Marvell 9230 RAID (`F:`) and `D:` HDD, migrated final Cortex/Obsidian deltas onto `C:`, powered down to pull the Marvell controller card and `D:` drive, and wired all four `Intel DC S3610 400 GB` enterprise SSDs (`0–1%` wear, `0` uncorrected read errors) directly to motherboard SATA.
+  - Created a **4-drive Windows Storage Spaces RAID10** (`2-Way Mirror`, `2 Columns`, `741.98 GB` formatted as `F:\`), moved `377.87 GB` (`Media`, `tmp`, `cortex`) onto `F:` behind NTFS junctions, and kept `C:\AI\cache\huggingface` (`301.7 GB`, `HardLinks = 2`) on the `Samsung 9100 PRO` NVMe—lifting `C:` free space from `483.6 GB` (`26%`) to **`860.02 GB` (`46.2%`)**.
+  - Temporarily relaxed `assertNotOnCDrive()` across local `Cortex` scripts/tests during the `C:\cortex` staging window and re-locked the guard onto `F:\cortex` afterward (`56/56` core + `6/6` script tests passing).
+- **Private Cloudflare Workers + D1 Household PWA (`kenhen-win`, deployed):**
+  - Built and deployed a PIN-gated mobile-first household and garden PWA on **Cloudflare Workers + D1** (`cf` CLI `v1.4.0` + `@cloudflare/vite-plugin`), featuring `__Host-` `HttpOnly` session cookies, dual user/admin RBAC (`HTTP 403` enforced server-side), 1:1 Discord DM alerts, live `gemini-3.5-flash-lite` structured checks (with Workers AI fallback), and `noindex` privacy headers.
+  - Verified live across `390×844` mobile and `1280×800` desktop viewports with headless Edge Playwright UI QA (`7/7` unit tests passing, `0` horizontal overflow, `0` console/network errors).
+- **Secondary Workstation Hardware Cascade (`ASUS PRIME Z390-P` + `i7-9700K`):**
+  - Installed an additional `2 × 8 GB` `DDR4-3000` pair (`32 GB` dual-channel XMP at `1500.0 MHz`, `16-20-20-38 2T`, `MemOK! II` enabled), relocated the `WD_BLACK SN850X` NVMe from `M.2_2` (`x2`) to `M.2_1` (`PCIe 3.0 x4` @ `8.0 GT/s`), installed a hand-me-down **ZOTAC RTX 2070 SUPER**, and verified `33–34 °C` GPU idle thermals and `WHEA errors: 0` via CPU-Z.
+- **WoW Addon Symlinks & Scheduled Task Triage ([`wow-addons`](https://github.com/justadakaje/wow-addons), public / local ops):**
+  - Cleaned empty stub folders left by relocating WoW installs from `F:` to `C:` and ran `link-addons.ps1` across all 6 clients (including all `9` addons on `_forever_` build `1.60.1.71619`).
+  - Traced intermittent blank Windows Terminal focus-stealing popups during gaming and RDP sessions to three `Cortex` scheduled tasks executing bare `node.exe` under `<LogonType>InteractiveToken</LogonType>`.
+- **Musings of My Today (`musingsofmy.today`, [PR #47](https://github.com/justadakaje/musingsofmy.today/pull/47)):**
+  - Published the [2026-12-24 daily work log](https://musingsofmy.today/log/2026-12-24/) (`a40a065`, `+102/-0`) via the isolated `work-log-publisher` PR pipeline.
+
+## How I Used Agy & Claude
+
+- **7 Agy Desktop sessions (`118m` active time, `693` steps, `404` tool calls, `9` plan handoffs, `1` subagent, `1` compaction; `7,079,714` input / `51,590,481` cached / `352,516` output tokens, `87.9%` cache hit; MCP: `chrome-devtools`, `cortex`, `trello`; `0` Claude Desktop/CLI sessions):**
+  - **Private Workers + D1 Household PWA (`53m`, `359` steps, `228` tools, `4` plan handoffs, `1` `Live Browser QA Tester` subagent, `cortex` MCP):** Scaffolded, deployed, and verified the Cloudflare Workers + D1 PWA end-to-end, fixing a retired Gemini model `404` and a mobile tap-swallowing CSS Grid bug via headless Edge Playwright screenshots.
+  - **Storage Migration, RAID10 Rebuild & Z390 Upgrade (`50m`, `219` steps, `115` tools, `4` plan handoffs, `1` compaction, `trello` MCP):** Audited `F:`/`D:` parity, temporarily unlocked and re-locked `Cortex` path guards, provisioned the 4-drive Storage Spaces RAID10 pool, preserved NTFS hardlinks on `C:\AI\cache`, and verified the Z390 workstation cascade.
+  - **2026-12-24 Daily Work Log Publish (`9m`, `61` steps, `34` tools, `daily-work-log` skill):** Harvested Christmas Eve telemetry and squash-merged PR `#47`.
+  - **WoW Symlink Restore & Terminal Popup Triage (`6m` across `4` short sessions, `54` steps, `27` tools, `1` plan handoff, `chrome-devtools` MCP):** Re-established addon junctions across 6 game clients and isolated the `:30`-mark blank terminal popup root cause.
+
+## Agy /learn & Engineering Takeaways
+
+- **Never pair CSS `grid-area: 1 / 1` panel stacking with `hidden="until-found"` on tab UIs:** The `hidden="until-found"` attribute applies `content-visibility: hidden` rather than `display: none`, keeping the hidden panel's bounding box active in hit-testing. When all panels share `grid-area: 1 / 1`, an invisible later panel sits atop earlier tabs and swallows clicks, taps, and search input focus; switching to standard boolean `hidden` (`display: none`) with `overflow-x: clip` and `min-width: 0` containment restored all interactive targets at `390×844` with zero horizontal overflow.
+- **Inspect NTFS `HardLinks` before relocating AI model caches across drives:** `C:\AI\cache\huggingface` (`301.7 GB`) had `HardLinks = 2` shared directly with ComfyUI and `musubi` directories on `C:`. Moving `cache` to `F:` would have broken hardlinks—keeping blocks allocated on `C:` while duplicating `~150+ GB` onto `F:`. Keeping `C:\AI` and its HuggingFace cache together on NVMe while moving independent `Media`/`tmp`/`cortex` directories (`377.87 GB`) behind NTFS junctions freed the full `~376 GB` on `C:` (`483.6 GB` → `860.02 GB` free).
+- **Prefer a 4-drive Storage Spaces `2-Way Mirror` (`2 Columns`) over a split RAID1 + stripe on aging enterprise SSDs:** Even with `0–1%` NAND wear on `Intel DC S3610`s, 9–11-year-old SATA controller electronics carry single-drive failure risk. Configuring `2-Way Mirror` with `NumberOfColumns = 2` delivers ~1 GB/s dual-column throughput in one unified `741.98 GB` `F:\` pool while surviving any single drive failure—unlike a 2-drive stripe that loses everything on one dead disk.
+- **Wrap Scheduled Task `node.exe` commands in `conhost.exe --headless` to eliminate focus-stealing console windows:** Under Windows 11 with Windows Terminal as Default Terminal, `<LogonType>InteractiveToken</LogonType>` tasks calling bare `node.exe` (`CUI`) allocate a visible blank terminal window and pull focus out of fullscreen games or RDP. Wrapping invocations in `C:\Windows\System32\conhost.exe --headless "C:\Program Files\nodejs\node.exe" ...` (plus `windowsHide: true` on child `execFileSync` calls) keeps tasks silent; inspecting the XMLs also caught that re-registering tasks before migrating script defaults silently pointed them back at `F:\cortex`.
+- **Keep looser-timing DIMMs in primary `A2`/`B2` slots and check secondary `M.2` lane limits during PC cascades:** On an `ASUS PRIME Z390-P`, leaving the `16-20-20-38` DIMM pair in starred `A2`/`B2` slots allowed all four `DDR4-3000` sticks (`32 GB` dual-channel) to train cleanly at `1500.0 MHz` with `MemOK! II` enabled instead of dropping to JEDEC speeds, while moving the `WD_BLACK SN850X` from `M.2_2` (`max 2x`) to `M.2_1` (`PCIe 3.0 x4` @ `8.0 GT/s`) doubled its NVMe link bandwidth.
+- **Verify live Gemini model endpoints against new API keys before shipping:** End-to-end Worker verification caught an `HTTP 404` on `gemini-2.5-flash` for newly provisioned keys; updating to `gemini-3.5-flash-lite` (with Workers AI fallback) restored live structured responses immediately.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero `dependabot[bot]` or collaborator PR events fired on `2026-12-25`.
+- **Queued next:** Wrap the three `Cortex` scheduled tasks (`Cortex-Incremental-Sync`, `Cortex-Daily-Radar-Brief`, `Cortex-Nightly-SQLite-Backup`) in `conhost.exe --headless` with `C:\cortex` defaults, verify the secondary workstation's `240 Hz` Windows display setting, and merge the open `hono` Dependabot updates on `wow-addons`.
