@@ -1,0 +1,101 @@
+---
+title: "LootLedger 3D FrameXML Polish, Workers PWA v2.1, Cortex Headless Tasks & Inkling Check"
+date: "2026-12-26T20:00:00-06:00"
+summary: "Eight Agy Desktop sessions (88m active, 472 tools, 89.1% cache hit): polished LootLedger's Receipt scroll clipping, party-chat pipe escaping, CurseForge assets, and 3D beveled FrameXML themes; shipped v2.0–v2.1 of a private Cloudflare Workers + D1 household PWA (light-dark() toggle, <dialog> scrollbar fix, recipe scraping, Discord alerts, AES-GCM Kroger OAuth, and a Discord DM sidecar watcher); migrated Cortex's SQLite WAL store to C:\\cortex behind conhost.exe --headless tasks; verified local Inkling 2 Mini MCP independence; and merged the 2026-12-25 work log (#48)."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "cortex", "wow-addons", "kenhen-win"]
+tags: ["work-log", "wow-addons", "cortex", "windows", "cloudflare-workers", "d1", "oauth", "discord", "inkling", "ai-agents"]
+skills_used: ["daily-work-log", "gdrive"]
+mcp_servers: ["inkling", "wow-api"]
+metrics:
+  active_minutes: 88
+  sessions:
+    total: 8
+    agy_desktop: 8
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 17
+  agent_steps: 735
+  tool_calls:
+    total: 472
+    shell: 71
+    file_edits: 134
+    file_reads: 154
+    mcp: 6
+    web: 8
+  orchestration:
+    plan_handoffs: 11
+    subagents: 1
+    compactions: 1
+    learns: 0
+  tokens:
+    agy_input: 6555042
+    agy_cached: 53840143
+    agy_output: 438572
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 89.1
+  git:
+    commits: 1
+    bot_commits: 0
+    public_commits: 1
+    private_commits: 0
+    files_changed: 1
+    lines_added: 99
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-26"
+  - kind: "ok"
+    text: "8 agy-desktop · 88m · 472 tools · 89.1% cache · 1 commit (+99/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **`LootLedger` Addon Polish & CurseForge Prep ([`wow-addons`](https://github.com/justadakaje/wow-addons), local pre-push):**
+  - Fixed multiline Markdown export overflow in `Receipt.lua` by nesting `LootLedgerReceiptExportEditBox` inside a `UIPanelScrollFrameTemplate` `ScrollFrame` with `SetClipsChildren(true)`, expanded the modal (`578` → `596` px) to surface `Other Costs:` without `-0c` artifacts, and fixed `SendChatMessage(): Invalid escape code in chat message` on Party chat by introducing `SanitizeOutboundChatMessage()` (`|` → `/`, control-char stripping, `255`-byte cap) and stripping duplicate `[LootLedger]` prefixes on `To: Self`.
+  - Prepped local CurseForge launch assets (`256×256` `LootLedger-Logo.png`, `400×400` `LootLedger-Avatar-400x400.png`, `docs/curseforge/lootledger.md`, localized `.toc` categories) and upgraded both the `460×36` HUD strip and `484×596` Receipt modal to synchronized 3D beveled FrameXML themes (`gold` default, `buff` steel, and `objectives` banner via `/ll style`).
+- **Private Cloudflare Workers + D1 Household PWA (`kenhen-win`, deployed `v2.0` → `v2.1`):**
+  - Added a `light-dark()` theme toggle with `<meta name="color-scheme">` and zero-FOUC inline persistence, eliminated a desktop `<dialog>` double-scrollbar defect, shipped `1200×630` OpenGraph card + multi-format favicon/iOS icon assets, and added recipe search/import plus one-tap Discord dinner notifications.
+  - Built and Playwright-verified `v2.1` (`17/17` unit tests, `390×844` mobile QA): added a **Direct Kroger Pickup** integration (OAuth2 + catalog matching + `PUT /v1/cart/add` with AES-GCM encrypted refresh tokens in D1 and CSRF state verification), a zero-key **Rapid Pickup Stepper** fallback across local grocers, and a secondary optional Instacart list link.
+  - Wired an opt-in `ocm-dm-watcher` Antigravity sidecar (`20s` poll, 1Password in-memory `op-run.mjs` token) for plan-first triage and contextual thread replies over Discord DMs (left disabled until explicitly enabled).
+- **`Cortex` Headless Scheduled Tasks & `C:\cortex` Migration (`cortex`, local ops):**
+  - Re-registered all three Windows scheduled tasks (`Cortex-Incremental-Sync`, `Cortex-Nightly-SQLite-Backup`, `Cortex-Daily-Radar-Brief`) under `C:\Windows\System32\conhost.exe --headless` and added `windowsHide: true` to `execFileSync` subprocess calls, stopping `:30` blank Windows Terminal popups.
+  - Migrated `vault`, `briefs`, and `logs` (`robocopy`) plus an atomic SQLite `VACUUM INTO` snapshot (`811` docs, `1,691` chunks, `1,691` vectors, `752` timeline events, `0` mismatches, `WAL` verified) from `F:\cortex` to `C:\cortex`, updated `assertValidStoragePath` guards, passed `radar` (`8/8`) and `scheduled-tasks` (`6/6`) suites, and smoke-tested `Cortex-Daily-Radar-Brief` (`LastTaskResult: 0`).
+- **Local Stack & Cloud Offload Checks (local ops):**
+  - Verified the local `Inkling 2 Mini` `llama.cpp` MCP server (`http://127.0.0.1:9931`, `ctx_size: 65536`, post-`F:` → `C:\AI` migration) responds live (`"Yes, I’m online."`), confirming `Hermes` can be uninstalled cleanly without affecting `inkling`.
+  - Confirmed two-way Gemini Live **Voice mode** compatibility with `pc-game-bridge` co-op runs and mapped out a `/gdrive` Drive-mounted Google Colab workflow (`1,000–2,000` monthly AI Ultra CCUs) to move `Wan 2.2 14B` rendering onto `A100`/`H100` GPUs without `16 GB` VRAM PCIe offloading.
+- **Musings of My Today (`musingsofmy.today`, [PR #48](https://github.com/justadakaje/musingsofmy.today/pull/48)):**
+  - Published the [2026-12-25 daily work log](https://musingsofmy.today/log/2026-12-25/) (`22fde9f`, `+99/-0`) via the isolated `work-log-publisher` PR pipeline.
+
+## How I Used Agy & Claude
+
+- **8 Agy Desktop sessions (`88m` active time, `735` steps, `472` tool calls, `11` plan handoffs, `1` subagent, `1` compaction; `6,555,042` input / `53,840,143` cached / `438,572` output tokens, `89.1%` cache hit; skills: `daily-work-log`, `gdrive`; MCP: `inkling`, `wow-api`; `0` Claude Desktop/CLI sessions):**
+  - **Private Household PWA Iterations & DM Sidecar (`46m`, `341` steps, `225` tools, `5` plan handoffs, `1` compaction):** Delivered `dark-mode`, `<dialog>` layout fixes, recipe scraping, Discord alerts, OG/favicon assets, `v2.1` Kroger OAuth + AES-GCM D1 storage, and the `ocm-dm-watcher` sidecar with live Edge Playwright verification.
+  - **`LootLedger` Addon UI & Chat Fixes (`20m`, `183` steps, `119` tools, `5` plan handoffs, `1` `Warcraft Addon Icon Designer` subagent, `wow-api` MCP):** Resolved FrameXML overflow and Party-chat escape crashes from in-game screenshots, generated matching `256×256` / `400×400` addon icons, and shipped 3D beveled HUD/Receipt theming.
+  - **2026-12-25 Daily Work Log Publish (`9m`, `60` steps, `32` tools, `daily-work-log` skill):** Harvested Christmas Day telemetry and squash-merged PR `#48`.
+  - **`Cortex` Headless Tasks & `C:\cortex` Cutover (`8m`, `101` steps, `70` tools, `1` plan handoff):** Switched scheduled tasks to `conhost.exe --headless`, ran `VACUUM INTO` DB migration, and verified a live `Cortex-Daily-Radar-Brief` trigger.
+  - **Short Architecture & Tooling Checks (`4m` across `3` sessions + `1m` icon subagent, `50` steps, `26` tools, `gdrive` skill, `inkling` MCP):** Verified Voice mode co-op ergonomics, confirmed `Inkling` MCP independence from `Hermes`, and scoped AI Ultra Colab `/gdrive` notebooks.
+
+## Agy /learn & Engineering Takeaways
+
+- **Sanitize bare pipes (`|`) before `SendChatMessage` and wrap multiline FrameXML `EditBox`es in a `ScrollFrame`:** In World of Warcraft's chat API, `|` introduces UI escape sequences (`|c`, `|r`, `|H`, `||`), so `" | "` dividers inside `C_ChatInfo.SendChatMessage` throw `Invalid escape code in chat message` on `PARTY`/`GUILD`/`RAID` channels even when local `Print` succeeds; normalizing bare pipes to `/`, stripping ASCII control characters, and enforcing the `255`-byte cap prevents chat taint errors. On the UI side, a bare multiline `EditBox` auto-expands vertically past modal bounds, so wrapping it as the `ScrollChild` of a `UIPanelScrollFrameTemplate` `ScrollFrame` with `SetClipsChildren(true)` keeps long Markdown receipts cleanly contained.
+- **Delegate `<dialog>` scrolling to an inner flex child to prevent desktop double scrollbars:** Setting `max-height: 88dvh` plus a `1px` border on `<dialog>` while leaving default `overflow: auto` and also setting `max-height: 88dvh; overflow-y: auto` on an inner wrapper forces two adjacent scrollbars because the outer border steals `2px` from the `88dvh` child height. Putting `overflow: hidden` and `display: flex; flex-direction: column` on `.sheet[open]` while letting `.sheet-inner` own `flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain` collapses scrolling to one clean surface.
+- **Pair `conhost.exe --headless` + `windowsHide: true` with SQLite `VACUUM INTO` for silent Windows task migrations:** Wrapping Task Scheduler `node.exe` triggers in `C:\Windows\System32\conhost.exe --headless` stops Windows Terminal focus-stealing windows, and adding `windowsHide: true` to child `execFileSync` calls prevents nested CLI invocations from flashing consoles. When relocating a live WAL-mode SQLite database across volumes, `VACUUM INTO` writes an atomic, self-consistent single-file copy (`811` docs / `1,691` chunks, `0` mismatches) without stranding uncheckpointed `-wal` frames.
+- **Gate autonomous Discord DM sidecars with plan-first wakeups and structured prefix filters:** Polling a private Discord DM channel (`20s` interval) lets mobile feature requests trigger agent workflows, but routing new requests to a **plan-only** wakeup (`[OCM-PLAN]`) before accepting human replies with `6` messages of trailing thread context prevents unreviewed edits—and filtering out `[OCM-PLAN]` / `[OCM-SHIPPED]` / `[OCM-NOTE]` prefixes plus `404` deleted-message responses avoids self-reply loops.
+- **Pair AES-GCM encrypted D1 OAuth refresh tokens with a zero-key stepper fallback:** Encrypting user Kroger OAuth refresh tokens with AES-GCM inside D1 `app_settings` alongside CSRF state verification protects multi-user credentials in Cloudflare Workers, while shipping a zero-key rapid item-stepper fallback keeps pickup ordering usable immediately before external developer keys are provisioned.
+- **Verify local `llama.cpp` MCP independence explicitly after cross-drive migrations:** Running live `inkling_status` + `inkling_chat` probes against `http://127.0.0.1:9931` confirmed the `Inkling 2 Mini` GGUF preset (`ctx_size: 65536`) loaded directly from `C:\AI` in `14s` with zero dependency on `Hermes`, catching stale `F:` paths in secondary `LlamaApp` `.ini` files before uninstalling old agent tooling.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero `dependabot[bot]` or collaborator PR events fired on `2026-12-26`.
+- **Queued next:** Re-point Obsidian Desktop's vault path to `C:\cortex\vault`, enable the `ocm-dm-watcher` sidecar when ready for live DM triage, provision Kroger developer credentials via `op-run.mjs` for live `PUT /v1/cart/add` tests, and merge the open `hono` Dependabot updates on `wow-addons`.
