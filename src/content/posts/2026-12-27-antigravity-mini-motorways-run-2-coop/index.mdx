@@ -1,0 +1,139 @@
+---
+title: "Human + AI Co-Op Tripled Our Mini Motorways Score (803 → 2,479): Live Voice Mode, F8 Kill-Switch, and Fast-Forward Scrubbing"
+date: "2026-12-27T18:00:00-05:00"
+draft: false
+section: engineering
+categories: ["Technology", "AI", "Gaming", "Mini Motorways"]
+tags: ["Mini Motorways", "AI Agents", "MCP", "Gemini Live", "Unity", "Win32", "FFmpeg", "NVENC", "Antigravity", "YouTube"]
+short: "motorways-run2"
+description: "Why we built an agentic telemetry + Win32 MCP bridge instead of training a black-box RL model, what happened when we tested Gemini Live Voice Mode mid-game (F12→F8 kill-switch + honest pivot to chat co-op), how veteran co-op tactics tripled our London score from 803 to 2,479 (+209%), and how we compressed 3h 36m of AI thinking into a watchable scrubbed edit."
+cover:
+  src: "./cover.png"
+  alt: "Official Mini Motorways Happy New Year postcard for London Classic Run #2 showing 2,479 commuters, six motorways, two roundabouts, and five segregated color networks"
+  inline: false
+terminal:
+  - kind: prompt
+    text: "node cli.mjs status && node scripts/london-autopilot-step.mjs --speed 2x"
+  - kind: x
+    text: "F12 kill-switch hit Steam screenshot hotkey -> live remapped to F8"
+  - kind: ok
+    text: "Live F8 abort (<1 ms) + 120 px mouse handoff (152 px) + Voice -> Chat pivot @ 1h 10m"
+  - kind: ok
+    text: "Roundabout dual-Motorway hub (D8 FDH) · Inverted-Y · 4-way Red · 6 active Motorways"
+  - kind: ok
+    text: "London Classic Run #2: 803 -> 2,479 commuters (3.09x Run #1, +209%)"
+  - kind: x
+    text: "Dark Blue D1 [9,3] T-bone merge + 16-tile deadheading ended the run"
+---
+
+import clip1 from './clip-01-f8-kill-switch.mp4';
+import poster1 from './clip-01-f8-kill-switch-poster.jpg';
+import clip2 from './clip-02-roundabout-dual-motorway-839.mp4';
+import poster2 from './clip-02-roundabout-dual-motorway-839-poster.jpg';
+import clip3 from './clip-03-paused-hotspot-rescue-2341.mp4';
+import poster3 from './clip-03-paused-hotspot-rescue-2341-poster.jpg';
+import clip4 from './clip-04-dark-blue-ambush-2479.mp4';
+import poster4 from './clip-04-dark-blue-ambush-2479-poster.jpg';
+import happyNy from './london-2479-happy-ny.jpg';
+import darkMatte from './london-2479-dark-matte.jpg';
+import holidayCard from './london-2479-holly.jpg';
+import blooperF12 from './blooper-f12-01.jpg';
+
+In [Run #1](/2026/12/24/antigravity-plays-mini-motorways/), we gave Google Antigravity eyes and hands inside *Mini Motorways* using **[`pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge)** (MIT) and let it run London Classic Mode fully autonomously. It survived 75 days and finished at **`803` commuters**.
+
+Before Run #2, a sharp YouTube comment from `@fojtikv` asked the exact right engineering question: **why use an LLM agent with an MCP bridge instead of training a black-box reinforcement learning model?**
+
+The answer is **zero custom simulator**. Training RL requires wrapping a closed-source Unity game in a headless step loop for millions of episodes—and the resulting policy can't explain why it put a bridge across the Thames, nor can a human steer it mid-game. With **`pc-game-bridge`** reading live 32-bit Unity Mono telemetry over loopback HTTP, we can **play co-op together in real time**: I take the mouse for artistic roundabouts, call out strategies, pause whenever things get spicy, and iterate on the actual codebase in the middle of a run.
+
+That collaboration tripled our score: **`803` → `2,479` commuters (`3.09×`, `+209%`)** with **six active Motorways** and **two Roundabouts**.
+
+> **Scrubbed YouTube VOD (`1h 22m`, down from `3h 36m` raw) & 5 Vertical Shorts:** *(Prepped and staged for review — the `<YouTube id="..." />` embed will drop in right here once approved and published.)*
+
+---
+
+## 1. Testing Gemini Live Voice Mode — and Three Real-World Surprises
+
+We started Run #2 (`13:41 EST`) inside **Gemini Live Voice Mode** with headphones on and OBS 33 recording both voices alongside the game. Three honest engineering moments stood out immediately:
+
+### Surprise A: `F12` Was Steam's Screenshot Hotkey
+The moment I tapped `F12` to test our emergency kill-switch, Steam dutifully snapped a screenshot (`blooper-f12-01.jpg` below). We live-remapped the kill-switch in `driver/win32_driver.py` from `F12` to **`F8`** and re-tested it mid-erase (`0:35:14`):
+
+<Video src={clip1} poster={poster1} title="Live F8 kill-switch test dropping the mouse mid-erase">
+  <strong>Clip 1:</strong> Tapping <code>F8</code> mid-erase immediately threw <code>Error: Aborted by F8 kill-switch.</code>, released the mouse button, and halted the entire command chain with zero stray Steam screenshots.
+</Video>
+
+<Figure src={blooperF12} alt="Early-game London screenshot accidentally triggered by the old F12 kill-switch hitting Steam's default screenshot hotkey">
+  Evidence of the old <code>F12</code> collision: Steam saved two early-game screenshots before we moved the kill-switch to <code>F8</code>.
+</Figure>
+
+### Surprise B: Shared-Mouse Clash (*"Castle Boy"*)
+Our `120 px` physical mouse takeover abort worked cleanly at `152.0 px` (`0:41:22`), letting me jump in and reshape arterials anytime. Even so, talking *while* the agent queued multi-step drags produced our funniest moment of the run (`0:56:13`): *"No, no, no, no... Hang on. Stop! I had the red the way that it needs to be!"* Antigravity immediately rolled back the stray Yellow lines while leaving my Red layout untouched.
+
+### Surprise C: Honestly Pivoting Back to Chat Co-Op (`1h 10m`)
+Two-way Voice Mode is genuinely fun for hands-free steering, **but** combining spoken turn-taking with long planner pauses created awkward dead air that would be painful to watch. At **`1:10:34`**, I made the call to turn off Live Voice Mode and run the rest of the city in **chat-only co-op** with instant `Space`-pause handoffs. Pacing snapped right into focus.
+
+---
+
+## 2. The Co-Op Tactics That Tripled Run #1 (`803` → `2,479`)
+
+| Tactic | What It Solved | Key Milestone |
+| :--- | :--- | :--- |
+| **Herringbone / Spawn-Blocking Stubs** | Prevented destinations from spawning inside tight central pockets while keeping concrete banked. | `49` concrete banked (`W2–W3`) |
+| **1-Bridge River Thames Expressways** | Unmixed Green & Blue completely (`mixedColorComponents: []`) by routing left-most Blue houses across a single dedicated bridge. | Crossed `200` (`W5`) |
+| **Diagonal Roundabout Dual-Motorway Hub** | On Week 10, staged a **Roundabout** using diagonal intersections so **both Motorway #2 and Motorway #3** fed Round Green `D8` — keeping it *"FDH (fat, dumb, and happy)"* to the final bell! | **Passed Run #1's `803` (`952` @ `0.0s` overcrowding!)** |
+| **Symmetric Inverted-Y South Green** | Moved Motorway #1 to `[3,-7]` branching symmetrically to `D13` and `D16` (`4` dedicated houses each). | Crossed `1,000` (`W11`) |
+| **4-Way Red Split + Motorway #4** | Balanced all four Red destinations (`D0`, `D5`, `D6`, `D15`) to `0.0s` overcrowding and oriented new spawns immediately. | **`1,460` (`W13`)** |
+| **Motorway #5 + `W13` Eye Preview** | Saved SW Dark Blue `D17` (`24.0s → 0s`), repurposed Motorway #3 to `NC Blue D4`, and used the lower-right Eye icon to preview the board before picking upgrades. | **Doubled Run #1 (`1,609` @ `W13`)** |
+
+<Video src={clip2} poster={poster2} title="Passing Run #1's 803 record with the diagonal Roundabout dual-Motorway hub">
+  <strong>Clip 2:</strong> Crossing <strong>839 → 952</strong> with <code>0.0s</code> overcrowding across all 16 destinations right after the Week 10 diagonal Roundabout dual-Motorway hub came online.
+</Video>
+
+### Week 15: Paused 6-Motorway Triple Hot-Spot Rescue (`2,328` → `2,341`)
+By Week 15, three separate destinations screamed at once with **6 active Motorways** on the board. While paused at `2,328`, we rewired `13` Yellow houses onto **Motorway #6** for `D3`, cleaned up `NC Blue D4`, and reinforced `Blue Circle D1` — releasing a 10+ car Yellow wave the second we hit play:
+
+<Video src={clip3} poster={poster3} title="Paused 6-Motorway triple hot-spot rescue at Score 2,341">
+  <strong>Clip 3:</strong> Watching the 10-car Yellow flood pour off Motorway #6 into <code>D3</code> while <code>Blue Circle D1</code> ticks down from <code>38.5s → 36.9s</code>.
+</Video>
+
+---
+
+## 3. Finale Plot Twist & Honest Post-Mortem (`2,479`)
+
+At `2,366`, I typed: *"it's game-over! Yellow is going to collapse."* **Plot twist:** Yellow `D3` turned the corner and *dropped* (`46.7s → 45.3s`) as we crossed **`2,406` (`3×` Run #1)** and I squeezed in a last-ditch `x = 20` coastal spur for `NE Cyan`.
+
+Then **Dark Blue `D1 [10,4]`** ambushed us at **`2,479` commuters**:
+
+<Video src={clip4} poster={poster4} title="Final bell at 2,479 commuters — Dark Blue D1 ambush">
+  <strong>Clip 4:</strong> The final seconds before Game Over at <strong>2,479 commuters</strong> — Yellow survived, and Dark Blue <code>D1 [10,4]</code> topped out its 90-second timer.
+</Video>
+
+Looking at the clean **End-Game Steam Photo Mode** captures makes the exact root cause obvious:
+- **Ramp T-Bone + Deadheading at `[9,3]`:** Leaving the `3` old 16-tile Thames-road Blue houses connected to `[9,2] → [9,3]` forced `8` Dark Blue cars to stack bumper-to-bumper on Motorway #3 yielding at the exit tile. Snipping `[9,2]` so `D1` ran purely on Motorway #3 (and swinging those west houses north to `NC Blue D4`) would have cleared both timers.
+- **Untapped East Blue Boom (`[9..13, -5]`):** Six fresh Dark Blue houses spawned right above Motorway #5 in the final minute — one more Sunday upgrade would have blown past **`3,500+`**.
+
+<Figure src={happyNy} alt="Official Mini Motorways Happy New Year Photo Mode postcard for London Classic Run #2 showing 2,479 commuters">
+  Official <strong>Happy New Year</strong> Photo Mode postcard: <strong>2,479 commuters</strong> on London Classic Mode (<code>3.09×</code> Run #1's <code>803</code>).
+</Figure>
+
+<Figure src={darkMatte} alt="Clean borderless dark matte Steam screenshot of London 2,479 with 6 motorways and 2 roundabouts">
+  Clean matte end-game capture showing all 6 Motorways, both Roundabouts, and the <code>[9,3]</code> Dark Blue queue.
+</Figure>
+
+<Figure src={holidayCard} alt="Holiday holly-and-stars framed Steam screenshot of London 2,479">
+  Holiday holly-and-stars sequel frame matching Run #1's Christmas Eve <code>803</code> postcard.
+</Figure>
+
+---
+
+## 4. Turning a `3h 36m` Capture Into a Watchable Edit
+
+Because the agent paused to inspect telemetry and plan multi-step refactors between moves, the raw capture ran **`3:35:58` (`12,958.5s`, `6.51 GiB`)** — with **`2h 39m`** of silence on the isolated Shure MV7 mic stem (`0:a:1`).
+
+Rather than manually slicing hundreds of pauses in a timeline editor, we built a deterministic **telemetry + isolated-mic FFmpeg NVENC fast-forward scrubber**:
+1. **`silencedetect` on Track 2 (`Mic Only`)** + parsed **Gemini Live `talker_agent_context` timestamps** protect **100% of every spoken word at `1.0x` real time**.
+2. Active game-tool windows from `transcript.jsonl` scrub at **`6x · TRAFFIC & ROUTING`**.
+3. Paused AI thinking windows (`<= 40s`) scrub at **`12x · AI THINKING...`**; deep planning pauses (`> 40s`) scrub at **`20x · DEEP AI PLANNING...`**, each stamped with a translucent **cyber-glass Pillow RGBA pill** and soft low-passed `-18 dB` audio.
+4. Blackwell **`hevc_nvenc`** renders every chunk uniformly (`1920×1080`, `60 fps`, `-video_track_timescale 15360`) and concatenates with `-fflags +genpts` and a single clean AAC `192k` pass — **zero non-monotonic DTS errors**, compressing **`3h 36m` → `1h 22m` (`2.62×` shorter)** with **exact remapped YouTube chapters**.
+
+*Run #3 goal: keep `pc-game-bridge` sharp, bake in our new veteran playbook (zero ramp T-bones!), and push past `3,500` toward my `5,861` personal best. Drop by the [OrganizedChaos Discord](https://discord.gg/AkmBGKPVFQ) or follow [`justadakaje/pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge) on GitHub!*
