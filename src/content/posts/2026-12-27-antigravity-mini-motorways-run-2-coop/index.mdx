@@ -6,6 +6,7 @@ section: engineering
 categories: ["Technology", "AI", "Gaming", "Mini Motorways"]
 tags: ["Mini Motorways", "AI Agents", "MCP", "Gemini Live", "Unity", "Win32", "FFmpeg", "NVENC", "Antigravity", "YouTube"]
 short: "motorways-run2"
+discord_thread: "1586945779669672019"
 description: "Why we built an agentic telemetry + Win32 MCP bridge instead of training a black-box RL model, what happened when we tested Gemini Live Voice Mode mid-game (F12→F8 kill-switch + honest pivot to chat co-op), how veteran co-op tactics tripled our London score from 803 to 2,479 (+209%), and how we compressed 3h 36m of AI thinking into a watchable scrubbed edit."
 cover:
   src: "./cover.png"
@@ -48,7 +49,7 @@ The answer is **zero custom simulator**. Training RL requires wrapping a closed-
 That collaboration tripled our score: **`803` → `2,479` commuters (`3.09×`, `+209%`)** with **six active Motorways** and **two Roundabouts**.
 
 <YouTube id="GqO8oNPiQQc" title="Human + AI Co-Op Tripled Our Mini Motorways Score! (803 → 2,479) [41m Cut]">
-  <strong>41-minute Director's Cut</strong> (5.21× shorter than the 3h 36m raw capture, zero mid-sentence cuts). Prefer every single spoken word? Watch the <a href="https://youtu.be/xLATZ9GausM"><strong>1:22 Extended Scrubbed Cut</strong></a> or browse the 5 vertical Shorts: <a href="https://youtu.be/LdJ1BVew5lY">F8 Kill-Switch</a> · <a href="https://youtu.be/mS8K4VNwxTs">Red-Lane Clash</a> · <a href="https://youtu.be/O6u1zraEW1A">Passing 803</a> · <a href="https://youtu.be/ZE7HbymhEl4">6-Motorway Rescue</a> · <a href="https://youtu.be/J4sGjTYAvws">2,479 Finale</a>.
+  <strong>Cut B — 41-minute Director's Cut</strong> (5.21× shorter than the 3h 36m raw capture, zero mid-sentence cuts). We published <strong>both</strong> cuts live to compare retention: prefer every single spoken word? Jump down to the embedded <a href="#4-turning-a-3h-36m-capture-into-two-watchable-ab-cuts"><strong>1:22 Extended Scrubbed Cut</strong></a> (<a href="https://youtu.be/xLATZ9GausM">YouTube</a>) or browse the 5 vertical Shorts: <a href="https://youtu.be/LdJ1BVew5lY">F8 Kill-Switch</a> · <a href="https://youtu.be/mS8K4VNwxTs">Red-Lane Clash</a> · <a href="https://youtu.be/O6u1zraEW1A">Passing 803</a> · <a href="https://youtu.be/ZE7HbymhEl4">6-Motorway Rescue</a> · <a href="https://youtu.be/J4sGjTYAvws">2,479 Finale</a>.
 </YouTube>
 
 ---
@@ -128,14 +129,21 @@ Looking at the clean **End-Game Steam Photo Mode** captures makes the exact root
 
 ---
 
-## 4. Turning a `3h 36m` Capture Into a Watchable Edit
+## 4. Turning a `3h 36m` Capture Into Two Watchable A/B Cuts
 
 Because the agent paused to inspect telemetry and plan multi-step refactors between moves, the raw capture ran **`3:35:58` (`12,958.5s`, `6.51 GiB`)** — with **`2h 39m`** of silence on the isolated Shure MV7 mic stem (`0:a:1`).
 
-Rather than manually slicing hundreds of pauses in a timeline editor, we built a deterministic **telemetry + isolated-mic FFmpeg NVENC fast-forward scrubber**:
-1. **`silencedetect` on Track 2 (`Mic Only`)** + parsed **Gemini Live `talker_agent_context` timestamps** protect **100% of every spoken word at `1.0x` real time**.
-2. Active game-tool windows from `transcript.jsonl` scrub at **`6x · TRAFFIC & ROUTING`**.
-3. Paused AI thinking windows (`<= 40s`) scrub at **`12x · AI THINKING...`**; deep planning pauses (`> 40s`) scrub at **`20x · DEEP AI PLANNING...`**, each stamped with a translucent **cyber-glass Pillow RGBA pill** and soft low-passed `-18 dB` audio.
-4. Blackwell **`hevc_nvenc`** renders every chunk uniformly (`1920×1080`, `60 fps`, `-video_track_timescale 15360`) and concatenates with `-fflags +genpts` and a single clean AAC `192k` pass — **zero non-monotonic DTS errors**, compressing **`3h 36m` → `1h 22m` (`2.62×` shorter)** with **exact remapped YouTube chapters**.
+Rather than manually slicing hundreds of pauses in a timeline editor, we built a deterministic **telemetry + isolated-mic FFmpeg NVENC fast-forward scrubber** and rendered two cuts live for A/B comparison:
+- **Cut A (`1h 22m` Extended Scrubbed Cut):** keeps 100% of spoken words at `1.0x` real time with `6x/12x/20x` scrub pills (`2.62×` shorter).
+- **Cut B (`41m` Director's Cut, embedded above):** keeps all 20 story beats with utterance-clean `1.0x` cuts and `14x/24x/36x` scrub pills (`5.21×` shorter).
+
+1. **`silencedetect` on Track 2 (`Mic Only`)** + parsed **Gemini Live `talker_agent_context` timestamps** protect spoken commentary at `1.0x` real time.
+2. Active game-tool windows from `transcript.jsonl` scrub with **`TRAFFIC & ROUTING`** badges (`6x` in Cut A / `14x` in Cut B).
+3. Paused AI thinking windows (`<= 40s`) scrub with **`AI THINKING...`** (`12x` / `24x`); deep planning pauses (`> 40s`) scrub with **`DEEP AI PLANNING...`** (`20x` / `36x`), each stamped with a translucent **cyber-glass Pillow RGBA pill** and soft low-passed `-18 dB` audio.
+4. Blackwell **`hevc_nvenc`** renders every chunk uniformly (`1920×1080`, `60 fps`, `-video_track_timescale 15360`) and concatenates with `-fflags +genpts` and a single clean AAC `192k` pass — **zero non-monotonic DTS errors**, with **exact remapped YouTube chapters** for both cuts.
+
+<YouTube id="xLATZ9GausM" title="Antigravity + Human Co-Op Plays Mini Motorways — Run #2 (803 → 2,479!) [1:22 Extended Scrubbed Cut]">
+  <strong>Cut A — 1:22:29 Extended Scrubbed Cut:</strong> every single spoken word preserved at <code>1.0x</code> real time, with <code>6x / 12x / 20x</code> cyber-glass scrub pills across silent routing and AI planning pauses.
+</YouTube>
 
 *Run #3 goal: keep `pc-game-bridge` sharp, bake in our new veteran playbook (zero ramp T-bones!), and push past `3,500` toward my `5,861` personal best. Drop by the [OrganizedChaos Discord](https://discord.gg/AkmBGKPVFQ) or follow [`justadakaje/pc-game-bridge`](https://github.com/justadakaje/pc-game-bridge) on GitHub!*
