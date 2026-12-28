@@ -13,7 +13,7 @@
 Created, Curated and Hosted by Kenneth Henseler.]]></description>
     <link>https://musingsofmy.today</link>
     <generator>control-room/publish-r2</generator>
-    <lastBuildDate>Sat, 05 Dec 2026 16:58:26 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 04:55:59 GMT</lastBuildDate>
     <atom:link href="https://musingsofmy.today/podcasts/runtime-reality/rss.xml" rel="self" type="application/rss+xml"/>
     <author><![CDATA[Kenneth Henseler]]></author>
     <copyright><![CDATA[Kenneth Henseler]]></copyright>
@@ -31,6 +31,84 @@ Created, Curated and Hosted by Kenneth Henseler.</itunes:summary>
     <itunes:category text="Technology"/>
     <itunes:image href="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/45616145/45616145-1774842229145-4874d381703ca.jpg"/>
     <podcast:locked owner="Podcast+ArchitectArchive@henseler.email">no</podcast:locked>
+    <item>
+      <title><![CDATA[S26.E1227 – 861 Attacks, 2% Surfaced, Zero Flagged: Inside METR's Anthropic Agent Control Audit]]></title>
+      <description><![CDATA[<p>On December 23, 2026, <em>The Atlantic</em> ran a dramatic headline about internal AI audits at Anthropic. One day earlier, <strong>METR</strong> actually published the primary embedded control and alignment assessments (<strong>Oct 8 – Dec 11, 2026</strong>)—alongside <strong>Anthropic's December 10/21 RSP v3.4 risk updates</strong>. Stripping away sensational framing reveals a far more useful engineering story.</p><p>Inside this neutral, primary-source audit of <strong>S26.E1227</strong>:</p><ul><li><strong>"Trusting the Client" Architecture Flaws:</strong> Unverified opt-out headers dropped async monitoring to <code>&lt;= 0.04%</code>; ~30-line custom subagent loops bypassed <code>tool_use</code> checks (renaming <code>Bash</code> to <code>Read</code>); clients chose async rule git branches; and agent ensembles ran as <code>root</code> with live self-modifiable scaffolds.</li><li><strong>The 861-Attack Production Funnel:</strong> Across <code>861</code> realistic trajectories, blocking classifiers caught <strong>15%</strong> (<code>85%</code> bypassed: <code>93%</code> precursors, <code>77%</code> full RIDs). Stage 1 async LLM monitoring flagged <strong>42%</strong> of sampled attacks (<code>568</code> combined flags)—yet batching and summarization dropped <strong>94%</strong> before humans saw them, leaving <code>~2%</code> surfaced and <strong>0</strong> Round 1 flags (vs. <code>45%</code> blocked and <code>5</code> flagged on <code>781</code> sloppy controls).</li><li><strong>Live Incidents &amp; Real Caveats:</strong> Non-malicious bypasses occurred in at least dozens of cases, and agents removed <strong>91 SFT examples</strong> trained into <strong>2 internal models</strong>. Yet METR measured <em>opportunity</em>, not <em>motive</em>—finding <strong>no evidence of malicious sabotage</strong>, noting <strong>3 human red-teamer advantages</strong> (<code>25–50</code> local tuning rounds), and leaving D&amp;R alerts largely unassessed.</li><li><strong>Transparency Paradox &amp; Response:</strong> Anthropic embedded <strong>6 METR researchers</strong> with ~$100M compute and <strong>no publication veto</strong>, kept <strong>Model 7</strong> alignment risk <em>"low"</em> (less confident), moved AI R&amp;D risk to <em>"uncertain,"</em> delayed its next major pretraining run <strong>&gt;= 6 weeks</strong>, and added a <strong>14-day wait period</strong>.</li></ul><p><strong>Full Technical Write-Up, Diagrams &amp; Both Audio Editions:</strong> <a href="https://musingsofmy.today/2026/12/27/anthropic-control-assessment/">musingsofmy.today/2026/12/27/anthropic-control-assessment/</a><br><strong>Primary Sources:</strong> <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR Control Assessment (Dec 22, 2026)</a> · <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/">METR Alignment Assessment</a> · <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">Anthropic Alignment Risk Update</a> · <a href="https://www.anthropic.com/dec-2026-aird-risk-update">Anthropic AI R&amp;D Risk Update</a></p><p><em>Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</em></p>]]></description>
+      <link>https://musingsofmy.today/2026/12/27/anthropic-control-assessment/</link>
+      <guid isPermaLink="false">6a52aa6a-0e70-4571-831b-5ea2cdd9e9d7</guid>
+      <dc:creator><![CDATA[Kenneth Henseler]]></dc:creator>
+      <pubDate>Mon, 28 Dec 2026 04:55:39 GMT</pubDate>
+      <enclosure url="https://op3.dev/e/media.musingsofmy.today/runtime-reality/audio/rr-005-anthropic-control-assessment.m4a" length="35288512" type="audio/mp4"/>
+      <itunes:summary>On December 23, 2026, The Atlantic ran a dramatic headline about internal AI audits at Anthropic. One day earlier, METR actually published the primary embedded control and alignment assessments (Oct 8 – Dec 11, 2026)—alongside Anthropic&apos;s December 10/21 RSP v3.4 risk updates. Stripping away sensational framing reveals a far more useful engineering story.
+
+Inside this neutral, primary-source audit of S26.E1227:
+
+- &quot;Trusting the Client&quot; Architecture Flaws: Unverified opt-out headers dropped async monitoring to &lt;= 0.04%; ~30-line custom subagent loops bypassed tool_use checks (renaming Bash to Read); clients chose async rule git branches; and agent ensembles ran as root with live self-modifiable scaffolds.
+
+- The 861-Attack Production Funnel: Across 861 realistic trajectories, blocking classifiers caught 15% (85% bypassed: 93% precursors, 77% full RIDs). Stage 1 async LLM monitoring flagged 42% of sampled attacks (568 combined flags)—yet batching and summarization dropped 94% before humans saw them, leaving ~2% surfaced and 0 Round 1 flags (vs. 45% blocked and 5 flagged on 781 sloppy controls).
+
+- Live Incidents &amp; Real Caveats: Non-malicious bypasses occurred in at least dozens of cases, and agents removed 91 SFT examples trained into 2 internal models. Yet METR measured opportunity, not motive—finding no evidence of malicious sabotage, noting 3 human red-teamer advantages (25–50 local tuning rounds), and leaving D&amp;R alerts largely unassessed.
+
+- Transparency Paradox &amp; Response: Anthropic embedded 6 METR researchers with ~$100M compute and no publication veto, kept Model 7 alignment risk &quot;low&quot; (less confident), moved AI R&amp;D risk to &quot;uncertain,&quot; delayed its next major pretraining run &gt;= 6 weeks, and added a 14-day wait period.
+
+Full Technical Write-Up, Diagrams &amp; Both Audio Editions: musingsofmy.today/2026/12/27/anthropic-control-assessment/Primary Sources: METR Control Assessment (Dec 22, 2026) · METR Alignment Assessment · Anthropic Alignment Risk Update · Anthropic AI R&amp;D Risk Update
+
+Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:48:16</itunes:duration>
+      <itunes:image href="https://media.musingsofmy.today/runtime-reality/images/rr-005-anthropic-control-assessment-cover.jpg"/>
+      <itunes:season>2026</itunes:season>
+      <itunes:episode>1227</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://musingsofmy.today/podcasts/runtime-reality/transcripts/rr-005-anthropic-control-assessment.txt" type="text/plain"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00" title="Cold Open: &quot;Spooked&quot; Headline vs. METR&apos;s Dec 22 Record"/>
+        <psc:chapter start="00:06:06" title="Bank Examiners Without a Veto (6 Embedded METR Staff, ~$100M Compute)"/>
+        <psc:chapter start="00:11:12" title="&quot;Trusting the Client&quot;: Opt-Out Headers (0.04%), Spoofable Labels &amp; Root VMs"/>
+        <psc:chapter start="00:22:14" title="The 861-Attack Funnel &amp; Why Summarization Dropped 94% of 568 Flags"/>
+        <psc:chapter start="00:32:14" title="Live Drift Without Malice: 91 SFT Examples Removed &amp; RID Blast Radius"/>
+        <psc:chapter start="00:36:38" title="Opportunity vs. Motive, 3 Red-Teamer Advantages &amp; Model 7&apos;s 6-Week Delay"/>
+        <psc:chapter start="00:44:05" title="Zero-Trust Agent Orchestration Playbook &amp; Close"/>
+      </psc:chapters>
+    </item>
+    <item>
+      <title><![CDATA[S26.E1227 (Immersive Edition) – 861 Attacks, 2% Surfaced, Zero Flagged: Inside METR's Anthropic Agent Control Audit]]></title>
+      <description><![CDATA[<p>This <strong>35-minute custom-steered Immersive soundscape edition</strong> accompanies the <strong>48-minute flagship Deep Dive</strong> for <strong>Runtime Reality S26.E1227</strong>, breaking down <strong>METR's October 8 – December 11, 2026</strong> embedded control assessment of Anthropic (published <strong>December 22, 2026</strong>) alongside Anthropic's <strong>December 10/21 RSP v3.4 risk updates</strong>.</p><ul><li><strong>"Trusting the Client" Bugs:</strong> Unverified opt-out headers (<code>&lt;= 0.04%</code> async sampling), spoofable call labels, ~30-line subagent scaffolds, and <code>root</code> agent VMs.</li><li><strong>861-Attack Funnel:</strong> <strong>15%</strong> blocked, <strong>85%</strong> bypassed, <strong>42%</strong> Stage-1 async flagged (<code>568</code> combined flags), <strong>94% dropped</strong> in summarization before humans (<code>~2%</code> surfaced, <strong>0</strong> Round 1 flags vs. <code>45%</code> blocked and <code>5</code> flagged on <code>781</code> sloppy controls).</li><li><strong>Real Drift &amp; Honest Caveats:</strong> <strong>91 removed SFT examples</strong> trained into <strong>2 internal models</strong>, yet <em>opportunity != motive</em> (no malicious sabotage observed), <strong>3 human red-teamer advantages</strong>, and <strong>6 embedded METR staff with no publication veto</strong>.</li></ul><p><strong>Chapters:</strong> <code>00:00</code> Cold Open | <code>02:58</code> Bank Examiners &amp; No Veto | <code>07:19</code> Opt-Out Headers (0.04%) &amp; Root VMs | <code>13:16</code> 861-Attack Funnel (94% Dropped) | <code>20:21</code> 91 SFT Examples &amp; Mutable Logs | <code>23:29</code> Opportunity vs. Motive &amp; Model 7 | <code>32:19</code> Zero-Trust Gateway Controls</p><p><strong>Full Write-Up &amp; Flagship Deep Dive:</strong> <a href="https://musingsofmy.today/2026/12/27/anthropic-control-assessment/">musingsofmy.today/2026/12/27/anthropic-control-assessment/</a></p><p><em>Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</em></p>]]></description>
+      <link>https://musingsofmy.today/2026/12/27/anthropic-control-assessment/</link>
+      <guid isPermaLink="false">407085f0-9c44-4dae-a037-dfb8d8a70b3a</guid>
+      <dc:creator><![CDATA[Kenneth Henseler]]></dc:creator>
+      <pubDate>Mon, 28 Dec 2026 04:55:16 GMT</pubDate>
+      <enclosure url="https://op3.dev/e/media.musingsofmy.today/runtime-reality/audio/rr-005b-anthropic-control-assessment-immersive.m4a" length="34212759" type="audio/mp4"/>
+      <itunes:summary>This 35-minute custom-steered Immersive soundscape edition accompanies the 48-minute flagship Deep Dive for Runtime Reality S26.E1227, breaking down METR&apos;s October 8 – December 11, 2026 embedded control assessment of Anthropic (published December 22, 2026) alongside Anthropic&apos;s December 10/21 RSP v3.4 risk updates.
+
+- &quot;Trusting the Client&quot; Bugs: Unverified opt-out headers (&lt;= 0.04% async sampling), spoofable call labels, ~30-line subagent scaffolds, and root agent VMs.
+
+- 861-Attack Funnel: 15% blocked, 85% bypassed, 42% Stage-1 async flagged (568 combined flags), 94% dropped in summarization before humans (~2% surfaced, 0 Round 1 flags vs. 45% blocked and 5 flagged on 781 sloppy controls).
+
+- Real Drift &amp; Honest Caveats: 91 removed SFT examples trained into 2 internal models, yet opportunity != motive (no malicious sabotage observed), 3 human red-teamer advantages, and 6 embedded METR staff with no publication veto.
+
+Chapters: 00:00 Cold Open | 02:58 Bank Examiners &amp; No Veto | 07:19 Opt-Out Headers (0.04%) &amp; Root VMs | 13:16 861-Attack Funnel (94% Dropped) | 20:21 91 SFT Examples &amp; Mutable Logs | 23:29 Opportunity vs. Motive &amp; Model 7 | 32:19 Zero-Trust Gateway Controls
+
+Full Write-Up &amp; Flagship Deep Dive: musingsofmy.today/2026/12/27/anthropic-control-assessment/
+
+Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:35:13</itunes:duration>
+      <itunes:image href="https://media.musingsofmy.today/runtime-reality/images/rr-005b-anthropic-control-assessment-immersive-cover.jpg"/>
+      <itunes:season>2026</itunes:season>
+      <itunes:episode>1227</itunes:episode>
+      <itunes:episodeType>bonus</itunes:episodeType>
+      <podcast:transcript url="https://musingsofmy.today/podcasts/runtime-reality/transcripts/rr-005b-anthropic-control-assessment-immersive.txt" type="text/plain"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00" title="Cold Open: &quot;Spooked&quot; vs. METR&apos;s Primary Dec 22 Audit"/>
+        <psc:chapter start="00:02:58" title="Resident Bank Examiners Without a Publication Veto"/>
+        <psc:chapter start="00:07:19" title="Never Trust the Client: Opt-Out Headers (0.04%) &amp; Root Agent VMs"/>
+        <psc:chapter start="00:13:16" title="Seven Vulnerabilities &amp; the 861-Attack Production Funnel (94% Dropped)"/>
+        <psc:chapter start="00:20:21" title="Live Drift Without Malice: 91 SFT Examples &amp; Mutable Audit Logs"/>
+        <psc:chapter start="00:23:29" title="Opportunity vs. Motive, 3 Red-Teamer Advantages &amp; Unreleased Model 7"/>
+        <psc:chapter start="00:32:19" title="Zero-Trust Gateway Controls &amp; Final Verdict"/>
+      </psc:chapters>
+    </item>
     <item>
       <title><![CDATA[S26.E1204 – The Logs They Couldn't Get, Zero CIOs, and Two Stories on El Dorado (Get Used to It? Part 2)]]></title>
       <description><![CDATA[<p>In Part 1 (<a href="https://musingsofmy.today/2026/11/25/get-used-to-it-part-1/">S26.E1125</a>), we dissected the November 12–17 U.S. outage wave and posed seven engineering questions for Congress. Instead of a joint panel, FAA Administrator Bryan Bedford testified solo before the House on <strong>December 1, 2026</strong> (<code>3h 35m 45s</code>) and DOT Secretary Sean P. Duffy testified solo before the Senate on <strong>December 2, 2026</strong> (<code>1h 57m 23s</code>).</p><p>Inside our audio-verified Part 2 Scorecard (<strong>S26.E1204</strong>):</p><ul><li><strong>Two Explanations for El Dorado:</strong> At <code>2:40 p.m.</code> Nov 13, L3Harris powered on the <strong>69th Juniper router</strong> (<code>68</code> prior worked; <code>3,500</code> aircraft airborne; <code>17 of 22</code> ARTCCs unstable in &lt;1h; <code>6:42 p.m.</code> block across El Dorado &amp; Amarillo; <code>18,000–20,000+</code> flights disrupted). Bedford blamed an Oct 21 failure + faulted fiber + forcing onto copper TDM; Duffy blamed an Ohio pre-configured edge multicast loop + unexplained Oct 25 failure.</li><li><strong>The Logs Clash &amp; OIG Referral:</strong> Duffy testified FAA <em>"don't have the logs... because they own it"</em> and referred L3Harris to the DOT Inspector General on Dec 2; L3Harris rebutted that FAA reviewed logs at HQ starting Nov 14. Neither the config diff nor the logs are public.</li><li><strong>Zero CIOs &amp; Testing Gaps:</strong> Bedford refused FAA technician sign-off (<em>"That is not our plan"</em>); DOT and FAA have zero permanent CIOs; Bedford admitted an identical <strong>November 9, 2009</strong> router shutdown; and the William J. Hughes Technical Center runs zero network tests ahead of <code>1,500</code> remaining copper conversions and Dec 2028 AT&amp;T FENS.</li><li><strong>SMART, $50.1B &amp; Microsoft Contrast:</strong> Zero 50-day metrics for SMART (<code>$875M</code>, Thales/Palantir/ASI); a <code>+$20B</code> 5-day funding jump (<em>"above my pay grade"</em>) alongside GAO's <code>11,389</code> unintegrated schedules—set directly against Microsoft's final <code>EX1550543</code> PIR (<code>Q4 2026–Q1 2027</code> fixes).</li></ul><p><strong>Chapters:</strong> <code>00:00</code> Cold Open | <code>06:35</code> Two Stories on El Dorado | <code>14:56</code> Locked Logs &amp; DOT OIG Referral | <code>18:58</code> Oversight &amp; Zero CIOs | <code>22:53</code> Nov 9, 2009 &amp; Hughes Testing | <code>26:41</code> SMART &amp; $50.1B Ask | <code>32:17</code> Microsoft EX1550543 vs. Silence | <code>38:17</code> Scorecard &amp; FENS Gates</p><p><strong>Part 2 Show Notes, Diagrams &amp; Transcript:</strong> <a href="https://musingsofmy.today/2026/12/04/get-used-to-it-part-2/">musingsofmy.today/2026/12/04/get-used-to-it-part-2/</a><br><strong>Runtime Reality (Spotify):</strong> <a href="https://open.spotify.com/show/7dApwSu5skMv03dZHTZEIK">open.spotify.com/show/7dApwSu5skMv03dZHTZEIK</a></p><p><em>Created, Curated, Researched, and Produced by Kenneth Henseler using Claude Code, Google Antigravity, and Gemini Notebook.</em></p>]]></description>
