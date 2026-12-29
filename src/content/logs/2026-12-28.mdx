@@ -1,0 +1,102 @@
+---
+title: "Antigravity Meta-Harness Hooks, Plaintext Cred Cleanup, agy-doctor & Heartache Concept Pitch"
+date: "2026-12-28T20:00:00-06:00"
+summary: "Ten Agy Desktop sessions (67m active, 487 steps, 285 tools, 88.3% cache hit, 1 /learn, 0 commits): built Phase 1–3 of a personal Antigravity meta-harness (PreToolUse/PostToolUse hooks with .killswitch, plaintext credential removal, agy-doctor --strict, cross-harness skill-audit + golden evals, and cortex 7 AM Personal Ops & Friction telemetry); codified clean-room, SMB junction, and stuck-handoff rules via /learn; locked the C -> B -> A concept arc and 28-plate dataset for Heartache; pulled the weekly Cloudflare Web Analytics digest; and hit a Windows Application Control block on pagefind_extended.exe during the 2026-12-27 publish gate."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "cortex", "livestream-production", "skill-audit", "SkyAlertsApp"]
+tags: ["work-log", "ai-agents", "hooks", "security", "1password", "windows", "cortex", "cloudflare", "video", "ilya", "dependabot"]
+skills_used: ["daily-work-log", "sovereign-music-video"]
+mcp_servers: ["cloudflare"]
+metrics:
+  active_minutes: 67
+  sessions:
+    total: 10
+    agy_desktop: 10
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 15
+  agent_steps: 487
+  tool_calls:
+    total: 285
+    shell: 86
+    file_edits: 39
+    file_reads: 69
+    mcp: 3
+    web: 9
+  orchestration:
+    plan_handoffs: 7
+    subagents: 6
+    compactions: 0
+    learns: 1
+  tokens:
+    agy_input: 3114261
+    agy_cached: 23457648
+    agy_output: 238781
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 88.3
+  git:
+    commits: 0
+    bot_commits: 0
+    public_commits: 0
+    private_commits: 0
+    files_changed: 0
+    lines_added: 0
+    lines_deleted: 0
+  github:
+    prs_merged: 0
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "rule"
+    scope: "global GEMINI.md (§1, §3, §5)"
+    summary: "Added Work vs. Personal Clean-Room Boundary (narrowed SMB junctions + scrubbed cross-workspace IDs), SMB-safe NTFS junction + Git 2.24 workarounds for paths with spaces, and the 5-part Deterministic Stuck-Handoff Contract."
+  - kind: "skill"
+    scope: "global agy-doctor"
+    summary: "Created the on-demand agy-doctor hygiene skill and deterministic doctor.mjs checker auditing 24 KB rule budgets, legacy plaintext credentials, hooks.json/.killswitch state, skill trigger truncation, and broken MCP/skills.json paths."
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Updated 3 open dependency PRs on private SkyAlertsApp (#107 actions group, #108 npm-minor-patch group, #110 python-minor-patch group)."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-28"
+  - kind: "ok"
+    text: "10 agy-desktop · 67m · 285 tools · 88.3% cache · 1 /learn · 0 commits"
+---
+
+## Shipped & Touched
+
+- **Personal Antigravity Meta-Harness & Credential Cleanup (`~/.gemini/config/`, `livestream-production`, `skill-audit`, `cortex`, uncommitted WIP for review):**
+  - **Phase 1 — Lifecycle Hooks & Legacy Plaintext Removal:** Deleted three legacy plaintext credential JSON files from `~/.gemini/config/` (`eklipse_credentials.json`, `spotify_credentials.json`, `twitch_credentials.json`) after verifying 1Password coverage, and stripped plaintext disk-write fallbacks from `spotify/spotify-daemon.mjs` and `spotify/spotify-auth.mjs` in `livestream-production`. Wired `hooks.json` with `PreToolUse` (`pre-tool-guard.mjs`, `timeout: 10`) and `PostToolUse` (`post-tool-telemetry.mjs`, `timeout: 10`) emitting secret-scrubbed JSONL telemetry to `C:\cortex\logs\agy-hooks-YYYY-MM-DD.jsonl`, enforcing `.killswitch` instant-deny, hard `deny` rules (unsafe soft-reset rebases, ADC login, bare `op`, recursive junction deletes, plaintext credential writes), and `force_ask` confirmation gates (`gh pr merge`, deploys, external publish scripts, `cmd /c rmdir`), passing `5/5` tests in `pre-tool-guard.test.mjs`.
+  - **Phase 2 — `agy-doctor`, Cross-Harness `skill-audit` & Golden Eval Bakeoff:** Created the on-demand `agy-doctor` skill (`SKILL.md` + `scripts/doctor.mjs`), passing `agy-doctor --strict` (`PASS=8 WARN=1 FAIL=0`, flagging `12` older skills needing trigger phrasing in the first `100` characters). Extended `skill-audit` (`discover.js`, `audit.js`) with `--harness claude|antigravity|all` and added a zero-dependency golden eval & model bakeoff runner (`evals/run-eval.mjs` → `latest-scorecard.html`, `4/4` passing).
+  - **Phase 3 — `cortex` Personal Ops & Friction Spine:** Added `radar/src/ops-telemetry.ts` and `## 8. Personal Ops & Friction (Antigravity + Storage)` in `radar/src/brief.ts` to surface 7-day hook blocks, recurring error clusters (`>= 2x`), and `StorageWatchdog` health in the 7 AM Radar Brief (`10/10` tests passing).
+- **`Heartache` (`iloveyouall`) `8K` Concept Pitch & Unified `ilya_studio_v2` Dataset (`sovereign-music-video`, local + Drive `#45`):**
+  - Staged `Heartache` (`120.000 BPM`, `6:14.625`), generated `3` sequential `16:9` stop-motion concept plates (**Pitch A** *Ember Mosaic Cathedral*, **Pitch B** *Midnight Windowpane Rain*, **Pitch C** *Amber Dancefloor After Closing*), locked the hybrid **`C → B → A`** narrative arc (`ILYA` calling for the Black Felt Cat companion), shared Drive `#45` and the 3-up concept sheet in `#ilya-studio`, and synced `STUDIO_STATE.md` / `studio-state.json`.
+  - Generated and QA'd `3` unmarked `ilya_plain_back` plates (mirroring `back_03` for anatomically true right-hip patch placement), packaged the `28`-plate `ilya_studio_v2_dataset.tar.gz` (`47.26 MB`), and halted Colab GPU training cleanly with `0` CCUs burned when paid-tier allocation (`A100`/`H100`/`G4`/`L4`) returned HTTP `503` (`Active assignments: 0`).
+- **Cloudflare Web Analytics Digest & Daily Log Gate (`musingsofmy.today`, local ops):**
+  - Pulled the weekly Cloudflare Web Analytics GraphQL digest (`332` pageloads / `308` visits vs. `430` / `420` prior 7d), confirming all Core Web Vitals p75 passing (**LCP** `2,328 ms`, **INP** `80 ms`, **CLS** `0.023`).
+  - Drafted the `2026-12-27` daily log and passed `audit-logs.mjs` (`0` findings), `astro check` (`0` errors), `astro build` (`629` pages), `validate.mjs`, and `npm test` (`11/11`), but halted without committing when Windows Application Control blocked the unsigned `pagefind_extended.exe` (`NotSigned`) during `npm run build`.
+
+## How I Used Agy & Claude
+
+- **10 Agy Desktop sessions (`67m` active time, `487` steps, `285` tool calls, `7` plan handoffs, `6` subagents, `0` compactions, `1` `/learn`; `3,114,261` input / `23,457,648` cached / `238,781` output tokens, `88.3%` cache hit; skills: `daily-work-log`, `sovereign-music-video`; MCP: `cloudflare`; `0` Claude Desktop/CLI sessions):**
+  - **Personal Meta-Harness, Clean-Room Guardrails & `/learn` (`28m`, `177` steps, `112` tools, `5` plan handoffs, `1` `/learn`):** Designed the governance blueprint, cleaned legacy plaintext credentials, shipped Phase 1–3 across `hooks.json`, `agy-doctor`, `skill-audit`, and `cortex`, and codified 3 rule updates + 1 new skill.
+  - **`Heartache` `C → B → A` Concept Pitch & `ilya_studio_v2` Packaging (`28m` coordinator + `7m` across `6` 1–2m concept/back-plate subagent sessions, `215` steps, `120` tools, `2` plan handoffs, `sovereign-music-video` skill):** Built the 3-world pitch, shared Drive `#45` to `#ilya-studio`, packaged the `28`-plate LoRA dataset, and diagnosed the Colab `503` paid-GPU ToS/capacity gate without burning CCUs.
+  - **2026-12-27 Publish Gate Check (`3m`, `76` steps, `48` tools, `daily-work-log` skill):** Harvested `2026-12-27` telemetry, verified `audit-logs` / `astro check` / `validate.mjs` / `npm test`, and stopped cleanly on the Windows Application Control `pagefind_extended.exe` block.
+  - **Weekly Cloudflare RUM Digest (`1m`, `11` steps, `5` tools, `3` `cloudflare` MCP calls):** Queried 7-day vs. prior-7-day `AdaptiveGroups` totals, top paths, referrers, countries, and p75 Core Web Vitals.
+
+## Agy /learn & Engineering Takeaways
+
+- **Enforce strict `PreToolUse` protojson gates and an instant `.killswitch` on agent tool loops:** Wiring `~/.gemini/config/hooks.json` with a synchronous `10s` `PreToolUse` Node ESM guard (`decision: "allow" | "deny" | "ask" | "force_ask"`) blocks destructive git patterns (`git reset --soft origin/main && git add -A`), bare `op` calls, ADC credential writes, and recursive junction deletes before execution—while checking a single `~/.gemini/config/.killswitch` file gives an immediate zero-edit emergency brake across all sessions.
+- **Keep always-on `GEMINI.md` lean by pushing configuration hygiene into an on-demand `agy-doctor` skill:** Moving rule-budget checks (`<= 24,000` bytes), legacy `*_credentials.json` scans, `hooks.json` validation, `100`-character skill-trigger checks, and `skills.json` / `mcp_config.json` path verification into `~/.gemini/config/skills/agy-doctor/` (`scripts/doctor.mjs`) keeps always-on prompt context at `~41%` of budget while remaining deterministic and repeatable (`PASS=8 WARN=1 FAIL=0`).
+- **Use server-side NTFS Directory Junctions over mapped SMB drives and avoid `git init -b` on Git `2.24`:** Windows disables `Remote-to-local` symlink evaluation by default, so `mklink /D` breaks across mapped SMB shares; `New-Item -ItemType Junction` resolves server-side, should be scoped to the narrowest handoff folder, and must be removed strictly with `cmd /c rmdir <path>` (never recursive delete). Meanwhile, Git `2.24.1` predates `git init -b main` (use `git init` + `git symbolic-ref HEAD refs/heads/main`) and paths with spaces should use `gh repo create` + explicit `git remote add origin`.
+- **Separate work vs. personal clean-room boundaries and halt with a 5-part stuck-handoff contract:** Codifying a strict clean-room rule prevents employer code, ticket data, hostnames, or credentials from leaking into personal/hackathon repos or cross-workspace reports, while a mandatory 5-part escalation (`Checked`, `Verified Facts`, `Ruled Out`, `Blocker`, `Next Human Action`) turns `2+` consecutive failures—such as `HTTP 503` paid-GPU allocation on Colab or an unsigned-binary Application Control block on `pagefind_extended.exe`—into an actionable pause with `0` wasted CCUs or broken commits.
+- **Account for Cloudflare `AdaptiveGroups` sampling variance at low RUM volumes:** At `~300–450` weekly pageloads, ungrouped totals (`332` pageloads / `308` visits) differ from dimension-grouped sums (`requestPath`, `countryName`, `refererHost`), which step in multiples of `10` and can return empty arrays on narrow `orderBy` combinations—query both ungrouped totals and multiple sort orders (`count_DESC` alongside `sum_visits_DESC`) before calling week-over-week deltas.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** `dependabot[bot]` updated `3` open dependency PRs on private `SkyAlertsApp` (`#107` actions group, `#108` npm-minor-patch group, `#110` python-minor-patch group).
+- **Queued next:** Resolve the Windows Application Control block on `pagefind_extended.exe` to unblock local `npm run build` / `2026-12-27` backfill publishing, review and commit the uncommitted Phase 1–3 meta-harness changes across `livestream-production`, `skill-audit`, and `cortex`, run the `.killswitch` live smoke test, and launch `ilya_studio_v2` LoRA training once Colab `A100` ToS/capacity clears.
