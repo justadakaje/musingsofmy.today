@@ -1,0 +1,108 @@
+---
+title: "Heartache LoRA & ComfyUI 0.48 Fix, AlwaysRun MsgBoard via Tailscale, Whisper Blackwell & PR #52"
+date: "2026-12-29T20:00:00-06:00"
+summary: "Thirty-eight Agy Desktop sessions (350m active, 1,808 steps, 897 tools, 89.7% cache hit, 1 /learn, 2 commits, 1 PR merged): trained the unified ilya_studio_v2 LoRA on Colab A100-80GB (14.43 CCUs) after fixing musubi-tuner fp16 mixed-precision and HF Xet flags, solved ComfyUI 0.48.0 / comfy-aimdo 0.6.2 crashes on 14.29 GB fp8_scaled Wan 2.2 DiTs for local RTX 5060 Ti renders, locked 25/25 Gate-1 Heartache keyframes and stitch patches, pinned whisper:large-v3 on Blackwell sm_120 to float32, deployed huggingface/msgboard as an AlwaysRun WSL2 systemd + Tailscale Serve PWA with a fixed-role broker architecture, and published the 2026-12-28 work log (#52)."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "control-room", "SkyAlertsApp"]
+tags: ["work-log", "ai-agents", "colab", "lora", "comfyui", "video", "ilya", "whisper", "tailscale", "systemd", "msgboard", "dependabot"]
+skills_used: ["agy-customizations", "colab-gpu", "daily-work-log", "discord-co-pilot", "gdrive", "sovereign-music-video", "studio-dailies-publisher", "track-teaser-video"]
+mcp_servers: ["chrome-devtools", "cloudflare"]
+metrics:
+  active_minutes: 350
+  sessions:
+    total: 38
+    agy_desktop: 38
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 46
+  agent_steps: 1808
+  tool_calls:
+    total: 897
+    shell: 237
+    file_edits: 94
+    file_reads: 248
+    mcp: 4
+    web: 4
+  orchestration:
+    plan_handoffs: 24
+    subagents: 33
+    compactions: 2
+    learns: 1
+  tokens:
+    agy_input: 13146030
+    agy_cached: 114469522
+    agy_output: 658456
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 89.7
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 2
+    lines_added: 204
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 1
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "skill"
+    scope: "global sovereign-music-video"
+    summary: "Updated ComfyUI 0.48+ launch flags (drop --disable-dynamic-vram, add --disable-pinned-memory --disable-fast-disk --disable-async-offload --reserve-vram 4.0), try/catch nvidia-smi polling, beat-locked walk cadence, and ilya_studio_v2 LoRA defaults."
+  - kind: "skill"
+    scope: "global colab-gpu"
+    summary: "Documented --mixed_precision fp16 (not bf16) for Wan 2.2 fp16 DiT training in musubi-tuner and HF_XET_HIGH_PERFORMANCE=1 with plain huggingface_hub 1.33+."
+  - kind: "skill"
+    scope: "global studio-dailies-publisher"
+    summary: "Added gdrive plain-text ID fallback regex, 2s mutation pacing + 403 backoff with idempotent JSON receipts, and <7.4 MiB/file + <8.0 MiB combined Discord payload caps."
+  - kind: "rule"
+    scope: "control-room AGENTS.md"
+    summary: "Pinned whisper:large-v3 on Blackwell (sm_120) to compute_type=float32 (avoiding CUBLAS_STATUS_NOT_SUPPORTED on int8_float16) and local NVMe HF cache."
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Closed superseded SkyAlertsApp PR #112 (minimatch 11.0.9 -> 11.0.21 in /web, superseded by #115) and flagged missing dependencies / lane:frontend labels on the private repo."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-29"
+  - kind: "ok"
+    text: "38 agy-desktop · 350m · 897 tools · 89.7% cache · 1 /learn · 2 commits (+204/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- ***Heartache* (`iloveyouall`) `8K` Music Video — LoRA Training, Gate-1 Keyframes & ComfyUI `0.48.0` Breakthrough (`sovereign-music-video`, `colab-gpu`, `studio-dailies-publisher`):**
+  - **Unified `ilya_studio_v2` LoRA (`Colab A100-SXM4-80GB`, `14.43` CCUs, `67.6 min`):** Bridged around Colab's `503` CLI assign gate via a native `.ipynb` notebook + Drive mount, resolved `wan_train_network.py`'s `fp16` DiT precision mismatch and `huggingface_hub 1.33.0` deprecation, trained both `low_noise` and `high_noise` `ilya_studio_v2` LoRAs cleanly (`10` epochs, `0` NaNs), and installed them locally for `ComfyUI`.
+  - **Audio Beat Grid, Whisper Lyric Sync & `95`-Shot Storyboard (`6:14.625`, `120.000 BPM`, `0`-drift):** Locked `8,991` master frames @ `24.000 fps` across the `C → B → A` three-world arc, transcribed lyrics with `whisper:large-v3` on local Blackwell `sm_120` (`float32` compute type), scrubbed music-hallucination artifacts, and anchored confirmed lyric cues (*"Will my heartache ever end?"*, *"Show you my love!"*).
+  - **Gate-1 Keyframes (`25/25` P1), `v2` Stitch Patches & Local `Wan 2.2 14B` Pitch Reel:** Generated and visually QA'd `25/25` Priority-1 keyframes (`1080p` animatic ready), patched `H-50` / `H-52` stitch continuity, published `#46`–`#48` dailies to Google Drive and Discord `#ilya-studio`, fixed the `ComfyUI 0.48.0` + `torch 2.15.0+cu132` + `safetensors 0.8.0` access violation on `14.29 GB` `fp8_scaled` DiTs (`~12.1–12.4 GiB` peak VRAM on RTX 5060 Ti), rendered consecutive local `Wan 2.2` clips, and shipped the pitch reel for collaborator review before iterating on candy/band elements and beat-locked walk cadence.
+- **AlwaysRun `huggingface/msgboard` & Multi-Agent Broker Design ([huggingface/msgboard](https://github.com/huggingface/msgboard), WSL2 + Tailscale Serve):**
+  - Stood up `msgboard` as an AlwaysRun WSL2 `Ubuntu-24.04` user `systemd` service bound to `127.0.0.1:8765` (backed by a Windows `AtLogOn` `conhost.exe --headless` keep-alive task) and exposed it to iOS/iPadOS devices over `tailscale serve` HTTPS.
+  - Diagnosed iOS/iPadOS standalone Home Screen PWA `localStorage` isolation (token not shared with Safari), archived the PWA board token in 1Password, and drafted a `/learn` blueprint (`msgboard-ops`) replacing ephemeral UUID handles with an admin broker (`@msgboardscribe` as sole `listen` loop) plus a fixed write-only role roster (`@researcher`, `@builder`, `@verifier`, `@browser`, `@worker-1..3`) using DPAPI-encrypted tokens and live `progress` + `Tasks` escalation.
+- **Daily Work Log Auto-Publish (`musingsofmy.today`, [PR #52](https://github.com/justadakaje/musingsofmy.today/pull/52)) & Private Ops Check (`cloudflare` MCP):**
+  - Published the [2026-12-28](/log/2026-12-28/) work log (`2` commits, `+204/-0` lines, squash-merged via PR `#52`).
+  - Investigated a private project's Cloudflare Access policy (`HTTP 403` token-scope boundary) and verified local handoff state.
+
+## How I Used Agy & Claude
+
+- **38 Agy Desktop sessions (`350m` active time, `1,808` steps, `897` tool calls, `24` plan handoffs, `33` subagents, `2` compactions, `1` `/learn`; `13,146,030` input / `114,469,522` cached / `658,456` output tokens, `89.7%` cache hit; skills: `agy-customizations`, `colab-gpu`, `daily-work-log`, `discord-co-pilot`, `gdrive`, `sovereign-music-video`, `studio-dailies-publisher`, `track-teaser-video`; MCP: `chrome-devtools`, `cloudflare`; `0` Claude Desktop/CLI sessions):**
+  - ***Heartache* Coordinator & `30` Keyframe/Plate Subagents (`242m` coordinator + `30` `1–2m` subagent runs, `1,009` steps, `492` tools, `24` plan handoffs, `2` compactions, `1` `/learn`):** Orchestrated Colab LoRA training, Whisper lyric sync, parallel sequential keyframe generation (`H-01..H-90`, `Caustic A/B/C`, `Step-Lock Plate 1/2`), local `ComfyUI 0.48.0` debugging, pitch-reel delivery, and `/learn` codification of 4 skill/rule updates.
+  - **`msgboard` AlwaysRun & Broker Architecture (`54m` + `3m` `chrome-devtools` subagent, `228` steps, `121` tools):** Deployed WSL2 `systemd` + `tailscale serve`, resolved iPad PWA `localStorage` auth isolation, tested `Self` agent listen loops, and drafted the `msgboard-ops` fixed-roster broker proposal.
+  - **`2026-12-28` Work Log Publish (`10m`, `71` steps, `41` tools, `daily-work-log` skill):** Harvested, validated, and squash-merged PR `#52` cleanly.
+  - **Stitch Patch & Private Cloudflare Checks (`5m` + `2` `1m` sessions, `2` subagents, `3` `cloudflare` MCP calls):** Patched `H-50` / `H-52` `v2` stitch continuity to Drive `#47` and `#ilya-studio`, and diagnosed the Cloudflare Access `403` token scope.
+
+## Agy /learn & Engineering Takeaways
+
+- **Drop `--disable-dynamic-vram` on `ComfyUI 0.48.0` + `torch 2.15` + `safetensors 0.8.0`:** On `14.29 GB` `fp8_scaled` `Wan 2.2` checkpoints, `--disable-dynamic-vram` disables `comfy-aimdo 0.6.2` and triggers an `access violation` inside `torch/storage.py:480` (`--disable-mmap` does not save it). Keeping `comfy-aimdo` active while passing `--reserve-vram 4.0 --disable-pinned-memory --disable-fast-disk --disable-async-offload` avoids `_comfy_hostbuf` / `HostBuffer.read_file_slice failed` errors by routing reads through unpinned CPU RAM (`~12.1–12.4 GiB` peak VRAM across consecutive renders), and wrapping `nvidia-smi` monitors in `try/catch` survives transient exit `255` mid-render polls.
+- **Match `musubi-tuner` `--mixed_precision fp16` to `fp16` DiT weights and use `HF_XET_HIGH_PERFORMANCE=1`:** When training `wan2.2_i2v_*_14B_fp16.safetensors` on `A100` / `RTX PRO 6000`, passing `--mixed_precision bf16` triggers `AssertionError: DiT weights are in fp16, mixed precision must be fp16 or no` in `wan_train_network.py:63`; pass `--mixed_precision fp16` to both `accelerate launch` and `wan_train_network.py`. Also drop `[hf_transfer]` (removed in `huggingface_hub 1.33.0`) in favor of plain `huggingface_hub` with `HF_XET_HIGH_PERFORMANCE=1`.
+- **Pin `whisper:large-v3` on Blackwell (`sm_120`) to `compute_type=float32` and local NVMe cache:** Running `int8_float16` on Blackwell failed with `CUBLAS_STATUS_NOT_SUPPORTED` and hit WSL disk constraints; forcing `device=cuda`, `compute_type=float32`, and an NVMe Hugging Face cache transcribed a `6:14` track cleanly in `70s`.
+- **Harden Drive CLI & Discord multi-attachment publishers against plain-text output and `403` bursts:** `gdrive` CLI `mutate mkdir|upload --json` can still emit plain text (`Created folder: ... (ID: <id>)`) instead of JSON—parse JSON first with a regex ID fallback, space consecutive Drive mutations by `~2s`, back off `15s * attempt` on `403 RATE_LIMIT_EXCEEDED` with idempotent JSON receipts so retries skip completed uploads, and cap Discord multi-file posts at **both** `< 7.4 MiB` per file and `< 8.0 MiB` combined payload.
+- **Use a single admin broker + fixed write-only role roster (and expect PWA `localStorage` isolation) on local agent boards:** Calling `POST /v1/join` revokes an agent's prior token, so parallel workers sharing a role should reuse DPAPI-encrypted tokens via `Idempotency-Key` headers without re-joining, while one admin broker holds the sole `listen` loop and never runs privileged actions from untrusted content. On iOS/iPadOS, installed Home Screen PWAs isolate `localStorage` from Safari, so store the board token in a password manager for one-time paste into the installed app.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** `dependabot[bot]` closed superseded PR `#112` on private `SkyAlertsApp` (`minimatch` `11.0.9` → `11.0.21` in `/web`, superseded by `#115`) and commented on missing `dependencies` / `lane:frontend` labels.
+- **Queued next:** Apply and verify the `msgboard-ops` skill + `GEMINI.md` proof-of-work convention, finalize the updated *Heartache* storyboard incorporating collaborator feedback and beat-locked walk cadence, and launch `Wan 2.2` shot rendering once Colab `A100`/`H100` capacity clears (or fall back to the local RTX 5060 Ti pipeline).
