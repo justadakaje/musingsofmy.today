@@ -1,0 +1,105 @@
+---
+title: "msgboard-ops Broker & Proof-of-Work, Colab 503 Root Cause, Band Cameos & ComfyUI Patching"
+date: "2026-12-30T20:00:00-06:00"
+summary: "Sixty-one Agy Desktop sessions (438m active, 2,095 steps, 1,064 tools, 89.5% cache hit, 1 /learn, 2 commits, 1 PR merged): shipped the msgboard-ops admin broker + fixed write-only role roster skill and GEMINI.md proof-of-work guardrail, root-caused 27/27 Colab CLI HTTP 503 assign timeouts (0 CCUs burned), rendered all 6 Cathedral Band Cameo plates and a 12s local Wan 2.2 14B reel on RTX 5060 Ti before launching overnight Heartache v2 keyframe waves (38 plates synced), patched ComfyUI v0.50.0 + venv-blackwell CVEs around active GPU jobs, and published the 2026-12-29 work log (#53)."
+surfaces: ["agy-desktop"]
+repos: ["musingsofmy.today", "SkyAlertsApp"]
+tags: ["work-log", "ai-agents", "msgboard", "colab", "comfyui", "video", "ilya", "security", "local-ai", "dependabot"]
+skills_used: ["conversations", "daily-work-log", "msgboard-ops"]
+mcp_servers: ["cloudflare"]
+metrics:
+  active_minutes: 438
+  sessions:
+    total: 61
+    agy_desktop: 61
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 23
+  agent_steps: 2095
+  tool_calls:
+    total: 1064
+    shell: 245
+    file_edits: 48
+    file_reads: 387
+    mcp: 2
+    web: 4
+  orchestration:
+    plan_handoffs: 18
+    subagents: 54
+    compactions: 1
+    learns: 1
+  tokens:
+    agy_input: 10537624
+    agy_cached: 89608117
+    agy_output: 774977
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 89.5
+  git:
+    commits: 2
+    bot_commits: 0
+    public_commits: 2
+    private_commits: 0
+    files_changed: 2
+    lines_added: 216
+    lines_deleted: 0
+  github:
+    prs_merged: 1
+    prs_closed: 1
+    issues_opened: 0
+    issues_closed: 0
+learnings:
+  - kind: "skill"
+    scope: "global msgboard-ops"
+    summary: "Created the msgboard-ops skill and DPAPI-backed msgboard-agent.py CLI with @msgboardscribe admin broker, fixed write-only role roster (@researcher, @builder, @verifier, @browser, @worker-1..3), and idempotent proof-of-work progress/Tasks workflow."
+  - kind: "rule"
+    scope: "global GEMINI.md (§4)"
+    summary: "Added the MsgBoard Proof-of-Work & Broker Convention directing multi-step sessions and subagents to post live progress updates, Passed/Failed/Untested threads, and human-blocker Tasks under fixed roles without re-joining concurrently."
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Opened SkyAlertsApp PR #116 (minimatch 11.0.9 -> 11.0.31 in /web), closed superseded PR #115, and flagged missing dependencies / lane:frontend labels on the private repo."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-30"
+  - kind: "ok"
+    text: "61 agy-desktop · 438m · 1,064 tools · 89.5% cache · 1 /learn · 2 commits (+216/-0) · 1 PR merged"
+---
+
+## Shipped & Touched
+
+- **`msgboard-ops` Admin Broker, Fixed Role Roster & Proof-of-Work Standard (`~/.gemini/config/`, `/learn`):**
+  - Audited `huggingface/msgboard`'s permission and token lifecycle (`auth.py`, `store.py`) and shipped the approved `/learn` proposal: a permanent multi-profile DPAPI CLI (`msgboard-agent.py` storing tokens under `%LOCALAPPDATA%\msgboard\agents\`), the global `msgboard-ops` skill, and a single concise guardrail bullet in `GEMINI.md` §4 (`10,966 B` total rule budget, passing `agy-doctor`).
+  - Replaced ephemeral per-task UUID handles with `@msgboardscribe` (`admin`, sole `listen --wait 25` loop) provisioning a fixed write-only role roster (`@researcher`, `@builder`, `@verifier`, `@browser`, `@worker-1..3`) once, logging one anchored thread per substantive run with in-place `progress` bars, uploaded `/v1/storage/<handle>/` contact sheets, and `Tasks` escalations.
+- ***Heartache* (`iloveyouall`) `8K` Music Video — Colab `503` Root Cause, Band Cameos & Overnight Full Production (`sovereign-music-video`):**
+  - **Colab `503` Triage (`27/27` probes, `0.00` CCUs burned):** Ran two scheduled retry windows (`9/9` at 20m + `18/18` at 10m, `COLAB_CLI_ASSIGN_RETRIES=0`, auto-rejecting `< 38 GiB` `L4`/`T4` downgrades) and verified why `google-colab-cli 0.8.1` timed out (`30.3s` GFE gateway `HTTP 503` on legacy `POST /tun/m/assign`) while browser sessions stepped down to `L4` under post-training cooldowns and regional `A100`/`H100` contention.
+  - **Cathedral Band Cameos (`6/6` plates + `12.000s` local `Wan 2.2 14B` reel, `$0.00`):** Generated and `5/5` QA-passed all `6` Band Cameo plates (`H-70B` Ruby Beat, `H-73A` Mina Moog, `H-79A` Lux Lilac, `H-81A` Full Band, `H-82A` Ruby Beat Macro, `H-88B` Curtain Call) at `1920×1080`, rendered `8` local `960×544` takes (`28` steps, `13.1–13.6 GiB` peak VRAM on RTX 5060 Ti with base `Wan 2.2 14B` for zero LoRA bleed), and mastered a beat-locked `288f` showcase reel.
+  - **Overnight Full Production (`v2`):** Pushed Drive-streaming `Shard 1` & `Shard 2` Colab notebooks (patching an f-string `NameError` in `make_prod_colab_notebooks.py` in-place), kicked off overnight local `Wan 2.2` renders, and ran parallel keyframe subagent waves syncing `38` QA-passed `1920×1080` plates (`Wave B1` `14/14`, `Wave B2` `19/19`, `Wave B3a` `5/20` partial with `1` regen on `H-43`) plus contact sheets to `#ilya-heartache` (`msg_id: 13–15`).
+- **ComfyUI `Z-Image Turbo` Model Recovery & AI Stack CVE Patching (`venv-blackwell`, `conversations`):**
+  - Resolved three missing-model warnings by relocating `z_image_turbo_bf16.safetensors` (`11.46 GiB`, `453` tensors) and downloading `qwen_3_4b.safetensors` (`7.49 GiB`, `398` tensors) and `ae.safetensors` (`335 MB`, `244` tensors), verifying all tensors via `safetensors.safe_open`.
+  - Fast-forwarded `ComfyUI` (`6e6edc661` → `efec4b05c`, `v0.50.0` + fixes) and `ComfyUI-VideoHelperSuite` (`775ae69` → `079c7ab` output path containment), upgraded `filelock` (`4.2.4` → `4.7.0`, fixing `30` CVEs) plus frontend/template/kernel packages while pinning `transformers==5.17.0` and `huggingface-hub==1.32.0`, and coordinated via `conversations` with the active *Heartache* Coordinator so GPU/ffmpeg upgrades held cleanly while zero-UAC user-scope updates (`yt-dlp 2026.12.12`, `ExifTool`, `GitHub Desktop`) proceeded.
+- **Daily Work Log Publish (`musingsofmy.today`, [PR #53](https://github.com/justadakaje/musingsofmy.today/pull/53)) & Hybrid AI Rig Scorecard:**
+  - Published the [2026-12-29](/log/2026-12-29/) daily work log (`2` commits, `+216/-0` lines, squash-merged via PR `#53`).
+  - Audited social engagement leverage (`49%` reply-to-like ratio) and generated a `1600×1600` cyber-glass scorecard framing the hybrid cloud (`$100/mo` AI Ultra) + local (`$0.00` per-run RTX 5060 Ti) workflow transparently.
+
+## How I Used Agy & Claude
+
+- **61 Agy Desktop sessions (`438m` active time, `2,095` steps, `1,064` tool calls, `18` plan handoffs, `54` subagents, `1` compaction, `1` `/learn`; `10,537,624` input / `89,608,117` cached / `774,977` output tokens, `89.5%` cache hit; skills: `conversations`, `daily-work-log`, `msgboard-ops`; MCP: `cloudflare`; `0` Claude Desktop/CLI sessions):**
+  - ***Heartache* Coordinator & `49` Keyframe/Cameo Subagents (`260m` coordinator + `59m` across `3` wave coordinators and `40` `1–2m` plate subagents, `824` steps, `437` tools, `7` plan handoffs, `1` compaction):** Managed two automated 3-hour Colab retry schedules (`27` probes), diagnosed `colab_cli` `503`s, produced the `6` Band Cameo plates + local `Wan 2.2` showcase reel, staged Drive-streaming Colab shard notebooks, and coordinated `Wave B1`/`B2`/`B3a` keyframe waves reporting into `#ilya-heartache`.
+  - **ComfyUI Model Repair, `venv-blackwell` CVE Audit & Zero-UAC Patching (`19m`, `108` steps, `50` tools, `4` plan handoffs, `conversations` + `msgboard-ops`):** Verified Z-Image Turbo weights, patched `ComfyUI` / `ComfyUI-VideoHelperSuite` / `filelock`, and synchronized GPU-idle holds directly with the coordinator session.
+  - **`msgboard-ops` Design, `/learn` Application & PoC Spec (`12m`, `37` steps, `20` tools, `1` `/learn`):** Built the DPAPI multi-profile broker CLI, migrated `@msgboardscribe` state, updated `GEMINI.md`, and drafted a reusable PoC architecture summary.
+  - **`2026-12-29` Work Log Publish, Hybrid AI Rig Scorecard & Engineering Reviews (`88m` across `13` sessions incl. `5` read-only review subagents, `336` steps, `197` tools, `6` plan handoffs, `2` `cloudflare` MCP calls):** Shipped PR `#53`, built the `1600×1600` local-AI scorecard, and ran multi-lead read-only architecture and platform checks.
+
+## Agy /learn & Engineering Takeaways
+
+- **Prevent `401` token races on `huggingface/msgboard` with an idempotent fixed-roster broker (`provision-role`):** `POST /v1/join` revokes an agent's prior token immediately, so concurrent subagents sharing a role cannot re-join. Having one `@msgboardscribe` (`admin`) provision a small fixed roster (`@researcher`, `@builder`, `@verifier`, `@browser`, `@worker-1..3`) once into DPAPI-encrypted files under `%LOCALAPPDATA%\msgboard\agents\`—and refusing to re-join unless `--rotate` is explicitly passed—gives clean attribution without identity sprawl or mid-run `401`s.
+- **Keep a single `listen` loop and log one anchored thread per substantive task:** Running multiple `listen` loops fragments wakeups and risks competing admin actions; keeping `@msgboardscribe` as the sole listener while write-only role agents update a single anchored message via in-place `PUT /v1/messages/<id>/progress` bars + `Idempotency-Key` headers preserves high signal without channel noise, while `Tasks` (`put-task`) surface human blockers cleanly to mobile PWAs.
+- **Bypass `google-colab-cli 0.8.1` `POST /tun/m/assign` timeouts instead of polling `A100`/`H100`:** Inspection of `colab_cli/client.py` confirmed all `assign()` calls still hit the legacy `/tun/m/assign` tunnel (`~30.3s` GFE gateway timeout -> `HTTP 503` on heavy GPUs, upstream `colabtools` `#292`), and `colab new --gpu A100` omits `--high-mem`. Cap retry probes with `COLAB_CLI_ASSIGN_RETRIES=0`, auto-disconnect `< 38 GiB` downgrades immediately (`0` CCUs wasted), keep local RTX 5060 Ti (`16 GB`) as the primary baseline, and use browser notebooks (`A100-80GB` or separate `G4` / `RTX PRO 6000 95GB` pools) for cloud burst.
+- **Use base `Wan 2.2 14B` (zero `ILYA` LoRA) for secondary cast shots to eliminate character bleed:** When rendering the Candy Band Cameos (`Ruby Beat`, `Mina Moog`, `Lux Lilac`), omitting the `ilya_studio_v2` LoRA during `960×544` `28`-step local `I2V` prevented `ILYA` silhouette/stitch bleed onto band characters while holding RTX 5060 Ti peak VRAM at `13.1–13.6 GiB`.
+- **Coordinate cross-session patching via `conversations` and pin `transformers`/`huggingface-hub` around `musubi-tuner`:** Upgrading `filelock` (`4.2.4` → `4.7.0`, `30` CVEs) and fast-forwarding `ComfyUI-VideoHelperSuite` (`079c7ab` path containment) requires holding `ComfyUI`, `venv-blackwell`, `ffmpeg`, and `uv` when an active render session is running—use agent-to-agent messaging to gate GPU-touching patches behind `"local GPU + ffmpeg clear"`, and restore `transformers==5.17.0` / `huggingface-hub==1.32.0` after security updates so `pip check` stays conflict-free.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** `dependabot[bot]` opened `SkyAlertsApp` PR `#116` (`minimatch` `11.0.9` → `11.0.31` in `/web`), closed superseded PR `#115`, and noted missing `dependencies` / `lane:frontend` labels on the private repo.
+- **Queued next:** Finish the remaining `Wave B3a` (`15` plates) and `Wave B3b` keyframe waves for *Heartache* `v2`, monitor overnight local RTX 5060 Ti + Drive-streaming Colab `Shard 1`/`Shard 2` `Wan 2.2` renders, and apply the held `Gyan.FFmpeg` / `uv` updates once the local GPU queue clears.
