@@ -1,0 +1,118 @@
+---
+title: "LAB/EC-01 One-Pass Cycles Film, 6-Platform Sovereign Publisher, SkyAlerts Brand v2 & Native Mobile, and AlwaysRun Headless MsgBoardScribe"
+date: "2026-12-31T20:00:00-06:00"
+summary: "One hundred eleven Agy sessions (108 Desktop, 3 CLI; 1,122m active, 6,591 steps, 3,417 tools, 88.8% cache hit, 3 /learns, 50 commits across 5 repos, 11 PRs merged, 6 issues closed): built and mastered the LAB/EC-01 ElectroCessnas 132 BPM Blender 5.3.1 Cycles GPU short film in one pass and shipped the showcase + 6-platform sovereign publisher (YouTube, Instagram, Blog PR #55, Threads, LinkedIn, Facebook Pages); shipped 9 PRs on SkyAlertsApp covering Brand v2 + OLED Red Night Mode, Pro features, CodeQL XSS/PBKDF2 fixes, native iOS/Android M1/M2 scaffolds, and detail perf; unblocked headless agy.exe for AlwaysRun MsgBoardScribe; advanced Heartache keyframes (67 subagent plates); hardened wow-region-chronicles Access JWT/CSRF + Google Doc sync; configured REAPER v7.86; and published the 2026-12-30 work log (#54)."
+surfaces: ["agy-desktop", "agy-cli"]
+repos: ["electrocessnas-lab", "SkyAlertsApp", "musingsofmy.today", "control-room", "wow-region-chronicles"]
+tags: ["work-log", "ai-agents", "blender", "cycles", "audio", "reaper", "skyalerts", "mobile", "security", "cloudflare", "msgboard", "publishing", "ilya", "dependabot"]
+skills_used: ["agy-doctor", "daily-work-log", "discord-co-pilot", "native_swarm", "sovereign-music-video"]
+mcp_servers: ["chrome-devtools"]
+metrics:
+  active_minutes: 1122
+  sessions:
+    total: 111
+    agy_desktop: 108
+    agy_cli: 3
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 75
+  agent_steps: 6591
+  tool_calls:
+    total: 3417
+    shell: 652
+    file_edits: 320
+    file_reads: 814
+    mcp: 241
+    web: 20
+  orchestration:
+    plan_handoffs: 45
+    subagents: 78
+    compactions: 3
+    learns: 3
+  tokens:
+    agy_input: 32547851
+    agy_cached: 258100709
+    agy_output: 1755104
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 88.8
+  git:
+    commits: 50
+    bot_commits: 0
+    public_commits: 4
+    private_commits: 46
+    files_changed: 393
+    lines_added: 34551
+    lines_deleted: 5616
+  github:
+    prs_merged: 11
+    prs_closed: 1
+    issues_opened: 0
+    issues_closed: 6
+learnings:
+  - kind: "rule"
+    scope: "global GEMINI.md (§3)"
+    summary: "Added Windows OAuth / Query-String Browser Launch guardrail: never open URLs containing '&' via cmd /c start (which truncates query params); use rundll32 url.dll,FileProtocolHandler or Start-Process -FilePath via argument array."
+  - kind: "skill"
+    scope: "global multi-platform-publisher"
+    summary: "Created the 6-platform sovereign publishing skill covering Cloudflare R2, YouTube, Instagram, Astro worktree PRs, Threads, LinkedIn, and Facebook Pages with Meta User-vs-Page token derivation and frozen-scope rules."
+  - kind: "rule"
+    scope: "global GEMINI.md (§4)"
+    summary: "Scoped the 3.5-Hour Sprint / Wave SLA strictly to ILYA Studio / 4-hour collaborator-polled repos so solo or unpolled projects like SkyAlertsApp are not artificially time-boxed."
+  - kind: "skill"
+    scope: "SkyAlertsApp skyalerts-firebase-deploy"
+    summary: "Updated WSL paths (/mnt/c/), sequential Windows vs. WSL Flutter execution (.dart_tool race), clean VAPID web build gate, /tmp venv pytest invocation, and GET Range: bytes=0-1 audio 206 verification."
+  - kind: "rule"
+    scope: "SkyAlertsApp AGENTS.md (§5–§6)"
+    summary: "Codified CodeQL DOM XSS (no .innerHTML + toSafeHttpUrl), PBKDF2-HMAC-SHA256 (600k iterations) API key hashing, and Mobile CI (Flutter 3.50 / AGP 9.3.1 / SwiftPM + runner disk cleanup) invariants."
+  - kind: "rule"
+    scope: "wow-region-chronicles AGENTS.md & manage-chronicle/SKILL.md"
+    summary: "Codified Cloudflare Access RS256 JWKS verification, Sec-Fetch-Site/Origin CSRF + read-only guest scoping, CSP alignment, /admin/ route docs, and --dry-run Google Doc sync with Drive modifiedTime."
+watchers:
+  - actor: "dependabot[bot]"
+    note: "Opened SkyAlertsApp PR #125 (minimatch 11.0.9 -> 11.0.33 in /web, superseding #116) and PR #124 (@isaacs/nonrecursive-glob-match 1.1.0 -> 1.1.15 in /web), and flagged missing dependencies / lane:frontend labels."
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2026-12-31"
+  - kind: "ok"
+    text: "108 agy-desktop + 3 agy-cli · 1,122m · 3,417 tools · 88.8% cache · 3 /learns · 50 commits (+34,551/-5,616) · 11 PRs merged"
+---
+
+## Shipped & Touched
+
+- **`LAB/EC-01 — ElectroCessnas` EoY 2026 Short Film & 6-Platform Sovereign Publisher (`electrocessnas-lab`, `control-room`, [musingsofmy.today PR #55](https://github.com/justadakaje/musingsofmy.today/pull/55)):**
+  - **One-Pass 5-Worker Swarm (`13` commits):** Locked three immutable contracts (`control_timeline.schema.json`, top-to-bottom pixel `anchors.schema.json`, and `brand_tokens.json`) before launching isolated worktree workers (`infra-docker`, `audio-synth`, `blender-rig`, `hud-compositor`, `verifier`). Synthesized a `132 BPM` D-minor techno master (`48 kHz / 24-bit`, `-9.5 LUFS`, `-2.0 dBTP`, `< 120 Hz` correlation `+1.0000`), rendered all `1,091` `1080×1920` `64 spp` frames in `1h 34m 58s` on RTX 5060 Ti via Dockerized **Blender 5.3.1 CUDA**, composited `pycairo` HUD overlays + Act 4 spring-physics force-graph, and passed QC (`35.35 MB` BT.709 H.264 master, `3.7 ms` A/V delta, `6.45 MB` preview proxy).
+  - **Showcase & Multi-Platform Launch:** Shipped [LAB/EC-01 — ElectroCessnas](/2026/12/31/electrocessnas-lab-ec01/) on `musingsofmy.today` ([PR #55](https://github.com/justadakaje/musingsofmy.today/pull/55), `8` files, `+128/-0` lines), built `publish-linkedin.mjs` and `publish-facebook.mjs` in `control-room` (`3` commits, `+760/-12` lines) using in-memory 1Password secret injection, and codified the full 6-platform release pipeline into `/learn`.
+  - **Local DAW Tooling:** Configured **REAPER v7.86** with WASAPI Shared (`48 kHz / 24-bit / 512` samples), `ReaPack`, `SWS`, `Music - DAW Cloud Brain` and `Podcast - Shure MV7` project templates, and `-FromDaw` interchange docs.
+- **`SkyAlertsApp` Multi-Wave Sprint (`27` commits, `9` PRs merged, `6` issues closed):**
+  - **Pro Features & Brand v2 (`PRs #117–#120`):** Landed cloud sync (`#71`), nocturnal darkness & 8-sector horizon mask alerts (`#72`), Web PWA VAPID Push (`#73`), N.I.N.A./ASIAIR rig exports (`#75`), dusk-to-dawn slew optimizer (`#77`), mosaic framing (`#78`), hourly dew/wind weather (`#81`), Colab Wave 3 GPU media staging (`#118`), and **SkyAlerts v2** brand assets (`Emblem A`, `Hero B`, `OG A`) + OLED Red Night Mode audit (`#87`).
+  - **Security, Mobile M1/M2 & Latency (`PRs #121–#123`, `#126–#127`):** Remediated CodeQL DOM XSS (`toSafeHttpUrl` + zero `.innerHTML`), upgraded API key hashing to `600,000`-iteration PBKDF2-HMAC-SHA256, and stripped raw exception leakage (`#121`); scaffolded native Android (`AGP 9.3.1` / `Kotlin 2.4.20` / `Gradle 9.5.0`) + iOS (`SwiftPM`) apps with mobile CI disk cleanup (`#123`); added Founder Playbook + `AGENTS.md` sync (`#122`); shipped instant object detail render, REST fallback, and `concurrency=2` / `160 ms` Legacy Survey cutout stagger (`#127`); and codified WSL/VAPID/CodeQL/Mobile CI `/learn` updates (`#126`).
+- **AlwaysRun Headless `MsgBoardScribe` & Daily Work Log (`musingsofmy.today` [PR #54](https://github.com/justadakaje/musingsofmy.today/pull/54)):**
+  - Unblocked headless `agy.exe` (`4m28s` timeout -> `5.6s` startup) by replacing bare `op.exe run` in `mcp_config.json` with zero-prompt `op-run.mjs`, and deployed `msgboard-scribe-daemon.py` (`MsgBoard-Scribe-Daemon`) + `scribe-routes.json` for 24/7 workspace-routed `@msgboardscribe` replies outside Agy Desktop (`3` `agy-cli` smoke/dispatch runs).
+  - Published the [2026-12-30](/log/2026-12-30/) daily work log via [PR #54](https://github.com/justadakaje/musingsofmy.today/pull/54) (`+105/-0`).
+- ***Heartache* (`iloveyouall`) Keyframes & `wow-region-chronicles` Hardening:**
+  - Regenerated canonical black-felt `ILYA` chest/limb plates (`H-12`, `H-23`, `H-27`, `H-35`) and ran `4` keyframe wave subagents (`67` plate generators) covering `Wave B3a-Resume`, `Wave B3b`, and `Wave B4` alongside Colab `L4` execution and a Discord progress summary.
+  - Hardened `wow-region-chronicles` (`3` commits, `+944/-438`, open PRs `#3`–`#4`) with cryptographic `Cf-Access-Jwt-Assertion` RS256 JWKS verification, `Sec-Fetch-Site`/`Origin` CSRF + read-only guest scoping, CSP alignment, a fixed `--dry-run` Google Doc sync using real Drive `modifiedTime`, and `/learn` diffs for `AGENTS.md` and `manage-chronicle/SKILL.md`.
+
+## How I Used Agy & Claude
+
+- **111 Agy sessions (`108` Desktop + `3` CLI; `1,122m` active time, `6,591` steps, `3,417` tool calls, `45` plan handoffs, `78` subagents, `3` compactions, `3` `/learns`; `32,547,851` input / `258,100,709` cached / `1,755,104` output tokens, `88.8%` cache hit; skills: `agy-doctor`, `daily-work-log`, `discord-co-pilot`, `native_swarm`, `sovereign-music-video`; MCP: `chrome-devtools`; `0` Claude Desktop/CLI sessions):**
+  - **`SkyAlertsApp` `/swarm` & Perf Profiler (`410m` across `16` sessions, `2,738` steps, `1,483` tools, `15` handoffs, `1` compaction, `1` `/learn`, `chrome-devtools`):** Coordinated Brand v2 concept voting on `msgboard`, 3 feature/mobile/security `/swarm` waves (`PRs #117–#123`, `#126–#127`), and `Live Performance Profiler` object-detail tuning.
+  - **`LAB/EC-01` Swarm, Showcase & 6-Platform Publisher (`378m` across `11` sessions, `1,811` steps, `917` tools, `17` handoffs, `3` subagents, `1` `/learn`):** Planned the Dusso-inspired architecture, drove `5` isolated worktree workers from empty scaffold to QC-passed master, shipped `PR #55`, built LinkedIn/Facebook publishers, and extracted `multi-platform-publisher`.
+  - ***Heartache* Overnight/Morning Keyframe Waves & ComfyUI Check (`259m` across `76` sessions, `1,648` steps, `791` tools, `10` handoffs, `74` subagents):** Fixed `ILYA` canonical heart regens, ran `Wave B3a`/`B3b`/`B4` plate pipelines (`67` subagents across `4` wave workers), coordinated Colab `L4`, and answered ComfyUI container + Discord questions.
+  - **AlwaysRun `MsgBoardScribe`, REAPER Setup, `wow-region-chronicles` & Daily Log (`75m` across `8` sessions incl. `3` `agy-cli` runs, `394` steps, `226` tools, `3` handoffs, `1` `/learn`):** Deployed the standalone `agy.exe` daemon (`32m`), configured REAPER v7.86 (`20m`), published `PR #54` (`11m`), hardened `wow-region-chronicles` + `/learn` (`8m`), and verified Threads stack math (`1m`).
+
+## Agy /learn & Engineering Takeaways
+
+- **Enable `denoising_use_gpu = True` (`FAST`) and drop FFmpeg `-shortest` in Cycles pipelines:** Dockerized Blender 5.3.1 on CUDA (`sm_120`) defaults OpenImageDenoise to CPU (`~17.5 s/frame` @ `1080×1920`); setting `denoising_use_gpu = True` with `denoising_prefilter = "FAST"` cuts render time `~3×` (`5.5–6.3 s/frame`, `1h 35m` for `1,091` frames). Pairing Blender + `pycairo` with `ffmpeg -shortest` silently truncated `F1090` because the `36.363 s` audio stream finished `3.7 ms` before the `36.3667 s` video stream—dropping `-shortest` preserves the exact loop frame count.
+- **Unblock headless `agy.exe` by keeping `mcp_config.json` free of interactive `op.exe run`:** Bare `op.exe run` in MCP stdio definitions waits on Desktop IPC / Windows Hello and stalls headless `agy.exe --mode auto` until timeout (`4m 28s`). Bridging via `op-run.mjs` (DPAPI service token in memory) dropped headless startup to `5.6 s` so `MsgBoard-Scribe-Daemon` can dispatch `#channel` mentions 24/7 outside Antigravity Desktop.
+- **Never launch OAuth URLs containing `&` with `cmd /c start "" <url>` on Windows:** `cmd.exe` interprets `&` as a command separator and truncates query parameters at `?response_type=code` (breaking `client_id` in LinkedIn OAuth). Spawn `rundll32` (`["url.dll,FileProtocolHandler", url]`) or `Start-Process -FilePath <url>` via argument arrays—codified in `GEMINI.md` §3.
+- **Derive Meta Page tokens in memory and mind frozen Graph API scopes:** Adding permissions in the Meta App Dashboard does not update an existing token (re-mint in Graph API Explorer with `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`), and passing a long-lived User token directly to `POST /{page_id}/videos` fails with `(#100)`; resolve the Page token dynamically via `GET /me/accounts?fields=id,name,access_token`.
+- **Keep Windows and WSL Flutter commands sequential, wipe `app/build/web` before VAPID builds, and probe `206` with `GET`:** Concurrent Windows `flutter build` + WSL `flutter test` race on `app/.dart_tool/package_config.json`; parallel `git pull` + `flutter build web` can drop static files; and `curl.exe -sI` (`HEAD`) returns `200 OK`, masking iOS Safari byte-range regressions caught only by `GET -H "Range: bytes=0-1"`.
+- **Scope sprint SLAs to collaborator-polled repos and enforce Access JWKS + CSRF on Worker apps:** Global rules shouldn't impose a `3.5h` ILYA Studio poll SLA on solo projects like `SkyAlertsApp`, while Worker apps (`wow-region-chronicles`) must verify `Cf-Access-Jwt-Assertion` via `RS256` JWKS (never trusting raw `Cf-Access-Authenticated-User-Email` headers) and validate `Sec-Fetch-Site` / `Origin` / `Content-Type` on mutations.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** `dependabot[bot]` opened `SkyAlertsApp` PR `#125` (`minimatch` `11.0.9` → `11.0.33` in `/web`, superseding `#116` / `#115`) and PR `#124` (`@isaacs/nonrecursive-glob-match` `1.1.0` → `1.1.15` in `/web`), and noted missing `dependencies` / `lane:frontend` labels.
+- **Queued next:** Apply the approved `/learn` diffs on `wow-region-chronicles` and merge PRs `#3`–`#4`, merge Dependabot bumps `#124`/`#125` on `SkyAlertsApp`, complete the remaining *Heartache* keyframe waves and video renders, and kick off `2026-12` monthly `// work.log` rollup synthesis.
