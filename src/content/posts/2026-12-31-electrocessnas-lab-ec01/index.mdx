@@ -1,0 +1,128 @@
+---
+title: "LAB/EC-01 — ElectroCessnas: One-Pass Procedural Techno, Cycles GPU, and Swiss Telemetry on a 16 GB Blackwell Rig"
+date: "2026-12-31T19:15:00-05:00"
+draft: false
+section: engineering
+categories: ["Technology", "Music", "AI"]
+tags: ["Blender", "Cycles", "Procedural Audio", "Python", "Techno", "Multi-Agent", "Blackwell", "Motion Design"]
+description: "Closing out 2026 with a one-pass, 5-worker multi-agent swarm that turned three locked JSON contracts into a 132 BPM procedural techno track, a Dockerized Blender 5.3.1 Cycles GPU micro-Cessna specimen, pycairo Swiss telemetry, and a verified 1080×1920 BT.709 short film."
+cover:
+  src: "./cover.jpg"
+  alt: "Four-panel exhibition poster for LAB/EC-01 ElectroCessnas showing Act 1 Ignition beauty, Act 2 cyan wireframe IK rig, Act 3 molten amber stator macro, and Act 4 inertial coupling force-graph"
+  inline: false
+terminal:
+  - kind: prompt
+    text: ".\\scripts\\run-pipeline.ps1 -Mode master -SkipAudio"
+  - kind: ok
+    text: "audio-synth: 132 BPM D-min 24-bit WAV (-9.5 LUFS, -2.0 dBTP, <120Hz corr +1.0000)"
+  - kind: x
+    text: "Wave 1 look-dev: unlinked rig grid tex_coord + overlapping callout leader boxes"
+  - kind: ok
+    text: "Blender 5.3.1 CUDA + GPU OIDN FAST: 17.5s -> 5.5-6.3s/frame @ 1080x1920"
+  - kind: x
+    text: "Wave 2 QA: tight CAM_C_LOW_SIDE crop + ffmpeg -shortest dropping F1090"
+  - kind: ok
+    text: "Master: 1080x1920 30fps BT.709 1,091f, A/V delta 3.7ms, AAC -1.2 dBTP"
+---
+
+import act1Beauty from './act1_beauty.jpg';
+import act2Rig from './act2_rig.jpg';
+import act3Macro from './act3_macro.jpg';
+import act3LowSide from './act3_low_side.jpg';
+import act4Graph from './act4_graph.jpg';
+import master4x2 from './master_4x2.jpg';
+
+If you want to end a year of building with AI agents, shaders, and synths on the highest possible note, you ship something that moves, hits hard on a subwoofer, and proves every pixel on screen is driven directly by the music.
+
+**`LAB/EC-01 — ElectroCessnas`** is my final build of **2026**: an upright `9:16` (`1080×1920` @ `30 fps`), 20-bar @ **`132 BPM`** (`36.36 s` / `1,091 frames`, seamless loop) procedural audiovisual short film. It fuses **Dusso Labs'** tactile 3-pass MIDI-driven aesthetic with the **Musings** design system and my recent Spotify playlist covers (*Velvet Static*, *Turbine Twilight*, and *October Ascent*)—and it went from empty scaffold to QC-passed `1080×1920` BT.709 master in essentially **one single pass**.
+
+<YouTube id="uZle-LfzXAc" title="LAB/EC-01: ElectroCessnas — 132 BPM Procedural Techno & Cycles GPU Short" short />
+
+---
+
+## The Story & 5-Act Beat-Locked Arc
+
+A dormant, biomechanical jet-black titanium micro-Cessna specimen rests on an obsidian liquid mirror. When a heavy `132 BPM` D-minor sub-bass kick ignites, concentric damped wave-equation ripples radiate across the floor, its 24-vane molten amber stator fires behind smoked glass louvers, 6 articulated hydraulic 2-bone IK landing-strut legs flex on every beat, and its variable-pitch 3-blade propeller spins inside a segmented cyan holographic telemetry ring.
+
+Across five beat-locked acts, the film strips away the photoreal skin into its live wireframe IK rig and causal MIDI force-graph—proving every mechanical twitch comes straight from the stems—before spooling down cleanly back to Frame `0`:
+
+| Act | Bars | Frames | Render Mode | Visual Focus |
+| :--- | :---: | :---: | :--- | :--- |
+| **1 — Ignition** | 1–4 | `0–217` | `studio_beauty` | `CAM_A_WIDE` — Obsidian ripples, amber core wake-up, prop spool-up |
+| **2 — Rig Diagnostic** | 5–8 | `218–435` | `wireframe_rig` | `CAM_B_OBLIQUE` — `#0e4a5a`/`#22d3ee` grid floor, ghosted carapace, IK bones & foot target rings |
+| **3 — Full Drop** | 9–12 | `436–654` | `studio_macro_cut` | Alternating `CAM_C_MACRO_STATOR` & `CAM_C_LOW_SIDE` cuts |
+| **4 — Graph → Climax** | 13–16 | `655–872` | `force_graph_then_beauty` | Bars 13–14: `#05070a` inertial coupling graph + 5 stacked scopes; Bars 15–16: hard snap back to beauty drop |
+| **5 — Turbine Twilight** | 17–20 | `873–1090` | `studio_beauty` | `CAM_A_WIDE` — Filter sweep, turbine spindown, cooled ember loop to Frame `0` |
+
+---
+
+## One-Pass Swarm Architecture: Three Locked Contracts
+
+Instead of letting five parallel agents invent incompatible assumptions in a single shared folder, we locked **three immutable contracts** first:
+
+1. **`control_timeline.schema.json`** — per-frame triggers, envelopes, modulation, active MIDI notes, 7-band EQ, 64-pt oscilloscope samples, act boundaries, and coupling graph edges (`1,091` frames).
+2. **`anchors.schema.json`** — per-frame 3D-to-2D camera-projected coordinates (`PROP_HUB`, `STATOR_CORE`, `STRUT_FRONT_L`, `CARAPACE_RIB`) locked strictly to **top-to-bottom pixel coordinates** (`y = (1.0 - co_2d.y) * height`) so Blender and `pycairo` never fight inverted Y axes.
+3. **`brand_tokens.json`** — exact Musings palette (`#05070a` obsidian, `#0e4a5a`/`#22d3ee`/`#67e8f9` telemetry cyan, `#e0a93b`/`#f5c95f` molten turbine amber, `#4c1d95` violet back-rim), fonts (`Montserrat` + `JetBrains Mono`), and Reels/Shorts safe zones (`header_y: [120, 260]`, `hero_subject_y: [300, 1340]`, `hud_deck_y: [1380, 1680]`).
+
+Five single-writer workers ran in parallel inside isolated git worktrees against those contracts:
+
+- **`infra-docker`** — `studio` (`python:3.12-slim` + `ffmpeg` + `pycairo` + static `JetBrains Mono`/`Montserrat` TTFs) and `blender-gpu` (`nvidia/cuda:12.8.1-runtime-ubuntu24.04` + pinned **Blender 5.3.1** Linux x64), plus `run-pipeline.ps1`.
+- **`audio-synth`** — pure Python (`numpy`/`scipy`/`mido`/`soundfile`) `132 BPM` D-minor techno synthesizer outputting `48 kHz / 24-bit` `master.wav`, 5 stems (`kick_sub`, `reese_bass`, `prop_saw`, `hat_clap`, `turbine`), `score.mid`, Draft 2020-12 timeline validator, and a drop-in `-FromDaw` ingest adapter for **REAPER v7.86**.
+- **`blender-rig`** — Cycles-only PBR/emissive Musings shaders (no EEVEE/Workbench `llvmpipe` traps), pure `bpy`/`bmesh` procedural specimen with analytical 2-bone hydraulic IK, and multi-pass GPU renderer.
+- **`hud-compositor`** — `pycairo` vector telemetry header, 45° elbow callout leaders, 5-channel pulsing dot-matrix triggers, live oscilloscope, MIDI note staff, rotary vector arc gauges, 7-band EQ, Act 4 spring-physics force-graph, and FFmpeg BT.709 encoder.
+- **`verifier`** — read-only QA gate across Wave 0 (audio forensics & GPU probe), Wave 1 (`1080×1920` look-dev stills), Wave 2 (`540×960` workprint 6×5 contact sheet & act seams), and Wave 3 (final delivery QC).
+
+---
+
+## Visual Walkthrough Across the Acts
+
+<Figure src={act1Beauty} alt="Act 1 Ignition beauty frame showing the obsidian liquid mirror, glowing molten amber stator core, titanium micro-Cessna silhouette, holo ring, and separated Swiss telemetry callouts" width={420}>
+  <strong>Act 1 — Ignition (<code>F0060</code>, <code>CAM_A_WIDE</code>).</strong> Concentric wave-equation ripples across the glossy obsidian mirror and tracked 45° callout leaders.
+</Figure>
+
+<Figure src={act2Rig} alt="Act 2 wireframe IK rig diagnostic frame showing translucent cyan wireframe micro-Cessna, six articulated hydraulic IK struts on glowing target rings, and dark obsidian grid floor" width={420}>
+  <strong>Act 2 — Rig Diagnostic (<code>F0270</code>, <code>CAM_B_OBLIQUE</code>).</strong> Pure Cycles wireframe shader over the dark <code>#0e4a5a</code>/<code>#22d3ee</code> procedural grid floor.
+</Figure>
+
+<Figure src={act3Macro} alt="Act 3 macro stator close-up showing 24 molten amber vanes behind smoked glass louvers inside a segmented cyan holo ring" width={420}>
+  <strong>Act 3 — Full Drop Macro (<code>F0490</code>, <code>CAM_C_MACRO_STATOR</code>).</strong> 24-vane molten amber stator behind smoked louvers, with <code>STATOR FLUX</code> and <code>PROP PITCH</code> cleared cleanly off the vanes.
+</Figure>
+
+<Figure src={act3LowSide} alt="Act 3 fixed low side profile framing the entire micro-Cessna silhouette, amber stator, propeller hub, holo-ring, and mirror reflection" width={420}>
+  <strong>Act 3 — Low Side Profile (<code>F0532</code>, <code>CAM_C_LOW_SIDE</code>).</strong> Pulled back after Wave 2 QA caught the initial side angle cropping the prop hub off the right frame edge.
+</Figure>
+
+<Figure src={act4Graph} alt="Act 4 force-graph frame displaying a spring-physics inertial coupling topology above five stacked multi-channel waveforms" width={420}>
+  <strong>Act 4 — Inertial Coupling Force-Graph (<code>F0700</code>, <code>CAM_GRAPH_A</code>).</strong> Solid and dashed coupling edges driven directly by per-frame stem envelopes above five stacked live scopes.
+</Figure>
+
+---
+
+## Three Real Engineering Catches (Look, Name, Change)
+
+Even a one-pass build gets dramatically better when every wave ends with real pixels and real telemetry:
+
+1. **The Blazing Cyan Rig Floor (`tex_coord` Unlinked).** On the first Wave 1 proof (`F0270`), the Act 2 rig floor rendered as a blinding pale-cyan slab. Root cause: `tex_coord.outputs["Object"]` was never linked into `SeparateXYZ.inputs["Vector"]`, so `(X, Y)` evaluated to `(0, 0)` everywhere—painting the entire floor inside the grid line thickness. Wiring that single link dropped it back into a razor-sharp obsidian grid. In the same pass, we added iterative bounding-box collision repulsion to `render_hud_and_graph.py` so `STATOR FLUX` and `PROP PITCH` callouts never overlap on any act.
+2. **Blender 5.3.1's Hidden `denoising_use_gpu = False` Default (~5× Speedup).** Dockerized Blender 5.3.1 ran Cycles GPU natively on the **RTX 5060 Ti (`sm_120`)** via **CUDA** (with a harmless OptiX `7804` warning), yet our first `1080×1920` proofs took `~17.5 s/frame` because OpenImageDenoise defaulted to CPU. Flipping `denoising_use_gpu = True` with `denoising_prefilter = "FAST"` dropped `1080×1920` @ `48–64 spp` straight to **`5.5–6.3 s/frame`**—turning a 5-hour master render into `1h 35m` locally.
+3. **Wave 2 QA Caught `-shortest` Dropping `F1090` + Tight Side Crop.** Decoding the `540×960` workprint caught two subtle bugs before burning master GPU hours: FFmpeg's `-shortest` truncated the `36.3667 s` video stream to the `36.363 s` audio stream (`nb_frames = 1090` instead of `1091`), and `CAM_C_LOW_SIDE` clipped the prop hub off the right border. Dropping `-shortest` locked exact `1,091` frames with a **`3.7 ms`** A/V delta, and pulling `CAM_C_LOW_SIDE` back from `(-5.85, -0.75, 0.92)` to `(-8.40, -2.35, 1.08)` framed the entire aircraft cleanly.
+
+---
+
+## Final Wave 3 Delivery QC
+
+<Figure src={master4x2} alt="4x2 grid of decoded frames directly from the final 1080x1920 master MP4 spanning Frame 0 through Frame 1090">
+  Eight frames decoded directly from the delivered <code>1080×1920</code> H.264 BT.709 master MP4 across all five acts and the loop seam (<code>F1090 → F0000</code>).
+</Figure>
+
+| Check | Result | Measured Value |
+| :--- | :--- | :--- |
+| **Video stream** | Passed | `H.264`, `1080×1920`, `30 fps`, **`1,091` frames**, `yuv420p`, `bt709` (`35.35 MB`, `8.15 Mbps`) |
+| **Audio stream & A/V sync** | Passed | `AAC`, `48 kHz`, `2 ch`, `256 kbps`, A/V delta **`3.7 ms`** (`< 50 ms`) |
+| **Master WAV headroom** | Passed | `-9.5 LUFS`, `LRA 1.3 LU`, **`-2.0 dBTP`**, `< 120 Hz` phase corr **`+1.0000`** |
+| **Delivered AAC loudness** | Passed | **`-9.5 LUFS`**, **`-1.2 dBTP`** (`≤ -0.5 dBTP` target) |
+| **Preview proxy (`< 7.4 MB`)** | Passed | **`6.45 MB`**, `540×960`, `1,091` frames, `bt709`, A/V delta `6.3 ms` |
+| **Full integrity decode** | Passed | `ffmpeg -v error -xerror` exit `0` on both master and preview |
+
+The pipeline itself is now **DAW-agnostic**: whenever I want to remix `LAB/EC-01` or build `LAB/EC-02` inside my local **REAPER v7.86** setup (`Vital` / `Surge XT` / ReaScript), exporting `score.mid` plus the five stems feeds straight into `.\scripts\run-pipeline.ps1 -FromDaw` without touching a line of Blender or compositor code.
+
+Here is to shipping bold, noisy, deeply engineered experiments in **2027**.
