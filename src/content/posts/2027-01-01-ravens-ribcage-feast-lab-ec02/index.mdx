@@ -1,0 +1,106 @@
+---
+title: "LAB/EC-02 — Raven's Ribcage Feast: Moog Subsequent 37 Darkwave, REAPER v7.86, and a 3.2/255 Seamless Reels Loop"
+date: "2027-01-01T17:30:00-05:00"
+draft: false
+section: engineering
+categories: ["Technology", "Music", "AI"]
+tags: ["Blender", "Cycles", "Procedural Audio", "Moog", "Darkwave", "EBM", "REAPER", "Motion Design"]
+description: "Kicking off 2027 with LAB/EC-02 — Raven's Ribcage Feast: a 100 BPM F-minor Moog Subsequent 37 darkwave/EBM short built in REAPER v7.86, rendered in Cycles GPU with dark obsidian bone and neon plasma, and mathematically locked to a 3.196/255 seamless tail-to-head repeat loop."
+cover:
+  src: "./cover.jpg"
+  alt: "Four-panel exhibition poster for LAB/EC-02 Raven's Ribcage Feast showing Act 1 obsidian-bone beauty, Act 2 purple wireframe rig, Act 3 glowing thoracic vortex macro, and Act 4 dual-trace orange and green CRT distortion scope"
+  inline: false
+terminal:
+  - kind: prompt
+    text: ".\\scripts\\run-pipeline.ps1 -Episode ec-02 -Mode master -SkipAudio -SkipBlender"
+  - kind: x
+    text: "Take 1 (ReaSynth @ 128 BPM): sounded like an 8-bit chiptune"
+  - kind: ok
+    text: "Take 3 (Moog Ladder + Multidrive @ 100 BPM F-min): -10.3 LUFS, 81.5% energy <250 Hz"
+  - kind: x
+    text: "Wave 1 seam proof: F1151 -> F0000 raw beauty MAE 19.48/255 (11.6 px heave delta)"
+  - kind: ok
+    text: "Periodic loop + smoothstep seam lock: 0.18 px anchor delta, 2.05/255 raw beauty MAE"
+  - kind: ok
+    text: "Master: 1080x1920 30fps BT.709 1,152f, A/V delta 0.0ms, loop seam 3.196/255"
+---
+
+import act1Beauty from './act1_beauty.jpg';
+import act2Rig from './act2_rig.jpg';
+import act3Vortex from './act3_vortex.jpg';
+import act4Crt from './act4_crt.jpg';
+
+After closing out 2026 with *ElectroCessnas*, the first episode of **2027** goes much darker, slower, and heavier.
+
+**`LAB/EC-02 — Raven's Ribcage Feast`** is an upright `9:16` (`1080×1920` @ `30 fps`), 16-bar @ **`100 BPM`** F-minor (`38.400 s` / `1,152 frames`) procedural audiovisual short film designed specifically for **seamless tail-to-head repeat play** on Reels and Shorts. It is **100% original audio and 3D visuals**, inspired by the darkwave / EBM Moog Subsequent 37 sound pioneered by **Pixel Grip** (and re-titled to *Raven's Ribcage Feast* so it never collides with their catalog title).
+
+<YouTube id="vK4-ZL0z9uI" title="LAB/EC-02: Raven's Ribcage Feast — 100 BPM Moog Darkwave Loop" short />
+
+---
+
+## From 8-Bit Chiptune to Moog Subsequent 37 Darkwave
+
+The audio engine took three honest iterations—and listening at Human Gate A caught everything automated meters could not:
+
+1. **Take 1 (`ReaSynth` @ `128 BPM` C minor):** Hit every loudness and true-peak target (`-9.6 LUFS`, `-2.6 dBTP`), yet sounded like an **8-bit chiptune** because no third-party VST3 synths were installed yet—raw square arpeggios and pitch-static kicks passed the meters but completely missed the soul of darkwave.
+2. **Take 2 (Moog-Ladder DSP @ `100 BPM` F minor):** Replaced `ReaSynth` with a Python **PolyBLEP + nonlinear 4-pole `tanh` Moog ladder filter** inside Docker, routed into a native **REAPER v7.86** mixing/mastering project (with **Surge XT `1.4.2`** VST3/CLAP installed alongside muted MIDI guide tracks for live jamming). Closer—but still too high-pitched and melodic.
+3. **Take 3 (STAMINA-Style Low-Register EBM Bassline):** Rebuilt the filter with chunked `32`-sample (`0.67 ms`) cascaded resonant biquads and inter-stage `tanh` transistor saturation so resonance actually **barked**. Locked the rolling 16th-note EBM piston strictly to `C1–F2` (`MIDI 24–41`), dropped the paraphonic stabs and warehouse sub-drone a full octave, shortened the club drum room, and rebalanced the mix so the Moog bassline and tight `135 ms` 909 kick own the track. **Result:** `81.55%` of total energy lives below `250 Hz` (`85%` spectral rolloff at `296 Hz`, `-10.3 LUFS-I`, `-2.5 dBTP`, `<120 Hz` mono phase correlation `+0.9981`).
+
+---
+
+## Five-Act Beat-Locked Specimen Arc
+
+A monumental carved obsidian-bone ribcage sits above an obsidian mirror floor inside a shadowed gothic cathedral, threaded with ultraviolet and electric-cyan neon plasma tubes. Inside the thoracic cavity spins a dark spiral vortex flanked by three articulated clockwork ravens, a swaying iron birdcage, and rotating brass gears.
+
+| Act | Bars | Frames | Render Mode | Visual Focus |
+| :--- | :---: | :---: | :--- | :--- |
+| **1 — Cage Awakens** | 1–4 | `0–287` | `studio_beauty` | `CAM_A_WIDE` — Obsidian-bone ribs breathe on sub-bass kicks over mirror ripples |
+| **2 — Wireframe Cage** | 5–6 | `288–431` | `wireframe_rig` | `CAM_B_OBLIQUE` — Deep-violet cathedral wireframe, brass gears & cyan rig grid |
+| **3 — Raven Feast** | 7–10 | `432–719` | `studio_macro_cut` | Alternating `CAM_C_MACRO_VORTEX` & `CAM_C_LOW_RAVEN` cuts |
+| **4 — Distortion Wave** | 11–14 | `720–1007` | `force_graph_then_beauty` | Bars 11–12: dual-trace `#ff6b00`/`#39ff14` CRT scope & 8-edge coupling topology; Bars 13–14: beauty build |
+| **5 — Ember Drift** | 15–16 | `1008–1151` | `studio_beauty` | `CAM_A_WIDE` — Seamless cubic smoothstep easing right back into Frame `0` |
+
+<Figure src={act1Beauty} alt="Act 1 wide beauty frame of RAVEN'S RIBCAGE FEAST showing carved dark obsidian-bone ribs, ultraviolet and cyan neon plasma tubes, thoracic vortex, and clockwork ravens above an obsidian mirror floor" width={420}>
+  <strong>Act 1 — Cage Awakens (<code>F0000</code>, <code>CAM_A_WIDE</code>).</strong> Deepened obsidian-bone ramp and lower AgX plasma flux preserve rich violet and cyan chroma instead of clipping to white.
+</Figure>
+
+<Figure src={act2Rig} alt="Act 2 wireframe rig diagnostic view showing deep purple wireframe ribcage, clockwork gears, and glowing cyan rig floor grid" width={420}>
+  <strong>Act 2 — Wireframe Cage (<code>F0330</code>, <code>CAM_B_OBLIQUE</code>).</strong> Pure Cycles wireframe diagnostic pass with background brass gears switched to dark cathedral wireframe.
+</Figure>
+
+<Figure src={act3Vortex} alt="Act 3 macro close-up looking into the thoracic spiral vortex wrapped in UV and cyan neon ribs" width={420}>
+  <strong>Act 3 — Raven Feast Macro (<code>F0480</code>, <code>CAM_C_MACRO_VORTEX</code>).</strong> High-contrast violet/cyan vortex core nested inside the thoracic cavity.
+</Figure>
+
+<Figure src={act4Crt} alt="Act 4 CRT distortion wave screen featuring a glowing dual-trace orange and green oscilloscope above an 8-edge causal coupling topology and 5 stem waveforms" width={420}>
+  <strong>Act 4 — Distortion Wave (<code>F0790</code>, <code>CAM_GRAPH_A</code>).</strong> Custom <code>pycairo</code> dual-trace phosphor scope driving 8 live coupling edges and 5 stacked stem meters.
+</Figure>
+
+---
+
+## Locking a Mathematical 3.196/255 Seamless Reels Loop
+
+Short-form loops live or die on the seam between the final frame (`F1151`) and Frame `0`.
+
+Our first Wave 1 seam proof failed with a raw beauty **MAE of `19.479 / 255`**: even though every `sin`/`cos` motion phase used exact integer harmonics of the `38.400 s` loop, raw audio envelopes jumped between `F0000` (strong Bar 1 downbeat kick) and `F1151` (Bar 16 release tail), shifting the entire ribcage **`11.6 px` vertically**.
+
+Two clean fixes solved it permanently:
+- **Modulo-wrapped ripple history** in `render_passes.py`: kick ripple ages wrap modulo `loop_dur_s` so waves spawned by Bar 16 beats flow uninterrupted into Frame `0`.
+- **Cubic smoothstep seam-envelope lock** in `specimen.py`: audio scalars ease smoothly to locked neutral seam anchors across the final 20 frames and first 8 frames, dropping max anchor delta to **`0.18 px`** and raw beauty `F1151 → F0000` MAE from **`19.479` → `2.052 / 255`** (decoded final H.264 master seam **`3.196 / 255`**, center band **`2.636 / 255`**).
+
+We also added **automatic header title fitting** in `render_hud_and_graph.py` so longer titles like *RAVEN'S RIBCAGE FEAST* scale cleanly beside `9:16  30 FPS` / `F MIN // 100` without touching a single pixel of the existing `1,008` rendered Cycles frames.
+
+---
+
+## Final Wave 3 Delivery QC
+
+| Check | Result | Measured Value |
+| :--- | :--- | :--- |
+| **Video stream** | Passed | `H.264`, `1080×1920`, `30 fps`, **`1,152` frames**, `yuv420p`, `bt709` (`69.34 MB`, `15.15 Mbps`) |
+| **Audio / Video sync** | Passed | `AAC`, `48 kHz`, `2 ch`, A/V delta **`0.0 ms`** |
+| **Delivered AAC loudness** | Passed | **`-10.4 LUFS`**, `LRA 1.2 LU`, **`-1.2 dBTP`** (`≤ -0.5 dBTP`) |
+| **Preview proxy (`< 7.4 MB`)** | Passed | **`6.44 MB`**, `540×960`, `1,152` frames, `bt709` |
+| **Loop seam (`F1151 → F0000`)** | Passed | **`3.196 / 255`** full frame (`2.636 / 255` center band), **`0.18 px`** max anchor delta |
+| **Full integrity decode** | Passed | `ffmpeg -v error -xerror` exit `0` |
+
+Next up in Season 1: **`LAB/EC-03 — Fuzz Ingress`** — moving straight into a riveted analog cockpit, glowing vacuum tubes, and dual phosphor-green CRT Lissajous scopes.
