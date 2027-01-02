@@ -1,0 +1,96 @@
+---
+title: "LAB/EC-02 Raven's Ribcage Feast, December 2026 Rollup, GoldFinder v2.0.4, and Heartache V3 A100 Keyframes"
+date: "2027-01-01T20:00:00-06:00"
+summary: "Forty-one Agy Desktop sessions (664m active, 2,927 steps, 1,562 tools, 87.3% cache hit, 24 commits across 4 repos, 8 PRs merged): shipped and 5-platform published LAB/EC-02 Raven's Ribcage Feast (100 BPM F-minor Moog Subsequent 37 darkwave in REAPER v7.86, 3.196/255 seamless Cycles loop, Blog PR #57); published the 2026-12 daily log (#56) and monthly synthesis rollup (#58) plus Cloudflare RUM metrics; shipped GoldFinder v2.0.4 (#79) and refreshed the GitHub profile README (#1); completed all 19 Heartache V3 Colab A100 keyframe jobs; restored SkyAlertsApp cutout throttling (#128); and merged two wow-region-chronicles security/content PRs."
+surfaces: ["agy-desktop"]
+repos: ["electrocessnas-lab", "musingsofmy.today", "SkyAlertsApp", "wow-addons", "wow-region-chronicles", "justadakaje"]
+tags: ["work-log", "ai-agents", "blender", "cycles", "audio", "reaper", "moog", "darkwave", "skyalerts", "wow-addons", "cloudflare", "ilya", "publishing"]
+skills_used: ["daily-work-log", "msgboard-ops", "multi-platform-publisher", "native_swarm"]
+mcp_servers: ["cloudflare"]
+metrics:
+  active_minutes: 664
+  sessions:
+    total: 41
+    agy_desktop: 41
+    agy_cli: 0
+    claude_desktop: 0
+    claude_cli: 0
+  prompts: 39
+  agent_steps: 2927
+  tool_calls:
+    total: 1562
+    shell: 292
+    file_edits: 197
+    file_reads: 383
+    mcp: 4
+    web: 17
+  orchestration:
+    plan_handoffs: 32
+    subagents: 19
+    compactions: 3
+    learns: 0
+  tokens:
+    agy_input: 21020071
+    agy_cached: 143952099
+    agy_output: 1050359
+    claude_input: 0
+    claude_cached: 0
+    claude_output: 0
+    cache_hit_pct: 87.3
+  git:
+    commits: 24
+    bot_commits: 0
+    public_commits: 7
+    private_commits: 17
+    files_changed: 82
+    lines_added: 19787
+    lines_deleted: 5832
+  github:
+    prs_merged: 8
+    prs_closed: 0
+    issues_opened: 0
+    issues_closed: 0
+learnings: []
+watchers: []
+terminal:
+  - kind: "prompt"
+    text: "harvest-day --date 2027-01-01"
+  - kind: "ok"
+    text: "41 agy-desktop · 664m · 1,562 tools · 87.3% cache · 24 commits (+19,787/-5,832) · 8 PRs merged"
+---
+
+## Shipped & Touched
+
+- **`LAB/EC-02 — Raven's Ribcage Feast` (`electrocessnas-lab`, [musingsofmy.today PR #57](https://github.com/justadakaje/musingsofmy.today/pull/57)):**
+  - **Multi-Episode Engine & Audio Rebuild (`16` commits):** Refactored `electrocessnas-lab` into a schema-driven Season 1 pipeline (`schema/episode.schema.json`), then iterated through three audio takes—replacing an initial `128 BPM` `ReaSynth` draft with a **PolyBLEP + resonant 4-pole `tanh` Moog Subsequent 37 darkwave/EBM engine** (`100 BPM`, `16 bars`, F minor, `38.400 s` / `1,152 frames`) mixed in **REAPER v7.86** (`81.55%` energy `< 250 Hz`, `-10.3 LUFS-I`, `-2.5 dBTP`, `< 120 Hz` mono phase correlation `+0.9981`) alongside muted MIDI guides for live **Surge XT `1.4.2`** swaps.
+  - **Cycles Visuals, Seamless Loop & 5-Platform Launch:** Built the carved obsidian-bone ribcage, thoracic spiral vortex, three articulated clockwork ravens, and Act 4 dual-trace CRT distortion scope (`vis.py`); locked tail-to-head repeat seams to **`3.196 / 255`** (`0.18 px` max anchor delta, `0.0 ms` A/V delta, `69.34 MB` BT.709 master, `6.44 MB` preview proxy); added auto-fitting HUD title sizing + `-SkipBlender` and a sharded Colab Cycles worker (`scripts/colab_blender_worker.py`, `scripts/render-colab.ps1`); and published across YouTube, Instagram, Threads, Facebook Pages, and [the blog post](/2027/01/01/ravens-ribcage-feast-lab-ec02/) ([PR #57](https://github.com/justadakaje/musingsofmy.today/pull/57), `6` files, `+106/-0`).
+- **Monthly Rollup, Daily Work Log & Profile Sync (`musingsofmy.today` [PR #56](https://github.com/justadakaje/musingsofmy.today/pull/56) & [PR #58](https://github.com/justadakaje/musingsofmy.today/pull/58), [justadakaje PR #1](https://github.com/justadakaje/justadakaje/pull/1)):**
+  - Published the [2026-12-31 daily work log](/log/2026-12-31/) ([PR #56](https://github.com/justadakaje/musingsofmy.today/pull/56), `+118/-0`) and the [December 2026 monthly synthesis rollup](/log/2026-12/) ([PR #58](https://github.com/justadakaje/musingsofmy.today/pull/58), `+264/-0`), pulling live Cloudflare Web Analytics RUM telemetry via MCP.
+  - Merged [justadakaje PR #1](https://github.com/justadakaje/justadakaje/pull/1) refreshing the GitHub profile README to match the `musingsofmy.today` homepage, project cards, and `now.log` framing.
+- **`wow-addons` (`GoldFinder v2.0.4`, [PR #79](https://github.com/justadakaje/wow-addons/pull/79)):**
+  - Implemented a CurseForge user feature request adding a `Show Profession Craft Margin Bar` toggle across both floating Options and embedded Blizzard Game Options (`+28 px` container height), live `/gf margin [on|off|show|hide]` slash toggling without `/reload`, `RefreshTradeSkillMargin()` profile-switch hooks, `TradeSkillMargin` status in `/gf diag`, and regression specs (`55/55` `busted` tests, `luacheck`, `check-lua`, `check-toc`, plus live in-game verification).
+- ***Heartache* (`iloveyouall`), `SkyAlertsApp`, `wow-region-chronicles` & New Prototype:**
+  - Ran `17` keyframe generator subagents (`H-27`..`H-90`), completed all `19` Colab `A100` V3 keyframe jobs, uploaded an unlisted YouTube diagnostic cut, and captured timestamped watch-through fixes (`0:06` step/ripple beat sync, `0:18` dual-heart morphing, `0:45` shoe canon drift).
+  - Merged `SkyAlertsApp` PR `#128` (`+2/-2`) restoring DESI Legacy Survey cutout `maxConcurrent = 2` and `160 ms` stagger, merged `wow-region-chronicles` PRs `#3` (Access JWT/CSRF/headers/Durable Object concurrency hardening) and `#4` (Elwynn Forest chapter + Google Doc sync fix), and kicked off a `/swarm` prototype for a self-hosted model-railroad inventory web app inspired by `modelrail.app`.
+
+## How I Used Agy & Claude
+
+- **41 Agy Desktop sessions (`664m` active time, `2,927` steps, `1,562` tool calls, `32` plan handoffs, `19` subagents, `3` compactions; `21,020,071` input / `143,952,099` cached / `1,050,359` output tokens, `87.3%` cache hit; skills: `daily-work-log`, `msgboard-ops`, `multi-platform-publisher`, `native_swarm`; MCP: `cloudflare`; `0` CLI/Claude sessions):**
+  - **`LAB/EC-02` Multi-Episode Coordinator & Workers (`242m` across coordinator + `@reaper-daw` + `@verifier-ec02` + `EC-01` stall monitor cleanup, `837` steps, `402` tools, `13` handoffs, `1` compaction):** Drove the Season 1 engine refactor, REAPER/Moog DSP rebuild, loop-seam verification, and 5-platform release pack.
+  - ***Heartache* V3 Keyframe Runs & Watch-Through QA (`195m` across `7` sessions, `637` steps, `341` tools, `10` handoffs, `18` subagents, `1` compaction):** Orchestrated `H-27..H-90` plate generators, harvested the `19`-job Colab `A100` batch, and pushed unlisted YouTube + Discord diagnostic cuts.
+  - **`musingsofmy.today`, Cloudflare RUM & `GoldFinder v2.0.4` (`43m` across `4` sessions, `237` steps, `138` tools, `4` handoffs, `4` Cloudflare MCP calls):** Published daily/monthly logs (`PRs #56, #58`), pulled Cloudflare RUM metrics, and shipped `wow-addons` [PR #79](https://github.com/justadakaje/wow-addons/pull/79).
+  - **Model Railroad Inventory Prototype & Maintenance (`184m` across remaining sessions, incl. `18m` `/swarm` kickoff with `Browser QA Verifier` and `8m` UAC update check):** Inspected `modelrail.app` workflows and prepared local self-hosted scaffolding.
+
+## Agy /learn & Engineering Takeaways
+
+- **Prefer nonlinear `tanh` Moog ladder DSP (`32`-sample biquad chunks) over raw `ReaSynth` for darkwave bass:** Automated loudness and true-peak gates (`-9.6 LUFS`, `-2.6 dBTP`) passed on `ReaSynth` at `128 BPM`, yet Human Gate A listening immediately caught an 8-bit chiptune timbre. Rebuilding with a `PolyBLEP` oscillator and `32`-sample (`0.67 ms`) cascaded resonant biquads with inter-stage `tanh` saturation at `100 BPM` F minor (`C1–F2` rolling 16ths) shifted `81.55%` of track energy below `250 Hz` (`85%` rolloff at `296 Hz`, `< 120 Hz` mono correlation `+0.9981`).
+- **Lock audio-reactive loops with modulo ripple history and cubic smoothstep seam envelopes:** Integer-harmonic `sin`/`cos` motion across `38.400 s` (`1,152` frames) still failed Wave 1 seam QA at `19.479 / 255` raw MAE (`11.6 px` ribcage heave delta) because raw audio envelopes jump from Bar 16 release tails to Bar 1 downbeat kicks. Wrapping kick ripple ages modulo `loop_dur_s` and easing audio scalars toward locked neutral seam anchors across the final 20 and first 8 frames cut max anchor delta to `0.18 px` and decoded H.264 master seam MAE to `3.196 / 255` (`2.636 / 255` center band).
+- **Decouple HUD typography passes from Cycles renders via `-SkipBlender`:** Adding dynamic header title scaling in `compositor/render_hud_and_graph.py` alongside a `-SkipBlender` orchestrator flag enabled re-titling *LAB/EC-02* and regenerating the `pycairo` HUD and BT.709 FFmpeg master (`0.0 ms` A/V delta) without re-rendering any of the `1,008` cached Cycles frames.
+- **Keep a browser/Drive `.ipynb` fallback beside Colab CLI automation:** When `google-colab-cli` tunnel probes returned HTTP `503` and `--public-api` returned `Forbidden` during sharded Cycles tests, pairing `--timeout 0` and `G4 -> L4 -> A100` fallback chains with an `-EmitNotebook` 1-click `.ipynb` generator preserved cloud burst rendering without blocking local production.
+- **Cap Legacy Survey cutout concurrency at `2` (`160 ms` stagger):** Raising `SkyAlertsApp`'s `_CutoutLoadQueue` to `3` concurrent requests at `100 ms` triggered upstream DESI Legacy Survey `429` rate limits and `404` console noise; restoring `maxConcurrent = 2` and `160 ms` stagger (`PR #128`) eliminated rate-limit churn while preserving instant detail-pane rendering.
+- **Make WoW UI bars toggleable live without `/reload` across both Options surfaces:** In `GoldFinder v2.0.4` ([wow-addons PR #79](https://github.com/justadakaje/wow-addons/pull/79)), expanding both floating and embedded Blizzard Options containers by `28 px`, adding `/gf margin [on|off|show|hide]` with `RefreshTradeSkillMargin()` profile-reset hooks, and covering both in `busted` specs kept every addon check green on first run.
+
+## Repo Watchers & Next Up
+
+- **Repo Watchers:** Zero bot commits or new watcher alerts triggered on `2027-01-01` (with `SkyAlertsApp` Dependabot PRs `#124`/`#125` from Dec 31 still in the hygiene queue).
+- **Queued next:** Start **`LAB/EC-03 — Fuzz Ingress`** in `electrocessnas-lab`, address the timestamped *Heartache* V3 diagnostic watch-through fixes (`0:06`, `0:18`, `0:45`), advance the model-railroad inventory prototype, and close out open Dependabot bumps on `SkyAlertsApp`.
