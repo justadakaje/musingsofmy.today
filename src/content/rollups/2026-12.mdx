@@ -1,0 +1,264 @@
+---
+title: "December 2026 Monthly Synthesis: 137.5h, 455 Subagents & 1.1 Compactions/1k"
+month: "2026-12"
+date: "2026-12-31T23:59:00-06:00"
+summary: "December 2026 // work.log pattern synthesis across 29 active days: 6.9x subagent scaling (455 vs. 66), a 56% drop in compaction churn (1.1/1k steps), 75 merged PRs, 20 /learn codifications, grading November's 3 experiments, and queueing 3 January workflow experiments."
+short: "log-2026-12"
+draft: false
+coverage:
+  active_days: 29
+  days_in_month: 31
+  idle_dates: ["2026-12-22", "2026-12-27"]
+surfaces: ["agy-desktop", "claude-cli", "claude-desktop", "agy-cli"]
+tags: ["work-log", "monthly-rollup", "agy-desktop", "agy-cli", "claude-code", "learn", "swarm", "msgboard"]
+metrics:
+  active_minutes: 8248
+  active_hours: 137.5
+  sessions:
+    total: 712
+    agy_desktop: 692
+    agy_cli: 3
+    claude_desktop: 3
+    claude_cli: 14
+  prompts: 666
+  agent_steps: 46783
+  tool_calls:
+    total: 26407
+    shell: 6493
+    file_edits: 3008
+    file_reads: 6985
+    mcp: 861
+    web: 305
+  orchestration:
+    plan_handoffs: 387
+    subagents: 455
+    compactions: 50
+    compactions_per_1k_steps: 1.1
+    learns: 20
+  tokens:
+    agy_total: 2617858719
+    claude_total: 171041692
+    total: 2788900411
+    cache_hit_pct: 88.7
+  git:
+    commits: 163
+    bot_commits: 4
+    public_commits: 72
+    private_commits: 91
+    files_changed: 1292
+    lines_added: 225030
+    lines_deleted: 42455
+  github:
+    prs_merged: 75
+    prs_closed: 7
+    issues_opened: 1
+    issues_closed: 8
+learnings:
+  - date: "2026-12-01"
+    kind: "rule"
+    scope: "global"
+    summary: "Added post-merge headSha workflow polling, squash-merged linked-worktree sync, subagent scratch isolation, screenshot PII scrubbing, and 3.5h wave cadence / 24 KB rule caps."
+  - date: "2026-12-01"
+    kind: "skill"
+    scope: "podcastinator"
+    summary: "Enforced S[YY].E[MMDD] episode naming, faster-whisper ratio regex variants, NotebookLM Drive + Source Notes flow, end-card trim + HyperFrames font allowlist, YouTube <> sanitization, and Apple/Spotify feedUrl verification."
+  - date: "2026-12-01"
+    kind: "skill"
+    scope: "skyalerts-firebase-deploy"
+    summary: "Codified WSL uv venv bootstrapping, interactive nvm shell invocation, 1Password stdin secret provisioning, 300s Fastly cache-busted SHA-256 verification, and HTTP 206 audio checks."
+  - date: "2026-12-13"
+    kind: "skill"
+    scope: "global sovereign-music-video"
+    summary: "Codified the end-to-end local 8K 10-bit Blackwell music video workflow (PSF-signed Python 3.12.10, WDDM VRAM pinning, FP16 vs fp8_scaled musubi-tuner rules, unclamped I2V vs FLF2V routing, streaming hevc_nvenc mastering, and HTTP 206 A/B review)."
+  - date: "2026-12-15"
+    kind: "skill"
+    scope: "global sovereign-music-video + track-teaser-video"
+    summary: "Codified true-time 16 fps Wan 2.2 export, the 5-model Blackwell routing table, and the 7-lever Gemini-parity tuning playbook (references/gemini-parity-tuning.md) with a hybrid Gemini escalation boundary."
+  - date: "2026-12-24"
+    kind: "skill"
+    scope: "global pc-game-bridge + livestream-ops"
+    summary: "Created the pc-game-bridge skill (PEReader inspection, NoStdLib UnityDoorstop telemetry, DPI-v2 mouse-abort safety, and 7 Mini Motorways gameplay invariants) and updated livestream-ops with OBS 33 [COMP] chrome-only cropping and Hybrid MP4 bitmask 7/5 audio routing."
+  - date: "2026-12-28"
+    kind: "rule"
+    scope: "global GEMINI.md (§1, §3, §5)"
+    summary: "Added Work vs. Personal Clean-Room Boundary (narrowed SMB junctions + scrubbed cross-workspace IDs), SMB-safe NTFS junction + Git 2.24 workarounds for paths with spaces, and the 5-part Deterministic Stuck-Handoff Contract."
+  - date: "2026-12-28"
+    kind: "skill"
+    scope: "global agy-doctor"
+    summary: "Created the on-demand agy-doctor hygiene skill and deterministic doctor.mjs checker auditing 24 KB rule budgets, legacy plaintext credentials, hooks.json/.killswitch state, skill trigger truncation, and broken MCP/skills.json paths."
+  - date: "2026-12-29"
+    kind: "skill"
+    scope: "global sovereign-music-video"
+    summary: "Updated ComfyUI 0.48+ launch flags (drop --disable-dynamic-vram, add --disable-pinned-memory --disable-fast-disk --disable-async-offload --reserve-vram 4.0), try/catch nvidia-smi polling, beat-locked walk cadence, and ilya_studio_v2 LoRA defaults."
+  - date: "2026-12-29"
+    kind: "skill"
+    scope: "global colab-gpu"
+    summary: "Documented --mixed_precision fp16 (not bf16) for Wan 2.2 fp16 DiT training in musubi-tuner and HF_XET_HIGH_PERFORMANCE=1 with plain huggingface_hub 1.33+."
+  - date: "2026-12-29"
+    kind: "skill"
+    scope: "global studio-dailies-publisher"
+    summary: "Added gdrive plain-text ID fallback regex, 2s mutation pacing + 403 backoff with idempotent JSON receipts, and <7.4 MiB/file + <8.0 MiB combined Discord payload caps."
+  - date: "2026-12-29"
+    kind: "rule"
+    scope: "control-room AGENTS.md"
+    summary: "Pinned whisper:large-v3 on Blackwell (sm_120) to compute_type=float32 (avoiding CUBLAS_STATUS_NOT_SUPPORTED on int8_float16) and local NVMe HF cache."
+  - date: "2026-12-30"
+    kind: "skill"
+    scope: "global msgboard-ops"
+    summary: "Created the msgboard-ops skill and DPAPI-backed msgboard-agent.py CLI with @msgboardscribe admin broker, fixed write-only role roster (@researcher, @builder, @verifier, @browser, @worker-1..3), and idempotent proof-of-work progress/Tasks workflow."
+  - date: "2026-12-30"
+    kind: "rule"
+    scope: "global GEMINI.md (§4)"
+    summary: "Added the MsgBoard Proof-of-Work & Broker Convention directing multi-step sessions and subagents to post live progress updates, Passed/Failed/Untested threads, and human-blocker Tasks under fixed roles without re-joining concurrently."
+  - date: "2026-12-31"
+    kind: "rule"
+    scope: "global GEMINI.md (§3)"
+    summary: "Added Windows OAuth / Query-String Browser Launch guardrail: never open URLs containing '&' via cmd /c start (which truncates query params); use rundll32 url.dll,FileProtocolHandler or Start-Process -FilePath via argument array."
+  - date: "2026-12-31"
+    kind: "skill"
+    scope: "global multi-platform-publisher"
+    summary: "Created the 6-platform sovereign publishing skill covering Cloudflare R2, YouTube, Instagram, Astro worktree PRs, Threads, LinkedIn, and Facebook Pages with Meta User-vs-Page token derivation and frozen-scope rules."
+  - date: "2026-12-31"
+    kind: "rule"
+    scope: "global GEMINI.md (§4)"
+    summary: "Scoped the 3.5-Hour Sprint / Wave SLA strictly to ILYA Studio / 4-hour collaborator-polled repos so solo or unpolled projects like SkyAlertsApp are not artificially time-boxed."
+  - date: "2026-12-31"
+    kind: "skill"
+    scope: "SkyAlertsApp skyalerts-firebase-deploy"
+    summary: "Updated WSL paths (/mnt/c/), sequential Windows vs. WSL Flutter execution (.dart_tool race), clean VAPID web build gate, /tmp venv pytest invocation, and GET Range: bytes=0-1 audio 206 verification."
+  - date: "2026-12-31"
+    kind: "rule"
+    scope: "SkyAlertsApp AGENTS.md (§5–§6)"
+    summary: "Codified CodeQL DOM XSS (no .innerHTML + toSafeHttpUrl), PBKDF2-HMAC-SHA256 (600k iterations) API key hashing, and Mobile CI (Flutter 3.50 / AGP 9.3.1 / SwiftPM + runner disk cleanup) invariants."
+  - date: "2026-12-31"
+    kind: "rule"
+    scope: "wow-region-chronicles AGENTS.md & manage-chronicle/SKILL.md"
+    summary: "Codified Cloudflare Access RS256 JWKS verification, Sec-Fetch-Site/Origin CSRF + read-only guest scoping, CSP alignment, /admin/ route docs, and --dry-run Google Doc sync with Drive modifiedTime."
+prior_experiments:
+  - id: "exp-2026-12-cap-session-compactions"
+    title: "Split solo sessions at <= 3 compactions into subagent or plan-handoff briefs"
+    metric: "compactions_per_1k_steps < 1.8 (baseline 2.5); weekend commits_per_active_hour >= 3.2 (baseline 2.4)"
+    status: "mixed"
+    note: "Compaction rate plunged 56% to 1.1/1k steps (0.4 in W2, 0.8 in W3–W4+, 50 total vs. 111 in Nov), easily clearing < 1.8. Weekend commits/active hour fell to 1.1 (49 commits / 44.3h) as weekend hours shifted toward multi-hour GPU/image-gen subagent waves and PR-gated merges (4.6 PRs/day vs. 2.2 in Nov)."
+  - id: "exp-2026-12-zeph-triage-and-label-hygiene"
+    title: "Extend Zeph morning brief to catch recurring bot warnings and stale issues within 24h"
+    metric: "0 repeat weekly bot-label warnings (baseline 4 weeks); issues_closed / issues_opened >= 0.85 (baseline 0.74)"
+    status: "retired"
+    note: "Zeph (grok-bot) was formally retired on 2026-12-05 (superseded by Cortex 7 AM Radar Brief and AlwaysRun MsgBoard). While issues_closed / issues_opened hit 8/1 (8.00), dependabot[bot] repeated missing dependencies / lane:* label warnings on SkyAlertsApp across 6 logged days (Dec 7, 14, 21, 29, 30, 31)."
+  - id: "exp-2026-12-skill-and-cache-discipline"
+    title: "Hold >= 90% wave cache hit via persistent worktrees and complete skills_used[] attribution"
+    metric: "W4+ / wave-regime cache_hit_pct >= 90.0% (baseline 85.9% W4+ / 90.3% wave) while sustaining >= 4.0 PRs/day"
+    status: "mixed"
+    note: "W4+ cache hit rebounded +3.7 pts to 89.6% (88.9% across wave-regime days) despite a 6.9x surge in subagents (455 vs. 66), and unique logged skills grew from 12 to 21. However, wave cache fell 1.1 pts shy of 90.0%, PRs/day averaged 2.6 (3.0 on wave days) due to larger batched monolith PRs, and 3 days (Dec 2, 23, 24) still logged skills_used: []."
+experiments:
+  - id: "exp-2027-01-radar-dependabot-triage"
+    title: "Wire weekly Dependabot & missing-label hygiene into Cortex 7 AM Radar Brief + MsgBoard"
+    hypothesis: "Zeph's retirement left SkyAlertsApp Dependabot label warnings unactioned across 4 weeks of December. Creating missing dependencies/lane:* labels and surfacing open Dependabot PR age (> 48h) inside Cortex Radar Brief + #general MsgBoard tasks will eliminate repeat bot warnings."
+    metric: "0 repeat weekly Dependabot missing-label warnings (Dec baseline: 6 days across 4 weeks); >= 90% of Dependabot PRs resolved within 7 days"
+    status: "active"
+  - id: "exp-2027-01-wave-cache-and-skill-hooks"
+    title: "Auto-harvest skills_used[] from PostToolUse SKILL.md reads and cap wave briefs at <= 4 KB"
+    hypothesis: "Three December days still dropped skills_used[] frontmatter attribution, while 455 fresh worker spawns held wave cache at 88.9%. Reading PostToolUse SKILL.md events in harvest-day.mjs and pre-warming <= 4 KB disk ledgers across persistent worktrees will eliminate attribution gaps and lift wave cache >= 90%."
+    metric: "wave-regime cache_hit_pct >= 90.0% (Dec baseline 88.9%); 0 days with empty skills_used[] when SKILL.md files were read (Dec baseline 3 days)"
+    status: "active"
+  - id: "exp-2027-01-preflight-and-hook-telemetry"
+    title: "Clear agy-doctor trigger warnings and route GPU/CI batches through pre-flight + Cortex ops telemetry"
+    hypothesis: "December's main stalls came from late runtime blocks (Smart App Control unsigned binaries, Colab 503 /tun/m/assign probes, ComfyUI flag drift) and 12 legacy skill descriptions flagged by agy-doctor. Fixing all WARN items to 0 and surfacing weekly PreToolUse/error clusters in Cortex Radar will cut wasted runs while preserving <= 1.2 compactions/1k steps."
+    metric: "agy-doctor --strict FAIL=0 and WARN=0 (Dec baseline WARN=1 / 12 skills); compactions_per_1k_steps <= 1.2 (Dec baseline 1.1)"
+    status: "active"
+post_candidates:
+  - slug: "hybrid-blackwell-video-and-blender-pipeline"
+    title: "From Cloud Spend Caps to Local 8K: Building a Hybrid Blackwell Video & Blender Cycles Pipeline"
+    target_section: "Engineering"
+  - slug: "sqlite-hippocampus-obsidian-neocortex"
+    title: "SQLite Hippocampus, Obsidian Neocortex: Designing a Privacy-Gated Personal Memory Spine"
+    target_section: "Engineering"
+  - slug: "fixed-roster-agent-brokers-and-hooks"
+    title: "Fixed-Roster Agent Brokers & PreToolUse Hooks: Scaling to 455 Subagents at 1.1 Compactions/1k"
+    target_section: "Engineering"
+  - slug: "post-quantum-edge-and-windows-hardening"
+    title: "Post-Quantum Edge Sweeps, Tailscale Serve & Windows 11 Smart App Control in Production"
+    target_section: "Engineering"
+---
+
+## Month at a Glance
+
+December 2026 spans **29/31 active days** (`2026-12-22` unlogged; `2026-12-27` drafted locally on Dec 28 before halting on a Windows Application Control block on `pagefind_extended.exe`). Across **137.5 active hours** (`8,248m`, **`+9.7%`** MoM vs. November's `125.3h`), **712 sessions** (`+144.7%`), **666 human prompts** (`-34.8%`), and **46,783 agent steps** (`+4.7%`), leverage per human prompt jumped **60.6%** (`70.2` steps/prompt vs. `43.7` in Nov) as subagent fan-outs scaled **6.9x** (**`455`** vs. `66`) and plan handoffs rose **87.0%** (**`387`** vs. `207`). Crucially, compaction churn fell **56.0%**—dropping from `111` (`2.5`/1k steps) in November to **`50`** (**`1.1`/1k steps**) across `26,407` tool calls.
+
+Git output shifted from high-frequency single-repo commits (**`163`** human commits, `-59.0%` MoM, `+4` bot commits; `72` public / `44.2%`, `91` private / `55.8%`) toward dense multi-file swarm PRs touching **`1,292` files** (`+225,030 / -42,455` LOC) and **`75` merged PRs** (`2.6`/day), plus **`8` issues closed** against **`1` opened**. Total token throughput eased **10.2%** to **2.789B** (`93.9%` Antigravity at `88.3%` cache hit; `6.1%` Claude at `95.2%` cache hit) for an **`88.7%`** weighted prompt-cache hit rate—trading `3.0` cache percentage points for nearly `7x` parallel worker isolation. Meanwhile, `/learn` codifications nearly tripled from `7` to **`20`** (`8` rules, `12` skills).
+
+Peak days highlighted three distinct operational modes:
+- **Largest swarm marathon, commit burst & step peak:** [2026-12-31](/log/2026-12-31/) (`1,122m` / `18.7h`, `111` sessions incl. `3` `agy-cli`, `6,591` steps, `78` subagents, `45` plan handoffs, `50` commits, `11` PRs merged, only `3` compactions).
+- **Highest PR throughput per hour:** [2026-12-20](/log/2026-12-20/) (`11` PRs merged in `220m` across `9` sessions on `musingsofmy.today`, `wow-addons`, and `cortex`).
+- **Highest compaction churn (pre-cutoff outlier):** [2026-12-01](/log/2026-12-01/) (`12` compactions across `559m` and `3,267` steps; no subsequent day exceeded `7` compactions).
+
+## Surface Shifts (Agy Desktop, Agy CLI, Claude & AlwaysRun Daemons)
+
+| Week | Days | Hours | Agy CLI | Agy Desk | Claude | Claude Token % | Handoffs | Subagents | Compactions/1k | Commits | PRs | Cache % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| W1 (01-07) | 7 | 38.7 | 0 | 206 | 4 | 1.5% | 126 | 123 | 2.0 | 57 | 22 | 88.0% |
+| W2 (08-14) | 7 | 37.1 | 0 | 167 | 5 | 16.1% | 63 | 113 | 0.4 | 20 | 17 | 88.7% |
+| W3 (15-21) | 7 | 15.5 | 0 | 70 | 6 | 8.2% | 33 | 40 | 0.8 | 17 | 18 | 87.9% |
+| W4+ (22-31) | 8 | 46.2 | 3 | 249 | 2 | 2.0% | 165 | 179 | 0.8 | 69 | 18 | 89.6% |
+
+- **Agy Desktop dominance (`97.2%` of sessions, `93.9%` of tokens):** `agy-desktop` accounted for `692` of `712` sessions (`29/29` active days), driven by multi-worker `/swarm` coordinators, `image-generator` keyframe waves, and local `ComfyUI` / `Blender` pipelines.
+- **Claude's specialization as auditor & builder-coordinator (`6.1%` of tokens, `95.2%` cache hit):** Claude dropped from `20.7%` of November tokens (`641.9M`) to `6.1%` (`171.0M`), peaking in **W2 (`16.1%`)** when `claude-desktop` served as the multi-builder coordinator for the `Insula` observability stack ([2026-12-12](/log/2026-12-12/)) and ran the automated `120`-row `new-claude-model-skills-instructions-audit` ([2026-12-14](/log/2026-12-14/)). Across `9` `claude-cli` days (`14` sessions), Claude handled scheduled `trello` queue gates, `SkyAlertsApp` worktree parity merges, and artifact extractions.
+- **Zeph retired, headless `agy-cli` + AlwaysRun `MsgBoardScribe` born:** Legacy `grok-bot` (`Zeph`) polling was formally retired on [2026-12-05](/log/2026-12-05/) (`0` active days in Dec). In W4+, `AlwaysRun MsgBoard` (WSL2 `systemd` + Tailscale Serve) replaced ad-hoc sidecar loops, and swapping bare `op.exe run` out of `mcp_config.json` for `op-run.mjs` cut headless `agy.exe` startup from a `4m 28s` timeout to **`5.6s`**—bringing `agy-cli` back on [2026-12-31](/log/2026-12-31/) (`3` sessions) for `MsgBoard-Scribe-Daemon` dispatches.
+- **Cache-hit stabilization:** Unlike November's monotonic slide (`96.5% -> 85.9%`), December's weekly cache rate stabilized and finished highest in **W4+ (`89.6%`)** even at peak subagent fan-out (`179` subagents, `165` handoffs).
+
+## Wave Orchestration vs. Compaction Efficiency
+
+| Regime | Days | Hours | Sessions | Steps/Prompt | Handoffs | Subagents | Compactions/1k | Commits/Day | PRs/Day | `/learn` | Cache % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wave / Plan-Heavy (`subagents>=3` or `handoffs>=10`) | 22 | 131.5 | 672 | 75.0 | 359 | 451 | 1.0 | 6.8 | 3.0 | 20 | 88.9% |
+| Solo / Low-Handoff | 7 | 6.0 | 40 | 34.2 | 28 | 4 | 1.5 | 2.0 | 1.3 | 0 | 86.0% |
+
+Wave/plan-heavy days grew from `15` days (`80.3h`) in November to **`22` days (`131.5h`, `95.6%` of active hours)** in December, cutting compaction churn to **`1.0` per 1k steps** (`46` compactions across `44,119` steps—less than half November's `2.1`) while producing **all `20` `/learn` codifications**, **`2.2x` the steps/prompt** (`75.0` vs. `34.2`), **`2.3x` the PRs/day** (`3.0` vs. `1.3`), and even a **`+2.9`-point higher cache hit** (`88.9%` vs. `86.0%`) than short solo maintenance days. The architectural turning point landed on [2026-12-09](/log/2026-12-09/) and [2026-12-10](/log/2026-12-10/), when externalizing studio state into `<= 4 KB` disk ledgers (`STUDIO_STATE.md`) and spawning isolated per-burst workers dropped W2–W4+ compactions to **`0.4`–`0.8` per 1k steps**.
+
+## Weekday vs. Weekend Cadence
+
+| Cadence | Active Days | Hours (Avg/Day) | Sessions (Avg/Day) | Commits (Avg/Day) | Commits / Active Hr | PRs Merged (Avg/Day) | Compactions/1k | Cache % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Weekday | 22 | 93.2h (`4.24h`) | 513 (`23.3`) | 114 (`5.2`) | 1.2 | 43 (`2.0`) | 1.1 | 88.7% |
+| Weekend | 7 | 44.3h (`6.33h`) | 199 (`28.4`) | 49 (`7.0`) | 1.1 | 32 (`4.6`) | 1.0 | 88.7% |
+
+Calendar timing flipped sharply from November: **weekdays drove `67.8%` of hours (`93.2h`)** and **`19/20` `/learn` codifications** (thanks to heavy W1–W2 infrastructure and W4+ holiday-week sprints), while weekends compressed to **`32.2%` of hours (`44.3h`, `7` active days)** with **identical `88.7%` cache hit** and **`1.0` compactions/1k**. Yet weekends became the primary **merge engine**, doubling their PR velocity to **`4.6` PRs/day** (`32` of `75` monthly PRs across just `7` days, led by `Dec 5–6`, `Dec 13`, and `Dec 20`'s `11`-PR sweep) while weekday work absorbed multi-day unpushed architecture builds (`cortex`, `insula`, `electrocessnas-lab`, and local diffusion tuning).
+
+## MCP & Skill Leverage
+
+- **Top Repos (by active days):** `musingsofmy.today` (`26`), `cortex` (`9`), `SkyAlertsApp` (`8`), `wow-addons` (`7`), `control-room` (`4`), `livestream-production` (`3`), `wow-region-chronicles` (`3`), `insula` (`2`), `kenhen-win` (`2`), plus single-day builds on `daw-agent-skills`, `electrocessnas-lab`, `pc-game-bridge`, and `skill-audit`.
+- **MCP (`861` calls across `14` servers):** `cloudflare` (`14` days, up from `4` in Nov—powering PQC sweeps, AI Search audits, weekly RUM digests, D1 provisioning, and Workers/DO deployments) and `trello` (`14` days, up from `9`) led tool usage; `chrome-devtools` (`8` days) and the newly built `cortex` MCP (`8` days) replaced retired migration servers (`wpcom`, `vercel`). Specialized servers (`context7` `2`, `daw-cloud-brain`, `google-developer-knowledge`, `inkling`, `pc-game-bridge`, `wow-api` `1` day each) handled targeted lookups, and the `google-developer-knowledge` ADC failure was patched cleanly via `op-run.mjs` ([2026-12-09](/log/2026-12-09/)).
+- **Skills (`21` logged, up from `12` in Nov):** `daily-work-log` (`27` days), `native_swarm` (`7`), `track-teaser-video` (`6`), `discord-co-pilot` (`4`), and `sovereign-music-video` (`4`) formed the core loop, joined by `agy-customizations` (`2`), `gdrive` (`2`), and `14` single-day specialist skills (`agy-doctor`, `archify`, `automation`, `cf-cli`, `colab-gpu`, `conversations`, `msgboard-ops`, `production-coach`, `production-techniques`, `story-reel-director`, `studio-color-calibration`, `studio-dailies-publisher`, `video-seam-qa`, `wow-state`). Closing the remaining `3`-day `skills_used: []` attribution gap (`Dec 2, 23, 24`) moves to automated `PostToolUse` extraction in January.
+
+## The `/learn` Compounding Ledger
+
+Twenty formal `/learn` codifications (`8` rules, `12` skills—up `185.7%` from November's `7`) reinforced five structural pillars:
+
+1. **Worktree, CI & Meta-Harness Guardrails ([12-01](/log/2026-12-01/), [12-28](/log/2026-12-28/), [12-31](/log/2026-12-31/)):** Added `mergeCommit.oid` post-merge polling, linked-worktree `git reset --hard` safety, clean-room boundaries, SMB-safe NTFS junctions, the 5-part Stuck-Handoff Contract, Windows `rundll32` OAuth launching, scoped `3.5h` wave SLAs, and the synchronous `PreToolUse` `.killswitch` + on-demand `agy-doctor` hygiene checker (`GEMINI.md` held under `~11 KB` / `< 50%` of the `24 KB` cap).
+2. **Sovereign Video, Cycles & Blackwell Runtime ([12-13](/log/2026-12-13/), [12-15](/log/2026-12-15/), [12-29](/log/2026-12-29/)):** Codified `sovereign-music-video`, `colab-gpu` (`fp16` DiT precision + `HF_XET_HIGH_PERFORMANCE=1`), `studio-dailies-publisher` (`403` backoff + `< 7.4 MiB` Discord caps), `ComfyUI 0.48+` `comfy-aimdo` unpinned-memory flags, true-time `16 fps` `Wan 2.2` export, `whisper:large-v3` `float32` pinning on `sm_120`, and hybrid `gemini-omni-1.2-flash` escalation.
+3. **AlwaysRun MsgBoard & Multi-Agent Proof-of-Work ([12-30](/log/2026-12-30/)):** Created `msgboard-ops` and codified the `@msgboardscribe` admin-broker + fixed write-only role roster (`DPAPI` tokens, `Idempotency-Key`, live `progress`, `Tasks`), preventing `POST /v1/join` `401` races and unlocking `5.6s` headless `agy.exe` dispatch via `op-run.mjs`.
+4. **Sovereign Multi-Platform Publishing ([12-01](/log/2026-12-01/), [12-31](/log/2026-12-31/)):** Hardened `podcastinator` (`S[YY].E[MMDD]`, phonetic Whisper regexes, HyperFrames font contracts) and shipped `multi-platform-publisher` across R2, YouTube, Instagram, Astro worktrees, Threads, LinkedIn, and Facebook Pages (dynamic Page-token derivation + frozen Graph API scope checks).
+5. **App Security, Edge Auth & Game Telemetry ([12-01](/log/2026-12-01/), [12-24](/log/2026-12-24/), [12-31](/log/2026-12-31/)):** Codified `pc-game-bridge` (`PEReader` + `<NoStdLib>true</NoStdLib>` `UnityDoorstop`, `120 px` Win32 drag deadzone, OBS 33 `7/5` audio bitmasks), `SkyAlertsApp` CodeQL DOM XSS + `600k`-iteration PBKDF2 + sequential Flutter/WSL + `GET Range: bytes=0-1` `206` checks, and `wow-region-chronicles` RS256 Cloudflare Access JWKS + CSRF guards.
+
+## Grading November's Workflow Experiments
+
+| Experiment ID | Target Metric | December Result | Grade |
+|---|---|---|---|
+| `exp-2026-12-cap-session-compactions` | `compactions/1k < 1.8`; weekend `commits/hr >= 3.2` | `1.1/1k` steps (`-56%`, **pass**); weekend `1.1` commits/hr (`4.6` PRs/day, **miss**) | `mixed` |
+| `exp-2026-12-zeph-triage-and-label-hygiene` | `0` repeat bot warnings; `issues_closed/opened >= 0.85` | Zeph retired Dec 5; `8/1` issues (`8.00`, **pass**); `6` repeat `SkyAlertsApp` label warnings (**miss**) | `retired` |
+| `exp-2026-12-skill-and-cache-discipline` | W4+/wave `cache >= 90.0%`; `>= 4.0` PRs/day; `skills_used[]` | W4+ `89.6%` / wave `88.9%`, `2.6` PRs/day (`3.0` wave), `21` skills (`3` days `[]`) | `mixed` |
+
+## January 2027 Workflow Experiments
+
+| Experiment ID | Change / Rule to Test | Target Metric (vs. Dec Baseline) |
+|---|---|---|
+| `exp-2027-01-radar-dependabot-triage` | Create missing `dependencies`/`lane:*` labels & surface open Dependabot age (`> 48h`) in `Cortex` Radar + `#general` MsgBoard | `0` repeat weekly missing-label warnings (`6` days across `4` wks); `>= 90%` Dependabot PRs resolved in `<= 7d` |
+| `exp-2027-01-wave-cache-and-skill-hooks` | Auto-harvest `skills_used[]` from `PostToolUse` `SKILL.md` reads & standardize `<= 4 KB` pre-warmed worktree ledgers | Wave `cache_hit_pct >= 90.0%` (`88.9%`); `0` days with `skills_used: []` when skills ran (`3` days) |
+| `exp-2027-01-preflight-and-hook-telemetry` | Clear all `12` `agy-doctor` trigger warnings (`WARN=0`) & review weekly `PreToolUse` / error clusters in `Cortex` Radar | `agy-doctor --strict` `FAIL=0, WARN=0` (`WARN=1`); sustain `compactions_per_1k_steps <= 1.2` (`1.1`) |
+
+## Flagship Engineering Post Candidates
+
+1. **From Cloud Spend Caps to Local 8K: Building a Hybrid Blackwell Video & Blender Cycles Pipeline** (`Engineering`) — The full December arc from `HTTP 429` API spend caps to `QuasiRay` WebGPU-to-`Wan 2.2` orbit keyframes, Dockerized `ComfyUI 0.48+` (`comfy-aimdo` VRAM flags), `3×` GPU denoising in Blender 5.3.1 Cycles, and hybrid cloud escalation boundaries.
+2. **SQLite Hippocampus, Obsidian Neocortex: Designing a Privacy-Gated Personal Memory Spine** (`Engineering`) — Deep dive into `Cortex`: `node:sqlite` + `FTS5` + `384`-dim MRL `sqlite-vec`, 3-tier PII firewalls, `VACUUM INTO` backups, non-clobbering `## Ken's Notes` Obsidian compilers, and 5-image `@sha256` + `cap_drop: ALL` Docker pentest findings.
+3. **Fixed-Roster Agent Brokers & PreToolUse Hooks: Scaling to 455 Subagents at 1.1 Compactions/1k** (`Engineering`) — How Thin Coordinators, `<= 4 KB` disk ledgers, DPAPI-backed `@msgboardscribe` fixed roles, `op-run.mjs` headless startup (`4m28s -> 5.6s`), and synchronous `PreToolUse` `.killswitch` hooks cut compaction churn `56%` across `712` sessions.
+4. **Post-Quantum Edge Sweeps, Tailscale Serve & Windows 11 Smart App Control in Production** (`Engineering`) — Operational field notes from shipping `X25519MLKEM768` across Cloudflare endpoints, loopback `tailscale serve` iOS gateways, `ProgramData` collector boundaries, Storage Spaces 2-Way Mirrors, and `CodeIntegrity` Event ID `3077` triage.
